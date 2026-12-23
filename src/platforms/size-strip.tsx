@@ -8,12 +8,18 @@ interface SizeStripProps {
 
 /** Every distinct size a platform uses, side by side on its own page color. */
 export function SizeStrip({ spec }: SizeStripProps) {
+  const sizes = distinctSizes(spec);
+  const tallest = sizes[0].size;
+
   return (
     <MockSurface spec={spec} className="overflow-x-auto rounded-2xl p-5">
-      <ul className="flex w-max items-end gap-7">
-        {distinctSizes(spec).map(({ size, labels }) => (
+      <ul className="flex w-max gap-7">
+        {sizes.map(({ size, labels }) => (
           <li key={size}>
-            <Avatar size={size} />
+            {/* shared height puts every avatar on one baseline */}
+            <div className="flex items-end" style={{ height: tallest }}>
+              <Avatar size={size} />
+            </div>
             <p className="mt-3 text-xs leading-snug">
               <span className="block font-semibold tabular-nums">
                 {size} px
