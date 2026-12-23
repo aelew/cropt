@@ -16,7 +16,7 @@ function StudioLayout() {
   return (
     <StudioProvider>
       <Header />
-      <main className="mx-auto max-w-7xl px-4 pt-6 pb-32 md:px-6 md:pt-10 md:pb-20">
+      <main className="mx-auto max-w-7xl px-4 pt-6 pb-32 md:px-6 md:pt-8 md:pb-20">
         {platform ? (
           <PageIntro
             title={`${platform.name} profile picture preview`}
@@ -28,7 +28,7 @@ function StudioLayout() {
             text="Crop your photo once, check it everywhere it will show up, then export a file for each platform."
           />
         )}
-        <div className="mt-5 grid md:mt-8 md:grid-cols-[18rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-10">
+        <div className="mt-6 grid md:grid-cols-[18rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-10">
           <div className="min-w-0 md:sticky md:top-20 md:self-start">
             <Editor />
           </div>
@@ -49,10 +49,10 @@ interface PageIntroProps {
 function PageIntro({ title, text }: PageIntroProps) {
   return (
     <div>
-      <h1 className="headline text-[1.75rem] leading-[1.08] text-balance md:text-4xl lg:text-5xl">
+      <h1 className="headline text-[1.75rem] leading-[1.1] tracking-[-0.015em] text-balance lg:text-4xl">
         {title}
       </h1>
-      <p className="text-muted-foreground mt-2.5 max-w-[62ch] text-pretty md:mt-4 md:text-lg">
+      <p className="text-muted-foreground mt-2 max-w-3xl text-balance">
         {text}
       </p>
     </div>

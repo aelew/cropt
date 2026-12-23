@@ -27,7 +27,7 @@ export function ExportPanel() {
     <div className="flex flex-col gap-3 max-md:gap-1">
       {!platformExport.isPlatformRoute && (
         <Field orientation="horizontal">
-          <FieldLabel htmlFor={selectId}>Export for</FieldLabel>
+          <FieldLabel htmlFor={selectId}>Platform</FieldLabel>
           <NativeSelect
             id={selectId}
             className="max-md:[&_select]:h-11"

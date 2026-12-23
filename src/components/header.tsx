@@ -30,7 +30,7 @@ export function Header() {
         <div className="bg-card flex h-14 items-center justify-between px-4 md:px-0">
           <Link
             to="/"
-            className="focus-visible:ring-ring flex h-11 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2"
+            className="focus-visible:ring-ring flex h-11 items-center gap-2 rounded-md outline-none focus-visible:ring-2"
           >
             <img src="/favicon.svg" alt="" width={28} height={28} />
             <span className="headline text-xl">{APP_NAME}</span>
@@ -40,7 +40,7 @@ export function Header() {
         <nav
           ref={navRef}
           aria-label="Platforms"
-          className="bg-card flex min-w-0 [scrollbar-width:none] overflow-x-auto max-md:sticky max-md:top-0 max-md:z-20 max-md:border-b max-md:px-1.5 md:h-full md:flex-1"
+          className="bg-card flex min-w-0 [scrollbar-width:none] overflow-x-auto max-md:sticky max-md:top-0 max-md:z-20 max-md:border-b max-md:px-1 md:h-full md:flex-1"
         >
           {platforms.map(({ id, name, path }) => (
             <Link
@@ -65,9 +65,9 @@ interface DeviceNoteProps {
 function DeviceNote({ className }: DeviceNoteProps) {
   return (
     <p
-      className={`text-muted-foreground flex items-center gap-1.5 text-xs ${className}`}
+      className={`text-muted-foreground flex items-center gap-2 text-xs ${className}`}
     >
-      <LockIcon aria-hidden className="size-3.5" />
+      <LockIcon aria-hidden className="size-4" />
       Photos stay on your device
     </p>
   );

@@ -9,7 +9,7 @@ export const instagram = defineSpec({
   description:
     'Preview your Instagram profile picture on your profile, posts, comments and messages at real size. Crop it here and export a 1080 × 1080 JPG.',
   intro:
-    'Instagram shows your picture at 150 px on your profile and 32 px almost everywhere else. If your face reads at 32, it reads anywhere.',
+    'Instagram shows your picture at 150 px on your profile, 32 px beside posts and comments, and 28 px in messages.',
   font: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
     light: {
@@ -162,7 +162,7 @@ export const linkedin = defineSpec({
   description:
     'Preview your LinkedIn profile photo on your profile, feed posts, comments and messages at real size. Crop it here and export an 800 × 800 JPG.',
   intro:
-    'Recruiters mostly meet your photo at 48 px in the feed and 56 px in messages, long before they open your profile.',
+    'LinkedIn shows your photo at 152 px on your profile, 48 px in the feed and 56 px in messages.',
   font: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
     light: {

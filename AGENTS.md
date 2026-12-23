@@ -101,6 +101,7 @@ Decisions to keep:
 - **Mockups use container queries.** Use `@xl:` and `@max-xl:` in previews, not `sm:` or `md:`, because the editor column takes part of the screen.
 - **The editor docks on phones.** Below `md`, once there is a photo, the editor becomes a panel fixed to the bottom that folds down to an export bar. The mockup stays visible above it while the crop changes.
 - **The cutting mat is the identity.** The green grid belongs to the crop area and the yellow to the main action. Keep everything else quiet.
+- **Dimension lines mark real sizes.** `DimensionLine` is always drawn at the length it names, in the size strip and beside each homepage card. Do not use it as decoration.
 
 ### Add a platform
 

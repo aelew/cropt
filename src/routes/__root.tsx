@@ -10,6 +10,9 @@ import {
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import type { PropsWithChildren } from 'react';
 
+import { CropMarks } from '../components/crop-marks';
+import { Header } from '../components/header';
+import { buttonVariants } from '../components/ui/button';
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools';
 import appCss from '../styles.css?url';
 
@@ -75,14 +78,27 @@ function RootDocument({ children }: PropsWithChildren) {
 
 function NotFound() {
   return (
-    <main className="mx-auto max-w-md px-6 py-24">
-      <h1 className="text-2xl font-semibold">There is no page here</h1>
-      <p className="text-muted-foreground mt-2">
-        The link may be mistyped.{' '}
-        <Link to="/" className="text-foreground underline underline-offset-4">
-          Go to the photo editor
-        </Link>
-      </p>
-    </main>
+    <>
+      <Header />
+      <main className="px-4 pt-6 pb-20 md:pt-20">
+        <div className="cutting-mat relative mx-auto grid aspect-square w-full max-w-sm place-items-center rounded-xl">
+          <CropMarks />
+          <div className="relative flex flex-col items-center px-12 text-center">
+            <h1 className="headline text-2xl text-balance">
+              There is no page here
+            </h1>
+            <p className="text-mat-foreground/80 mt-2 mb-4 text-sm">
+              The link may be mistyped
+            </p>
+            <Link
+              to="/"
+              className={buttonVariants({ size: 'lg', className: 'h-11 px-5' })}
+            >
+              Go to the photo editor
+            </Link>
+          </div>
+        </div>
+      </main>
+    </>
   );
 }

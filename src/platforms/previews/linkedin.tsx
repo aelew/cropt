@@ -70,7 +70,11 @@ function Profile() {
   );
 }
 
-function Post() {
+interface PostProps {
+  picture: string;
+}
+
+function Post({ picture }: PostProps) {
   return (
     <article className="text-sm/5">
       <header className="flex gap-2 px-3 pt-3">
@@ -90,7 +94,7 @@ function Post() {
         We are hiring a second designer. Tell me about something small you are
         proud of.
       </p>
-      <Picture className="aspect-[5/3]" variant={4} />
+      <Picture className={picture} variant={4} />
       <div className="text-mock-dim flex items-center gap-6 px-4 py-3 font-semibold">
         <Count Icon={ThumbsUp}>86</Count>
         <Count Icon={MessageSquareText}>12</Count>
@@ -130,7 +134,7 @@ function Feed() {
         </div>
       </aside>
       <div className={`${card} w-full max-w-[552px] flex-1 @max-2xl:flex-none`}>
-        <Post />
+        <Post picture="aspect-[5/3]" />
       </div>
     </div>
   );
@@ -318,7 +322,7 @@ function Message({ avatar, name, time, children }: MessageProps) {
 }
 
 export function LinkedinGlance() {
-  return <Post />;
+  return <Post picture="aspect-[1.91]" />;
 }
 
 export const linkedinViews: Array<PreviewView> = [

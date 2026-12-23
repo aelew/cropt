@@ -46,15 +46,15 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
         <h2 className="headline text-xl md:text-2xl">
           Every size {spec.name} uses
         </h2>
-        <p className="text-muted-foreground mt-1.5 mb-4 max-w-[62ch] text-pretty">
-          Shown at 100%, as on desktop web.
+        <p className="text-muted-foreground mt-2 mb-4 max-w-[62ch] text-pretty">
+          Shown at 100%, as on desktop web
         </p>
         <SizeStrip spec={spec} />
       </section>
 
       <section>
         <h2 className="headline text-xl md:text-2xl">What to upload</h2>
-        <p className="text-muted-foreground mt-1.5 max-w-[62ch] text-pretty">
+        <p className="text-muted-foreground mt-2 max-w-[62ch] text-pretty">
           {spec.upload.guidance}
         </p>
       </section>

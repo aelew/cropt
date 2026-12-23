@@ -1,4 +1,7 @@
+import type { CSSProperties } from 'react';
+
 import { Avatar } from '@/components/avatar';
+import { DimensionLine } from './dimension-line';
 import { MockSurface } from './mock';
 import type { PlatformSpec } from './types';
 
@@ -8,18 +11,25 @@ interface SizeStripProps {
 
 /** Every distinct size a platform uses, each over a line that measures it. */
 export function SizeStrip({ spec }: SizeStripProps) {
+  const sizes = distinctSizes(spec);
+
   return (
     <MockSurface
       spec={spec}
       className="rounded-xl border px-4 py-6 font-sans! md:px-8 md:py-8"
     >
-      <ul className="flex flex-wrap items-start gap-x-7 gap-y-8 @2xl:justify-between">
-        {distinctSizes(spec).map(({ size, labels }) => (
-          <li key={size} className="flex flex-col @2xl:self-end">
-            <Avatar size={size} />
-            <DimensionLine size={size} />
-            {/* fixed height keeps avatars level when some sizes have more labels */}
-            <p className="text-xs leading-snug @2xl:min-h-16">
+      <ul
+        className="flex flex-wrap items-start gap-x-7 gap-y-8 @2xl:justify-between"
+        style={{ '--tallest': `${sizes[0].size}px` } as CSSProperties}
+      >
+        {sizes.map(({ size, labels }) => (
+          <li key={size}>
+            {/* shared height keeps avatars level, however many labels follow */}
+            <div className="flex items-end @2xl:h-(--tallest)">
+              <Avatar size={size} />
+            </div>
+            <DimensionLine size={size} className="border-mock-dim my-2" />
+            <p className="text-xs leading-snug">
               <span className="block text-sm font-semibold tabular-nums">
                 {size} px
               </span>
@@ -33,16 +43,6 @@ export function SizeStrip({ spec }: SizeStripProps) {
         ))}
       </ul>
     </MockSurface>
-  );
-}
-
-function DimensionLine({ size }: { size: number }) {
-  return (
-    <span
-      aria-hidden
-      style={{ width: size }}
-      className="border-mock-dim relative my-2.5 block h-2 border-x before:absolute before:inset-x-0 before:top-1/2 before:border-t before:border-inherit"
-    />
   );
 }
 

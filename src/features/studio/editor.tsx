@@ -8,6 +8,7 @@ import {
 import { useEffect, useId, useState } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { CropMarks } from '@/components/crop-marks';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -46,7 +47,7 @@ export function Editor() {
         // spacing lives here, so it goes away when the editor docks
         !hasPhoto && 'max-md:mb-8',
         hasPhoto &&
-          'max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:rounded-b-none max-md:border-x-0 max-md:border-b-0 max-md:shadow-[0_-8px_30px_rgb(0_0_0/0.18)]'
+          'max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:rounded-b-none max-md:border-x-0 max-md:border-b-0 max-md:shadow-[0_-4px_16px_rgb(0_0_0/0.08)]'
       )}
     >
       {/* closing clips the panel instead of resizing it, so the crop area keeps its size */}
@@ -77,7 +78,7 @@ export function Editor() {
               <PhotoPicker
                 variant="secondary"
                 size="sm"
-                className="absolute top-2.5 right-2.5 max-md:h-9"
+                className="absolute top-3 right-3 max-md:h-9"
               >
                 Replace photo
               </PhotoPicker>
@@ -214,33 +215,5 @@ function EmptyMat() {
         </Button>
       </div>
     </div>
-  );
-}
-
-/** Circle and corner marks where the crop will be. */
-function CropMarks() {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      fill="none"
-      aria-hidden
-      className="absolute inset-4 m-auto h-[calc(100%-2rem)] max-w-[calc(100%-2rem)]"
-    >
-      <circle
-        cx="50"
-        cy="50"
-        r="49"
-        stroke="currentColor"
-        strokeOpacity="0.55"
-        strokeDasharray="4 4"
-        vectorEffect="non-scaling-stroke"
-      />
-      <path
-        d="M1 9V1h8M91 1h8v8M99 91v8h-8M9 99H1v-8"
-        stroke="var(--blade)"
-        strokeWidth="3"
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
   );
 }

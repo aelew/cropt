@@ -304,7 +304,7 @@ function Messages() {
 }
 
 export function InstagramGlance() {
-  return <Post picture="aspect-[3/2] rounded-none!" />;
+  return <Post picture="aspect-[1.91] rounded-none!" />;
 }
 
 export const instagramViews: Array<PreviewView> = [

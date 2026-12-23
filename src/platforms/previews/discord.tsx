@@ -389,6 +389,9 @@ function Channel({ icon, isActive, children }: ChannelProps) {
 export function DiscordGlance() {
   return (
     <div className="flex flex-col gap-4.25 py-5">
+      <ChatMessage name="mossy" tone={1} color="#c06a3d" time="9:38 PM">
+        who is in for tonight?
+      </ChatMessage>
       <ChatMessage time="9:41 PM">
         Me! Raid starts at eight, bring snacks.
       </ChatMessage>
