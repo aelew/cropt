@@ -1,3 +1,4 @@
-export function cn(...classes: Array<string | false | null | undefined>) {
-  return classes.filter(Boolean).join(' ');
-}
+import { twMerge } from 'tailwind-merge';
+
+// lets className props override defaults such as text size
+export const cn = twMerge;

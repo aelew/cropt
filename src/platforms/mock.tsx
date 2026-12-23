@@ -83,7 +83,8 @@ export function Picture({ className, variant = 0 }: PictureProps) {
   return (
     <svg
       viewBox="0 0 120 120"
-      preserveAspectRatio="xMidYMid slice"
+      // keeps sun out of wide banners instead of cutting through it
+      preserveAspectRatio="xMidYMax slice"
       aria-hidden
       className={cn('block w-full', className)}
     >
