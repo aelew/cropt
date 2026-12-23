@@ -35,6 +35,10 @@ Use Bun. Do not add pnpm, npm or Yarn lockfiles.
 
 There are no automated tests yet.
 
+## Code style
+
+- **Code spacing**: use the `code-spacing` skill whenever writing, refactoring, or reviewing code.
+
 ## Stack
 
 - TanStack Start with React 19, TypeScript 6 (strict) and Vite 8
