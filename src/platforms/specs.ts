@@ -107,9 +107,36 @@ export const linkedin = defineSpec({
   }
 });
 
+export const tiktok = defineSpec({
+  id: 'tiktok',
+  name: 'TikTok',
+  path: '/tiktok',
+  description:
+    'Preview your TikTok profile picture on your profile, beside videos, in comments and in messages at real size. Crop it here and export a 720 × 720 JPG.',
+  intro:
+    'Beside a video, the follow button covers the bottom edge of your picture. Leave some room under your chin.',
+  surface: { light: '#ffffff', dark: '#121212' },
+  accent: '#e0355a',
+  avatars: {
+    profile: { label: 'Profile', size: 172 },
+    video: { label: 'Beside video', size: 48 },
+    inbox: { label: 'Inbox', size: 48 },
+    comment: { label: 'Comment', size: 40 },
+    message: { label: 'Message', size: 32 },
+    reply: { label: 'Reply', size: 24 }
+  },
+  upload: {
+    size: 720,
+    type: 'image/jpeg',
+    guidance:
+      'Upload a square of at least 200 × 200 px. A 720 × 720 px file stays sharp on the profile page. TikTok masks it to a circle.'
+  }
+});
+
 export const platforms = [
   instagram,
   discord,
   x,
-  linkedin
+  linkedin,
+  tiktok
 ] satisfies Array<PlatformSpec>;
