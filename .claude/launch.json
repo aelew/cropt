@@ -6,6 +6,12 @@
       "runtimeExecutable": "bun",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "cropt-production",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "preview", "--port", "4173"],
+      "port": 4173
     }
   ]
 }
