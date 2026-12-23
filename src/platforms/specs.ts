@@ -55,4 +55,30 @@ export const discord = defineSpec({
   }
 });
 
-export const platforms = [instagram, discord] satisfies Array<PlatformSpec>;
+export const x = defineSpec({
+  id: 'x',
+  name: 'X',
+  path: '/x',
+  description:
+    'Preview your X profile picture on your profile, timeline, replies and messages at real size. Crop it here and export a 400 × 400 JPG.',
+  intro:
+    'On X your picture sits beside every post at 40 px. Quoted posts shrink it to 24 px, where only strong shapes survive.',
+  surface: { light: '#ffffff', dark: '#000000' },
+  accent: '#2a7fc9',
+  avatars: {
+    profile: { label: 'Profile', size: 128 },
+    chatIntro: { label: 'Chat header', size: 64 },
+    post: { label: 'Post', size: 40 },
+    reply: { label: 'Reply', size: 40 },
+    inbox: { label: 'Inbox', size: 40 },
+    quote: { label: 'Quoted post', size: 24 }
+  },
+  upload: {
+    size: 400,
+    type: 'image/jpeg',
+    guidance:
+      'X recommends 400 × 400 px and accepts JPG, PNG or GIF files under 2 MB. Personal accounts show the picture as a circle.'
+  }
+});
+
+export const platforms = [instagram, discord, x] satisfies Array<PlatformSpec>;

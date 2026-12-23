@@ -13,6 +13,7 @@ import { Route as StudioRouteImport } from './routes/_studio'
 import { Route as StudioIndexRouteImport } from './routes/_studio.index'
 import { Route as StudioDiscordRouteImport } from './routes/_studio.discord'
 import { Route as StudioInstagramRouteImport } from './routes/_studio.instagram'
+import { Route as StudioXRouteImport } from './routes/_studio.x'
 
 const StudioRoute = StudioRouteImport.update({
   id: '/_studio',
@@ -33,15 +34,22 @@ const StudioInstagramRoute = StudioInstagramRouteImport.update({
   path: '/instagram',
   getParentRoute: () => StudioRoute,
 } as any)
+const StudioXRoute = StudioXRouteImport.update({
+  id: '/x',
+  path: '/x',
+  getParentRoute: () => StudioRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof StudioIndexRoute
   '/discord': typeof StudioDiscordRoute
   '/instagram': typeof StudioInstagramRoute
+  '/x': typeof StudioXRoute
 }
 export interface FileRoutesByTo {
   '/discord': typeof StudioDiscordRoute
   '/instagram': typeof StudioInstagramRoute
+  '/x': typeof StudioXRoute
   '/': typeof StudioIndexRoute
 }
 export interface FileRoutesById {
@@ -49,18 +57,20 @@ export interface FileRoutesById {
   '/_studio': typeof StudioRouteWithChildren
   '/_studio/discord': typeof StudioDiscordRoute
   '/_studio/instagram': typeof StudioInstagramRoute
+  '/_studio/x': typeof StudioXRoute
   '/_studio/': typeof StudioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/discord' | '/instagram'
+  fullPaths: '/' | '/discord' | '/instagram' | '/x'
   fileRoutesByTo: FileRoutesByTo
-  to: '/discord' | '/instagram' | '/'
+  to: '/discord' | '/instagram' | '/x' | '/'
   id:
     | '__root__'
     | '/_studio'
     | '/_studio/discord'
     | '/_studio/instagram'
+    | '/_studio/x'
     | '/_studio/'
   fileRoutesById: FileRoutesById
 }
@@ -98,18 +108,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioInstagramRouteImport
       parentRoute: typeof StudioRoute
     }
+    '/_studio/x': {
+      id: '/_studio/x'
+      path: '/x'
+      fullPath: '/x'
+      preLoaderRoute: typeof StudioXRouteImport
+      parentRoute: typeof StudioRoute
+    }
   }
 }
 
 interface StudioRouteChildren {
   StudioDiscordRoute: typeof StudioDiscordRoute
   StudioInstagramRoute: typeof StudioInstagramRoute
+  StudioXRoute: typeof StudioXRoute
   StudioIndexRoute: typeof StudioIndexRoute
 }
 
 const StudioRouteChildren: StudioRouteChildren = {
   StudioDiscordRoute: StudioDiscordRoute,
   StudioInstagramRoute: StudioInstagramRoute,
+  StudioXRoute: StudioXRoute,
   StudioIndexRoute: StudioIndexRoute,
 }
 
