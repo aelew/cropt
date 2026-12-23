@@ -133,10 +133,37 @@ export const tiktok = defineSpec({
   }
 });
 
+export const youtube = defineSpec({
+  id: 'youtube',
+  name: 'YouTube',
+  path: '/youtube',
+  description:
+    'Preview your YouTube channel picture on your channel, home feed, watch page, comments and live chat at real size. Crop it here and export an 800 × 800 JPG.',
+  intro:
+    'Viewers see your channel picture at 36 px under every thumbnail, and at 24 px in replies and live chat.',
+  surface: { light: '#ffffff', dark: '#0f0f0f' },
+  accent: '#cc3b33',
+  avatars: {
+    channel: { label: 'Channel', size: 160 },
+    watch: { label: 'Watch page', size: 40 },
+    home: { label: 'Home feed', size: 36 },
+    comment: { label: 'Comment', size: 36 },
+    reply: { label: 'Reply', size: 24 },
+    liveChat: { label: 'Live chat', size: 24 }
+  },
+  upload: {
+    size: 800,
+    type: 'image/jpeg',
+    guidance:
+      'YouTube accepts JPG, PNG, BMP or still GIF files up to 15 MB. An 800 × 800 px square stays sharp at every size, and YouTube masks it to a circle.'
+  }
+});
+
 export const platforms = [
   instagram,
   discord,
   x,
   linkedin,
-  tiktok
+  tiktok,
+  youtube
 ] satisfies Array<PlatformSpec>;
