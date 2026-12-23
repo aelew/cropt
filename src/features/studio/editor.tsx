@@ -1,6 +1,7 @@
 import * as Cropper from '@zriz/react/cropper';
 
 import { CropControls } from './crop-controls';
+import { ExportPanel } from './export-panel';
 import { PhotoPicker } from './photo-picker';
 import { useStudio } from './studio-context';
 
@@ -43,6 +44,7 @@ export function Editor() {
         className="px-1 pt-4 transition-opacity inert:opacity-40"
       >
         <CropControls />
+        <ExportPanel />
       </div>
 
       {hasPhoto && (
