@@ -24,10 +24,15 @@ export function ExportPanel() {
   const { exportPlatformId, setExportPlatformId } = useStudio();
 
   return (
-    <div className="flex flex-col gap-3 max-md:gap-1">
+    <div className="flex gap-3 max-md:items-center max-md:justify-center md:flex-col">
       {!platformExport.isPlatformRoute && (
-        <Field orientation="horizontal">
-          <FieldLabel htmlFor={selectId}>Platform</FieldLabel>
+        <Field
+          orientation="horizontal"
+          className="max-md:w-auto max-md:shrink-0"
+        >
+          <FieldLabel htmlFor={selectId} className="max-md:sr-only">
+            Platform
+          </FieldLabel>
           <NativeSelect
             id={selectId}
             className="max-md:[&_select]:h-11"
@@ -75,7 +80,7 @@ export function ExportButton({
       {isExporting ? (
         <Spinner data-icon="inline-start" />
       ) : (
-        <DownloadIcon data-icon="inline-start" />
+        <DownloadIcon strokeWidth={1.5} data-icon="inline-start" />
       )}
       <span className="truncate">Export for {platform.name}</span>
     </Button>

@@ -1,8 +1,10 @@
+import { useRouter } from '@tanstack/react-router';
 import * as Cropper from '@zriz/react/cropper';
 import {
   ChevronDownIcon,
   CircleAlertIcon,
   CropIcon,
+  ImageIcon,
   ImageUpIcon
 } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
@@ -29,32 +31,44 @@ const SAMPLE_PHOTO = '/sample-portrait.jpg';
  */
 export function Editor() {
   const panelId = useId();
+  const router = useRouter();
   const { hasPhoto, isLoading, isDraggingFile, error } = useStudio();
   const [isOpen, setIsOpen] = useState(true);
 
-  // the dock covers half of a phone, so bring previews into the other half
+  // The dock leaves room for the preview above it, but not the page intro.
   useEffect(() => {
-    if (hasPhoto && window.matchMedia('(width < 48rem)').matches) {
-      document.getElementById('previews')?.scrollIntoView();
+    if (!hasPhoto) {
+      return;
     }
-  }, [hasPhoto]);
+
+    function showPreview() {
+      if (window.matchMedia('(width < 48rem)').matches) {
+        document.getElementById('previews')?.scrollIntoView();
+      }
+    }
+
+    showPreview();
+
+    return router.subscribe('onRendered', showPreview);
+  }, [hasPhoto, router]);
 
   return (
     <section
       aria-label="Photo editor"
+      data-dock-open={(hasPhoto && isOpen) || undefined}
       className={cn(
         'bg-card overflow-hidden rounded-xl border',
         // spacing lives here, so it goes away when the editor docks
         !hasPhoto && 'max-md:mb-8',
         hasPhoto &&
-          'max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:rounded-b-none max-md:border-x-0 max-md:border-b-0 max-md:shadow-[0_-4px_16px_rgb(0_0_0/0.08)]'
+          'max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:rounded-b-none max-md:border-x-0 max-md:border-b-0 max-md:shadow-[0_-4px_16px_rgb(0_0_0/0.08)] dark:max-md:shadow-none'
       )}
     >
       {/* closing clips the panel instead of resizing it, so the crop area keeps its size */}
       <div
         id={panelId}
         className={cn(
-          'grid grid-rows-[1fr] transition-[grid-template-rows,visibility] duration-300 ease-out',
+          'grid grid-rows-[1fr]',
           hasPhoto && !isOpen && 'max-md:invisible max-md:grid-rows-[0fr]'
         )}
       >
@@ -64,7 +78,7 @@ export function Editor() {
               wheel="zoom"
               className={cn(
                 'cutting-mat relative w-full p-4 md:aspect-square',
-                hasPhoto ? 'max-md:h-[27svh]' : 'max-md:h-60'
+                hasPhoto ? 'max-md:h-(--mat-height)' : 'max-md:h-60'
               )}
             >
               <Cropper.Image alt="" />
@@ -78,9 +92,14 @@ export function Editor() {
               <PhotoPicker
                 variant="secondary"
                 size="sm"
-                className="absolute top-3 right-3 max-md:h-9"
+                className="absolute top-3 right-3 max-md:h-11"
               >
-                Replace photo
+                <ImageIcon
+                  aria-hidden
+                  strokeWidth={1.5}
+                  className="md:hidden"
+                />
+                <span className="max-md:sr-only">Replace photo</span>
               </PhotoPicker>
             )}
             {isDraggingFile && (
@@ -191,7 +210,7 @@ function EmptyMat() {
       <div className="relative flex flex-col items-center gap-1 px-6 text-center">
         <p className="headline text-xl md:text-2xl">Add your photo</p>
         <p className="text-mat-foreground/80 mb-3 text-sm max-md:hidden">
-          Drop it anywhere, or paste it
+          Drop or paste a photo anywhere
         </p>
         <PhotoPicker
           size="lg"
@@ -201,7 +220,7 @@ function EmptyMat() {
           {isLoading ? (
             <Spinner data-icon="inline-start" />
           ) : (
-            <ImageUpIcon data-icon="inline-start" />
+            <ImageUpIcon strokeWidth={1.5} data-icon="inline-start" />
           )}
           Choose photo
         </PhotoPicker>
@@ -209,9 +228,9 @@ function EmptyMat() {
           variant="link"
           disabled={isLoading}
           onClick={() => void openSample()}
-          className="text-mat-foreground h-11"
+          className="text-mat-foreground decoration-mat-foreground/50 h-11 underline hover:decoration-current"
         >
-          Try a sample photo
+          Try the sample photo
         </Button>
       </div>
     </div>

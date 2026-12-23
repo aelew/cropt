@@ -31,9 +31,9 @@ export function SchemeToggle() {
           key={id}
           value={id}
           aria-label={label}
-          className="aria-pressed:bg-accent aria-pressed:text-accent-foreground max-md:h-11 max-md:min-w-11"
+          className="text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground max-md:h-11 max-md:min-w-11"
         >
-          <Icon />
+          <Icon strokeWidth={1.5} />
         </ToggleGroupItem>
       ))}
     </ToggleGroup>

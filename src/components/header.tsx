@@ -40,13 +40,13 @@ export function Header() {
         <nav
           ref={navRef}
           aria-label="Platforms"
-          className="bg-card flex min-w-0 [scrollbar-width:none] overflow-x-auto max-md:sticky max-md:top-0 max-md:z-20 max-md:border-b max-md:px-1 md:h-full md:flex-1"
+          className="bg-card flex min-w-0 [scrollbar-width:none] overflow-x-auto max-md:sticky max-md:top-0 max-md:z-20 max-md:justify-between max-md:border-b max-md:px-2 md:h-full md:flex-1"
         >
           {platforms.map(({ id, name, path }) => (
             <Link
               key={id}
               to={path}
-              className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground after:bg-ring focus-visible:ring-ring relative flex shrink-0 items-center px-3 text-sm font-medium transition-colors outline-none after:absolute after:inset-x-3 after:bottom-0 after:h-0.75 after:opacity-0 focus-visible:ring-2 focus-visible:ring-inset aria-[current=page]:after:opacity-100 max-md:h-12"
+              className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground after:bg-ring focus-visible:ring-ring relative flex shrink-0 items-center px-3 text-sm font-medium transition-colors outline-none after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:opacity-0 focus-visible:ring-2 focus-visible:ring-inset aria-[current=page]:after:opacity-100 max-md:h-11 max-md:min-w-8 max-md:justify-center max-md:px-1.5 max-md:text-[13px] md:after:inset-x-3"
             >
               {name}
             </Link>
@@ -67,7 +67,7 @@ function DeviceNote({ className }: DeviceNoteProps) {
     <p
       className={`text-muted-foreground flex items-center gap-2 text-xs ${className}`}
     >
-      <LockIcon aria-hidden className="size-4" />
+      <LockIcon strokeWidth={1.5} aria-hidden className="size-4" />
       Photos stay on your device
     </p>
   );

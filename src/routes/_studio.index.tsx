@@ -23,15 +23,15 @@ export const Route = createFileRoute('/_studio/')({
 function Home() {
   return (
     <div className="@container">
-      <div className="mb-4 flex items-center justify-between gap-4">
+      <div className="mb-3 flex items-center justify-between gap-4 md:mb-4">
         <h2 className="headline text-xl text-balance md:text-2xl">
-          Where people see it
+          Platform previews
         </h2>
         <SchemeToggle />
       </div>
       {/* flows down each column, so post mockups pair up and headings share a line */}
       <div
-        className="grid gap-x-6 gap-y-8 @2xl:grid-flow-col @2xl:grid-cols-2 @2xl:grid-rows-[repeat(var(--rows),auto)]"
+        className="grid gap-x-6 gap-y-6 md:gap-y-8 @2xl:grid-flow-col @2xl:grid-cols-2 @2xl:grid-rows-[repeat(var(--rows),auto)]"
         style={{ '--rows': Math.ceil(platforms.length / 2) } as CSSProperties}
       >
         {platforms.map((spec) => {
@@ -49,15 +49,19 @@ function Home() {
             >
               <div className="flex items-center justify-between pb-2">
                 <h3 className="font-semibold">{spec.name}</h3>
-                <span className="text-muted-foreground group-hover:text-foreground flex items-center gap-2 text-sm tabular-nums transition-colors">
+                <span className="text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground flex items-center gap-2 text-sm tabular-nums transition-colors">
                   <DimensionLine size={smallest} className="border-current" />
-                  {smallest} to {largest} px
-                  <ChevronRightIcon aria-hidden className="size-4" />
+                  {smallest}–{largest} px
+                  <ChevronRightIcon
+                    strokeWidth={1.5}
+                    aria-hidden
+                    className="size-4"
+                  />
                 </span>
               </div>
               <MockSurface
                 spec={spec}
-                className="group-hover:border-ring overflow-hidden rounded-xl border transition-colors"
+                className="group-hover:border-ring group-focus-visible:border-ring overflow-hidden rounded-xl border transition-colors"
               >
                 <Glance />
               </MockSurface>

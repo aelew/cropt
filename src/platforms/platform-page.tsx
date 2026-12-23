@@ -11,7 +11,7 @@ interface PlatformPageProps {
 
 export function PlatformPage({ spec, views }: PlatformPageProps) {
   return (
-    <div className="flex flex-col gap-10 md:gap-14">
+    <div className="flex flex-col gap-8 md:gap-12">
       <Tabs defaultValue={views[0].id} className="gap-3">
         <div className="flex items-center gap-3">
           {/* bleeds to the screen edge on phones, where the row scrolls */}
@@ -21,7 +21,7 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
               className="group-data-horizontal/tabs:max-md:h-11"
             >
               {views.map(({ id, label }) => (
-                <TabsTrigger key={id} value={id} className="px-3">
+                <TabsTrigger key={id} value={id} className="px-3 max-md:px-2">
                   {label}
                 </TabsTrigger>
               ))}
@@ -44,10 +44,10 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
 
       <section>
         <h2 className="headline text-xl md:text-2xl">
-          Every size {spec.name} uses
+          {spec.name} profile picture sizes
         </h2>
         <p className="text-muted-foreground mt-2 mb-4 max-w-[62ch] text-pretty">
-          Shown at 100%, as on desktop web
+          Shown at actual size for desktop browsers
         </p>
         <SizeStrip spec={spec} />
       </section>

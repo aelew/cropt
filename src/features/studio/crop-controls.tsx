@@ -67,8 +67,8 @@ export function CropControls() {
             Reset crop
           </Cropper.Reset>
         </div>
-        <div>
-          <div className="flex items-baseline justify-between text-sm max-md:text-xs">
+        <div className="max-md:flex max-md:items-center max-md:gap-4">
+          <div className="flex items-baseline justify-between text-sm max-md:flex-col max-md:text-xs">
             <span className="font-medium">Straighten</span>
             <Cropper.DialValue
               format={formatAngle}
@@ -77,7 +77,7 @@ export function CropControls() {
           </div>
           <Cropper.Dial
             aria-label="Straighten"
-            className="mt-4 max-md:mt-3 max-md:h-8!"
+            className="mt-4 max-md:mt-0 max-md:h-11! max-md:min-w-0 max-md:flex-1"
           >
             <Cropper.DialTicks />
           </Cropper.Dial>
