@@ -35,19 +35,7 @@ const formatAngle = (angle: number) => {
 export function CropControls() {
   return (
     <TooltipProvider delay={400}>
-      <div className="flex flex-col gap-3">
-        <div>
-          <div className="flex items-baseline justify-between text-sm">
-            <span className="font-medium">Straighten</span>
-            <Cropper.DialValue
-              format={formatAngle}
-              className="text-muted-foreground tabular-nums"
-            />
-          </div>
-          <Cropper.Dial aria-label="Straighten" className="mt-4">
-            <Cropper.DialTicks />
-          </Cropper.Dial>
-        </div>
+      <div className="flex flex-col gap-3 max-md:gap-1">
         <ZoomControl />
         <div className="-mx-2 flex items-center">
           <WithTooltip label="Rotate left">
@@ -78,6 +66,21 @@ export function CropControls() {
           >
             Reset crop
           </Cropper.Reset>
+        </div>
+        <div>
+          <div className="flex items-baseline justify-between text-sm max-md:text-xs">
+            <span className="font-medium">Straighten</span>
+            <Cropper.DialValue
+              format={formatAngle}
+              className="text-muted-foreground tabular-nums"
+            />
+          </div>
+          <Cropper.Dial
+            aria-label="Straighten"
+            className="mt-4 max-md:mt-3 max-md:h-8!"
+          >
+            <Cropper.DialTicks />
+          </Cropper.Dial>
         </div>
         <Cropper.Instructions>
           Drag the photo to move it. Arrow keys move the crop, plus and minus

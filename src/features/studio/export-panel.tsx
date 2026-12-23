@@ -2,7 +2,6 @@ import { CropperContext, useCropperValue, useZoom } from '@zriz/react';
 import { CircleAlertIcon, DownloadIcon } from 'lucide-react';
 import { use, useId } from 'react';
 
-import { Avatar } from '@/components/avatar';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Field, FieldLabel } from '@/components/ui/field';
@@ -25,12 +24,13 @@ export function ExportPanel() {
   const { exportPlatformId, setExportPlatformId } = useStudio();
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 max-md:gap-1">
       {!platformExport.isPlatformRoute && (
         <Field orientation="horizontal">
           <FieldLabel htmlFor={selectId}>Export for</FieldLabel>
           <NativeSelect
             id={selectId}
+            className="max-md:[&_select]:h-11"
             value={exportPlatformId}
             onChange={(event) => setExportPlatformId(event.target.value)}
           >
@@ -43,38 +43,14 @@ export function ExportPanel() {
         </Field>
       )}
 
-      {/* phones export from bottom bar */}
-      <ExportButton {...platformExport} className="w-full max-md:hidden" />
+      {/* phones export from the dock bar */}
+      <ExportButton {...platformExport} className="h-11 w-full max-md:hidden" />
       <ExportSize spec={platformExport.platform} />
-      {platformExport.hasFailed && <ExportError />}
-    </div>
-  );
-}
-
-/** Keeps live avatars and export in reach while a phone shows the editor or previews. */
-export function MobileExportBar() {
-  const { hasPhoto } = useStudio();
-  const platformExport = usePlatformExport();
-
-  if (!hasPhoto) {
-    return null;
-  }
-
-  return (
-    <div className="bg-background/90 fixed inset-x-0 bottom-0 z-20 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
       {platformExport.hasFailed && (
-        <div className="pb-3">
+        <div className="max-md:hidden">
           <ExportError />
         </div>
       )}
-      <div className="flex items-center gap-3">
-        <Avatar size={48} />
-        <Avatar size={32} />
-        <div className="max-[359px]:hidden">
-          <Avatar size={24} />
-        </div>
-        <ExportButton {...platformExport} className="ml-auto h-11" />
-      </div>
     </div>
   );
 }
@@ -83,7 +59,7 @@ interface ExportButtonProps extends PlatformExport {
   className?: string;
 }
 
-function ExportButton({
+export function ExportButton({
   platform,
   isExporting,
   exportPhoto,
@@ -101,12 +77,12 @@ function ExportButton({
       ) : (
         <DownloadIcon data-icon="inline-start" />
       )}
-      Export for {platform.name}
+      <span className="truncate">Export for {platform.name}</span>
     </Button>
   );
 }
 
-function ExportError() {
+export function ExportError() {
   return (
     <Alert variant="destructive">
       <CircleAlertIcon />
@@ -137,7 +113,7 @@ function ExportSize({ spec: { name, upload } }: ExportSizeProps) {
   const format = upload.type === 'image/png' ? 'PNG' : 'JPG';
 
   return (
-    <p className="text-muted-foreground text-center text-sm text-balance tabular-nums">
+    <p className="text-muted-foreground text-center text-xs text-balance tabular-nums md:text-sm">
       {width} × {width} {format}
       {reachable > width && `, zoom out for up to ${reachable}`}
       {reachable === width &&

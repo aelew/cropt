@@ -1,10 +1,11 @@
 import { Link, useLocation } from '@tanstack/react-router';
+import { LockIcon } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
-import { buttonVariants } from '@/components/ui/button';
 import { APP_NAME } from '@/lib/meta';
 import { platforms } from '@/platforms/specs';
 
+/** On phones only the platform row sticks, which `contents` allows by removing the header box. */
 export function Header() {
   const navRef = useRef<HTMLElement>(null);
   const pathname = useLocation({ select: (location) => location.pathname });
@@ -24,35 +25,50 @@ export function Header() {
   }, [pathname]);
 
   return (
-    <header className="bg-background/90 sticky top-0 z-20 border-b backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center md:gap-6 md:px-6">
-        <Link
-          to="/"
-          className="flex h-11 shrink-0 items-center gap-2.5 pr-2 pl-4 font-semibold md:px-0"
-        >
-          <img src="/favicon.svg" alt="" width={28} height={28} />
-          <span className="max-md:sr-only">{APP_NAME}</span>
-        </Link>
+    <header className="bg-card max-md:contents md:sticky md:top-0 md:z-20 md:border-b">
+      <div className="mx-auto flex max-w-7xl items-center max-md:contents md:h-14 md:gap-8 md:px-6">
+        <div className="bg-card flex h-14 items-center justify-between px-4 md:px-0">
+          <Link
+            to="/"
+            className="focus-visible:ring-ring flex h-11 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2"
+          >
+            <img src="/favicon.svg" alt="" width={28} height={28} />
+            <span className="headline text-xl">{APP_NAME}</span>
+          </Link>
+          <DeviceNote className="md:hidden" />
+        </div>
         <nav
           ref={navRef}
           aria-label="Platforms"
-          className="flex h-full min-w-0 flex-1 [scrollbar-width:none] items-center gap-1 overflow-x-auto px-2"
+          className="bg-card flex min-w-0 [scrollbar-width:none] overflow-x-auto max-md:sticky max-md:top-0 max-md:z-20 max-md:border-b max-md:px-1.5 md:h-full md:flex-1"
         >
           {platforms.map(({ id, name, path }) => (
             <Link
               key={id}
               to={path}
-              className={buttonVariants({
-                variant: 'ghost',
-                className:
-                  'text-muted-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground shrink-0 max-md:h-11'
-              })}
+              className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground after:bg-ring focus-visible:ring-ring relative flex shrink-0 items-center px-3 text-sm font-medium transition-colors outline-none after:absolute after:inset-x-3 after:bottom-0 after:h-0.75 after:opacity-0 focus-visible:ring-2 focus-visible:ring-inset aria-[current=page]:after:opacity-100 max-md:h-12"
             >
               {name}
             </Link>
           ))}
         </nav>
+        <DeviceNote className="max-lg:hidden" />
       </div>
     </header>
+  );
+}
+
+interface DeviceNoteProps {
+  className: string;
+}
+
+function DeviceNote({ className }: DeviceNoteProps) {
+  return (
+    <p
+      className={`text-muted-foreground flex items-center gap-1.5 text-xs ${className}`}
+    >
+      <LockIcon aria-hidden className="size-3.5" />
+      Photos stay on your device
+    </p>
   );
 }
