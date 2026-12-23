@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check": "bun run format:check && bun run lint && bun run typecheck",
-    "fix": "prettier --write . && eslint --fix . && tsc --noEmit",
+    "fix": "eslint --fix . && prettier --write . && tsc --noEmit",
     "deploy": "bun run build && wrangler deploy"
   },
   "dependencies": {
