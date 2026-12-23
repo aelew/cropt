@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as StudioRouteImport } from './routes/_studio'
 import { Route as StudioIndexRouteImport } from './routes/_studio.index'
+import { Route as StudioDiscordRouteImport } from './routes/_studio.discord'
 import { Route as StudioInstagramRouteImport } from './routes/_studio.instagram'
 
 const StudioRoute = StudioRouteImport.update({
@@ -22,6 +23,11 @@ const StudioIndexRoute = StudioIndexRouteImport.update({
   path: '/',
   getParentRoute: () => StudioRoute,
 } as any)
+const StudioDiscordRoute = StudioDiscordRouteImport.update({
+  id: '/discord',
+  path: '/discord',
+  getParentRoute: () => StudioRoute,
+} as any)
 const StudioInstagramRoute = StudioInstagramRouteImport.update({
   id: '/instagram',
   path: '/instagram',
@@ -30,24 +36,32 @@ const StudioInstagramRoute = StudioInstagramRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof StudioIndexRoute
+  '/discord': typeof StudioDiscordRoute
   '/instagram': typeof StudioInstagramRoute
 }
 export interface FileRoutesByTo {
+  '/discord': typeof StudioDiscordRoute
   '/instagram': typeof StudioInstagramRoute
   '/': typeof StudioIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_studio': typeof StudioRouteWithChildren
+  '/_studio/discord': typeof StudioDiscordRoute
   '/_studio/instagram': typeof StudioInstagramRoute
   '/_studio/': typeof StudioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/instagram'
+  fullPaths: '/' | '/discord' | '/instagram'
   fileRoutesByTo: FileRoutesByTo
-  to: '/instagram' | '/'
-  id: '__root__' | '/_studio' | '/_studio/instagram' | '/_studio/'
+  to: '/discord' | '/instagram' | '/'
+  id:
+    | '__root__'
+    | '/_studio'
+    | '/_studio/discord'
+    | '/_studio/instagram'
+    | '/_studio/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -70,6 +84,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioIndexRouteImport
       parentRoute: typeof StudioRoute
     }
+    '/_studio/discord': {
+      id: '/_studio/discord'
+      path: '/discord'
+      fullPath: '/discord'
+      preLoaderRoute: typeof StudioDiscordRouteImport
+      parentRoute: typeof StudioRoute
+    }
     '/_studio/instagram': {
       id: '/_studio/instagram'
       path: '/instagram'
@@ -81,11 +102,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface StudioRouteChildren {
+  StudioDiscordRoute: typeof StudioDiscordRoute
   StudioInstagramRoute: typeof StudioInstagramRoute
   StudioIndexRoute: typeof StudioIndexRoute
 }
 
 const StudioRouteChildren: StudioRouteChildren = {
+  StudioDiscordRoute: StudioDiscordRoute,
   StudioInstagramRoute: StudioInstagramRoute,
   StudioIndexRoute: StudioIndexRoute,
 }

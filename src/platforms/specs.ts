@@ -28,4 +28,31 @@ export const instagram = defineSpec({
   }
 });
 
-export const platforms = [instagram] satisfies Array<PlatformSpec>;
+export const discord = defineSpec({
+  id: 'discord',
+  name: 'Discord',
+  path: '/discord',
+  description:
+    'Preview your Discord avatar in profiles, server chat, direct messages and voice channels at real size. Crop it here and export a 1024 × 1024 PNG.',
+  intro:
+    'Discord places a status badge over the lower right of your avatar, and shrinks it to 16 px when someone replies to you.',
+  surface: { light: '#ffffff', dark: '#1a1a1e' },
+  accent: '#5c6bd8',
+  avatars: {
+    fullProfile: { label: 'Full profile', size: 120 },
+    popout: { label: 'Profile popout', size: 80 },
+    message: { label: 'Message', size: 40 },
+    memberList: { label: 'Member list', size: 32 },
+    directMessage: { label: 'Direct messages', size: 32 },
+    voice: { label: 'Voice channel', size: 24 },
+    reply: { label: 'Reply', size: 16 }
+  },
+  upload: {
+    size: 1024,
+    type: 'image/png',
+    guidance:
+      'Upload a square of at least 128 × 128 px. PNG keeps a transparent background, which then shows the page color behind it. Discord masks the square to a circle.'
+  }
+});
+
+export const platforms = [instagram, discord] satisfies Array<PlatformSpec>;
