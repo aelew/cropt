@@ -6,6 +6,25 @@ export interface AvatarSlot {
   size: number;
 }
 
+export interface PlatformColors {
+  /** Page color around content. Same as surface on most platforms. */
+  page: string;
+  /** Color directly behind avatar. It decides whether edges stay visible. */
+  surface: string;
+  ink: string;
+  dim: string;
+  line: string;
+  /** Quiet buttons and chips. */
+  fill: string;
+  /** Incoming messages, where they differ from fill. */
+  bubble?: string;
+  /** Selected rows and floating cards. */
+  raised: string;
+  /** Main buttons and outgoing messages. */
+  accent: string;
+  link: string;
+}
+
 export interface PlatformSpec {
   id: string;
   name: string;
@@ -14,10 +33,9 @@ export interface PlatformSpec {
   description: string;
   /** Visible introduction under page heading. */
   intro: string;
-  /** Page color behind avatar in each scheme. It decides whether edges stay visible. */
-  surface: Record<'light' | 'dark', string>;
-  /** Tints mockup pictures and links. */
-  accent: string;
+  /** Platform's own font stack, so visitors who have the font see it. */
+  font: string;
+  colors: Record<'light' | 'dark', PlatformColors>;
   avatars: Record<string, AvatarSlot>;
   upload: {
     /** Side of exported square in pixels. */

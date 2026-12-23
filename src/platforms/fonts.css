@@ -1,0 +1,45 @@
+/*
+ * Fonts inside mockups. Browsers download each one only when a mockup uses it.
+ * Discord and X use private fonts, so theirs are open fonts scaled to match
+ * width of the original.
+ */
+
+@font-face {
+  font-family: 'Mock Roboto';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Mock TikTok Sans';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('@fontsource-variable/tiktok-sans/files/tiktok-sans-latin-opsz-normal.woff2')
+    format('woff2');
+}
+
+/* stands in for gg sans */
+@font-face {
+  font-family: 'Mock Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  size-adjust: 96%;
+  src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2')
+    format('woff2');
+}
+
+/* stands in for Chirp */
+@font-face {
+  font-family: 'Mock Libre Franklin';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 99%;
+  src: url('@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2')
+    format('woff2');
+}

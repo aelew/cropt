@@ -1,163 +1,324 @@
-import { MessageSquareText, Repeat2, Send, ThumbsUp } from 'lucide-react';
+import {
+  Earth,
+  Ellipsis,
+  MessageSquareText,
+  Repeat2,
+  Send,
+  ThumbsUp
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { Bar, Meta, Name, Picture, Stranger } from '../mock';
+import { Meta, Name, Picture, Stranger } from '../mock';
 import { linkedin } from '../specs';
 import type { PreviewView } from '../types';
 
 const { avatars } = linkedin;
 
+const HEADLINE = 'Product designer at Fieldnote Studio';
+
+const card =
+  'bg-mock-surface border-mock-line overflow-hidden rounded-lg border';
+
+const pill = 'rounded-full border px-4 py-1.5 text-sm/4.5 font-semibold';
+
 function Profile() {
   return (
-    <div className="mx-auto max-w-[780px]">
-      <Picture className="aspect-[4/1] rounded-t-lg" />
-      <div className="px-6">
-        <div className="-mt-26 w-fit rounded-full border-4 border-(--mock-surface)">
-          <Avatar size={avatars.profile.size} />
-        </div>
-        <Name className="mt-3 block text-2xl">Your name</Name>
-        <p className="mt-1">Product designer at Fieldnote Studio</p>
-        <Meta className="mt-2 block text-sm">
-          Lisbon, Portugal, 500+ connections
-        </Meta>
-        <div className="mt-4 flex gap-2 text-sm font-semibold">
-          <span className="rounded-full bg-(--mock-accent) px-4 py-1.5 text-white">
-            Connect
-          </span>
-          <span className="border-mock-dim rounded-full border px-4 py-1.5">
-            Message
-          </span>
+    <div className="p-3 @xl:p-6">
+      <div className={`${card} mx-auto max-w-[792px] pb-6`}>
+        <Picture className="aspect-[4/1]" variant={3} />
+        <div className="px-4 @xl:px-6">
+          {/* 96 px of picture and ring overlap banner */}
+          <div className="bg-mock-surface relative -mt-24 w-fit rounded-full p-1">
+            <Avatar size={avatars.profile.size} />
+          </div>
+          <div className="mt-4 flex items-start justify-between gap-6 @xl:mt-8">
+            <div>
+              <p className="text-2xl/[30px] font-semibold">Your Name</p>
+              <p className="mt-1 text-base/5">{HEADLINE}</p>
+              <p className="text-mock-dim mt-1.5 text-sm/4.5">
+                Lisbon, Portugal ·{' '}
+                <span className="text-mock-link font-semibold">
+                  Contact info
+                </span>
+              </p>
+              <p className="text-mock-link mt-2 text-sm/4.5 font-semibold">
+                500+ connections
+              </p>
+            </div>
+            <p className="flex shrink-0 items-center gap-2 text-sm/4.5 font-semibold @max-xl:hidden">
+              <Picture variant={4} className="size-8 w-8!" />
+              Fieldnote Studio
+            </p>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span
+              className={`${pill} bg-mock-accent mock-dark:bg-mock-link mock-dark:text-black/90 border-transparent text-white`}
+            >
+              Connect
+            </span>
+            <span className={`${pill} border-mock-link text-mock-link`}>
+              Message
+            </span>
+            <span className={`${pill} border-mock-dim text-mock-dim`}>
+              More
+            </span>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-function Feed() {
-  const { sidebar, post } = avatars;
-
+function Post() {
   return (
-    <div className="grid items-start gap-6 @xl:grid-cols-[14rem_1fr]">
-      <aside className="border-mock-line overflow-hidden rounded-lg border pb-5">
-        <Picture className="h-14" />
-        <div className="px-3">
-          <div className="-mt-9.5 w-fit rounded-full border-2 border-(--mock-surface)">
-            <Avatar size={sidebar.size} />
+    <article className="text-sm/5">
+      <header className="flex gap-2 px-3 pt-3">
+        <Avatar size={avatars.post.size} />
+        <div className="min-w-0 flex-1">
+          <p className="truncate">
+            <Name className="text-base/4.5">Your Name</Name> <Meta>· 1st</Meta>
+          </p>
+          <Meta className="block truncate leading-3.75">{HEADLINE}</Meta>
+          <Meta className="flex items-center gap-1 leading-4">
+            2h · <Earth size={13} aria-hidden />
+          </Meta>
+        </div>
+        <Ellipsis size={20} aria-hidden className="text-mock-dim shrink-0" />
+      </header>
+      <p className="px-3 pt-2.5 pb-3">
+        We are hiring a second designer. Tell me about something small you are
+        proud of.
+      </p>
+      <Picture className="aspect-[5/3]" variant={4} />
+      <div className="text-mock-dim flex items-center gap-6 px-4 py-3 font-semibold">
+        <Count Icon={ThumbsUp}>86</Count>
+        <Count Icon={MessageSquareText}>12</Count>
+        <Count Icon={Repeat2}>4</Count>
+        <Send size={20} aria-hidden />
+      </div>
+    </article>
+  );
+}
+
+interface CountProps {
+  Icon: typeof ThumbsUp;
+  children: ReactNode;
+}
+
+function Count({ Icon, children }: CountProps) {
+  return (
+    <span className="flex items-center gap-1.5">
+      <Icon size={20} aria-hidden />
+      {children}
+    </span>
+  );
+}
+
+function Feed() {
+  return (
+    <div className="flex flex-wrap items-start justify-center gap-3 p-3 @xl:gap-6 @xl:p-6">
+      <aside className={`${card} w-54 pb-4 @max-2xl:w-full`}>
+        <Picture className="h-14" variant={3} />
+        <div className="px-4">
+          <div className="bg-mock-surface relative -mt-6 w-fit rounded-full p-0.5">
+            <Avatar size={avatars.sidebar.size} />
           </div>
-          <Name className="mt-2 block text-lg">Your name</Name>
-          <Meta>Product designer at Fieldnote Studio</Meta>
+          <Name className="mt-2 block text-xl/[25px]">Your Name</Name>
+          <p className="mt-0.5 text-xs/3.75">{HEADLINE}</p>
+          <Meta className="mt-1 block">Lisbon, Portugal</Meta>
         </div>
       </aside>
-      <article className="border-mock-line rounded-lg border p-4">
-        <header className="flex gap-2">
-          <Avatar size={post.size} />
-          <div>
-            <Name className="block">Your name</Name>
-            <Meta className="block">Product designer at Fieldnote Studio</Meta>
-            <Meta className="block">2h</Meta>
-          </div>
-        </header>
-        <p className="mt-3 text-sm">
-          We are hiring a second designer. Tell me what you are proud of.
-        </p>
-        <Picture className="mt-3 aspect-[16/9]" />
-        <div className="text-mock-dim flex justify-around pt-4">
-          <ThumbsUp size={20} aria-hidden />
-          <MessageSquareText size={20} aria-hidden />
-          <Repeat2 size={20} aria-hidden />
-          <Send size={20} aria-hidden />
-        </div>
-      </article>
+      <div className={`${card} w-full max-w-[552px] flex-1 @max-2xl:flex-none`}>
+        <Post />
+      </div>
     </div>
   );
 }
 
 function Comments() {
-  const { comment } = avatars;
-
   return (
-    <div className="mx-auto flex max-w-[555px] flex-col gap-5">
-      <Comment avatar={<Stranger size={comment.size} tone={2} />}>
-        <Bar className="w-32" />
-        <Bar className="w-4/5" />
-      </Comment>
-      <Comment avatar={<Avatar size={comment.size} />}>
-        <div>
-          <Name className="block">Your name</Name>
-          <Meta>Product designer at Fieldnote Studio</Meta>
-        </div>
-        <p className="text-sm">
-          Congratulations to the team. The handover notes alone are worth
-          reading.
-        </p>
-      </Comment>
-      <Comment avatar={<Stranger size={comment.size} tone={1} />}>
-        <Bar className="w-28" />
-        <Bar className="w-3/5" />
-      </Comment>
+    <div className="p-3 @xl:p-6">
+      <div
+        className={`${card} mx-auto flex max-w-[552px] flex-col gap-4 px-3 py-4`}
+      >
+        <Comment
+          name="Amara Osei"
+          headline="Head of Design at Northgate"
+          tone={3}
+          time="3h"
+        >
+          Sharing this with two people who should apply today.
+        </Comment>
+        <Comment time="2h">
+          Thank you, Amara! Send them my way, I read every note.
+        </Comment>
+        <Comment
+          name="Lukas Brandt"
+          headline="Design student, looking for internships"
+          tone={4}
+          time="1h"
+        >
+          Is the role open to people who have just graduated?
+        </Comment>
+        <Comment time="1h" isReply>
+          Yes, very much so.
+        </Comment>
+      </div>
     </div>
   );
 }
 
 interface CommentProps {
-  avatar: ReactNode;
+  /** Left out for the visitor. */
+  name?: string;
+  headline?: string;
+  tone?: number;
+  time: string;
+  isReply?: boolean;
   children: ReactNode;
 }
 
-function Comment({ avatar, children }: CommentProps) {
+function Comment({
+  name,
+  headline = HEADLINE,
+  tone,
+  time,
+  isReply,
+  children
+}: CommentProps) {
+  const { size } = avatars.comment;
+
   return (
-    <div className="flex gap-2">
-      {avatar}
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        {children}
-        <Meta className="block font-semibold">Like, Reply</Meta>
+    <div className={`flex gap-2 ${isReply ? 'pl-10' : ''}`}>
+      {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
+      <div className="min-w-0 flex-1 text-sm/5">
+        <div className="flex items-baseline gap-1">
+          <Name className="leading-4.5">{name ?? 'Your Name'}</Name>
+          {name ? (
+            <Meta>· 2nd</Meta>
+          ) : (
+            <span className="bg-mock-dim text-mock-surface rounded-xs px-1 text-xs/4 font-semibold">
+              Author
+            </span>
+          )}
+          <Meta className="ml-auto">{time}</Meta>
+        </div>
+        <Meta className="block leading-3.75">{headline}</Meta>
+        <p className="mt-2">{children}</p>
+        <Meta className="mt-1.5 block font-semibold">Like | Reply</Meta>
       </div>
     </div>
   );
 }
+
+const threads = [
+  { name: 'Amara Osei', text: 'You: Thanks again!', time: '9:02 AM', tone: 3 },
+  {
+    name: 'Lukas Brandt',
+    text: 'I sent my portfolio',
+    time: 'Dec 18',
+    tone: 4
+  },
+  { name: 'Helena Voss', text: 'Talk soon', time: 'Dec 12', tone: 1 }
+];
 
 function Messages() {
   const { inbox, message } = avatars;
 
   return (
-    <div className="grid @xl:grid-cols-[17rem_1fr]">
-      <div className="border-mock-line @max-xl:border-b @max-xl:pb-4 @xl:border-r @xl:pr-4">
-        <div className="bg-mock-raised flex items-center gap-2 border-l-4 border-(--mock-accent) p-3">
-          <Avatar size={inbox.size} />
-          <div className="min-w-0">
-            <Name className="block text-base">Your name</Name>
-            <Meta>Happy to talk on Friday</Meta>
+    <div className="p-3 @xl:p-6">
+      <div className={`${card} grid text-sm/5 @2xl:grid-cols-[18rem_1fr]`}>
+        <div className="border-mock-line @2xl:border-r">
+          <p className="border-mock-line border-b px-4 py-3 font-semibold">
+            Messaging
+          </p>
+          <div className="bg-mock-raised border-mock-link flex items-center gap-2 border-l-4 py-3 pr-4 pl-3">
+            <Avatar size={inbox.size} />
+            <Thread
+              name="Your Name"
+              text="Happy to talk on Friday"
+              time="9:41 AM"
+            />
           </div>
-        </div>
-        {[0, 2, 3].map((tone) => (
-          <div key={tone} className="flex items-center gap-2 p-3 pl-4">
-            <Stranger size={inbox.size} tone={tone} />
-            <div className="flex flex-1 flex-col gap-2">
-              <Bar className="w-28" />
-              <Bar className="w-20" />
+          {threads.map(({ tone, ...thread }) => (
+            <div key={thread.name} className="flex gap-2 pr-4 pl-4">
+              <span className="py-3">
+                <Stranger size={inbox.size} tone={tone} />
+              </span>
+              <div className="border-mock-line flex min-w-0 flex-1 items-center border-t">
+                <Thread {...thread} />
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-      <div className="flex flex-col gap-6 @max-xl:pt-6 @xl:pl-6">
-        <div className="flex gap-2">
-          <Stranger size={message.size} tone={1} />
-          <div className="flex flex-1 flex-col gap-2 pt-1">
-            <Bar className="w-24" />
-            <Bar className="w-3/4" />
-          </div>
+          ))}
         </div>
-        <div className="flex gap-2">
-          <Avatar size={message.size} />
-          <div>
-            <Name>Your name</Name> <Meta>9:41</Meta>
-            <p className="mt-1 text-sm">Happy to talk on Friday</p>
+        <div className="border-mock-line flex flex-col @max-2xl:border-t">
+          <div className="border-mock-line border-b px-4 py-2.5">
+            <Name className="block">Your Name</Name>
+            <Meta>{HEADLINE}</Meta>
+          </div>
+          <div className="mt-auto flex flex-col gap-4 px-4 pt-8 pb-5">
+            <Message
+              avatar={<Stranger size={message.size} tone={0} />}
+              name="Daniel Roth"
+              time="9:30 AM"
+            >
+              Your post about the second designer role caught my eye. Do you
+              have time this week?
+            </Message>
+            <Message
+              avatar={<Avatar size={message.size} />}
+              name="Your Name"
+              time="9:41 AM"
+            >
+              Happy to talk on Friday
+            </Message>
           </div>
         </div>
       </div>
     </div>
   );
+}
+
+interface ThreadProps {
+  name: string;
+  text: string;
+  time: string;
+}
+
+function Thread({ name, text, time }: ThreadProps) {
+  return (
+    <div className="min-w-0 flex-1">
+      <p className="flex items-baseline justify-between gap-2">
+        <span className="truncate text-base/5">{name}</span>
+        <Meta className="shrink-0">{time}</Meta>
+      </p>
+      <p className="text-mock-dim truncate">{text}</p>
+    </div>
+  );
+}
+
+interface MessageProps {
+  avatar: ReactNode;
+  name: string;
+  time: string;
+  children: ReactNode;
+}
+
+function Message({ avatar, name, time, children }: MessageProps) {
+  return (
+    <div className="flex gap-2">
+      {avatar}
+      <div className="min-w-0">
+        <Name>{name}</Name> <Meta>· {time}</Meta>
+        <p>{children}</p>
+      </div>
+    </div>
+  );
+}
+
+export function LinkedinGlance() {
+  return <Post />;
 }
 
 export const linkedinViews: Array<PreviewView> = [

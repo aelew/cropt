@@ -10,8 +10,33 @@ export const instagram = defineSpec({
     'Preview your Instagram profile picture on your profile, posts, comments and messages at real size. Crop it here and export a 1080 × 1080 JPG.',
   intro:
     'Instagram shows your picture at 150 px on your profile and 32 px almost everywhere else. If your face reads at 32, it reads anywhere.',
-  surface: { light: '#ffffff', dark: '#0c1014' },
-  accent: '#d6387f',
+  font: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  colors: {
+    light: {
+      page: '#ffffff',
+      surface: '#ffffff',
+      ink: '#000000',
+      dim: '#737373',
+      line: '#dbdfe4',
+      fill: '#f0f2f5',
+      bubble: '#f3f5f7',
+      raised: '#f3f5f7',
+      accent: '#4a5df9',
+      link: '#4150f7'
+    },
+    dark: {
+      page: '#0c1014',
+      surface: '#0c1014',
+      ink: '#f5f5f5',
+      dim: '#a8a8a8',
+      line: '#2b3036',
+      fill: '#25292e',
+      bubble: '#25292e',
+      raised: '#25292e',
+      accent: '#4a5df9',
+      link: '#708dff'
+    }
+  },
   avatars: {
     profile: { label: 'Profile', size: 150 },
     inbox: { label: 'Inbox', size: 56 },
@@ -36,14 +61,38 @@ export const discord = defineSpec({
     'Preview your Discord avatar in profiles, server chat, direct messages and voice channels at real size. Crop it here and export a 1024 × 1024 PNG.',
   intro:
     'Discord places a status badge over the lower right of your avatar, and shrinks it to 16 px when someone replies to you.',
-  surface: { light: '#ffffff', dark: '#1a1a1e' },
-  accent: '#5c6bd8',
+  font: "'gg sans', 'Mock Figtree', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  colors: {
+    light: {
+      page: '#f3f3f4',
+      surface: '#fbfbfb',
+      ink: '#2e2e34',
+      dim: '#6c6d76',
+      line: 'rgb(151 151 159 / 0.28)',
+      fill: 'rgb(151 151 159 / 0.24)',
+      raised: '#ffffff',
+      accent: '#5865f2',
+      link: '#006dd4'
+    },
+    dark: {
+      page: '#121214',
+      surface: '#1a1a1e',
+      ink: '#efeff1',
+      dim: '#96979e',
+      line: 'rgb(151 151 159 / 0.12)',
+      fill: 'rgb(151 151 159 / 0.2)',
+      raised: '#242429',
+      accent: '#5865f2',
+      link: '#4d96ee'
+    }
+  },
   avatars: {
     fullProfile: { label: 'Full profile', size: 120 },
     popout: { label: 'Profile popout', size: 80 },
     message: { label: 'Message', size: 40 },
     memberList: { label: 'Member list', size: 32 },
     directMessage: { label: 'Direct messages', size: 32 },
+    userPanel: { label: 'Your panel', size: 32 },
     voice: { label: 'Voice channel', size: 24 },
     reply: { label: 'Reply', size: 16 }
   },
@@ -63,10 +112,35 @@ export const x = defineSpec({
     'Preview your X profile picture on your profile, timeline, replies and messages at real size. Crop it here and export a 400 × 400 JPG.',
   intro:
     'On X your picture sits beside every post at 40 px. Quoted posts shrink it to 24 px, where only strong shapes survive.',
-  surface: { light: '#ffffff', dark: '#000000' },
-  accent: '#2a7fc9',
+  font: "TwitterChirp, 'Mock Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  colors: {
+    light: {
+      page: '#ffffff',
+      surface: '#ffffff',
+      ink: '#0f1419',
+      dim: '#536471',
+      line: '#eff3f4',
+      fill: '#eff3f4',
+      bubble: '#eff3f4',
+      raised: '#f7f9f9',
+      accent: '#1d9bf0',
+      link: '#1d9bf0'
+    },
+    dark: {
+      page: '#000000',
+      surface: '#000000',
+      ink: '#e7e9ea',
+      dim: '#71767b',
+      line: '#2f3336',
+      fill: '#202327',
+      bubble: '#2f3336',
+      raised: '#16181c',
+      accent: '#1d9bf0',
+      link: '#1d9bf0'
+    }
+  },
   avatars: {
-    profile: { label: 'Profile', size: 128 },
+    profile: { label: 'Profile', size: 134 },
     chatIntro: { label: 'Chat header', size: 64 },
     post: { label: 'Post', size: 40 },
     reply: { label: 'Reply', size: 40 },
@@ -89,11 +163,34 @@ export const linkedin = defineSpec({
     'Preview your LinkedIn profile photo on your profile, feed posts, comments and messages at real size. Crop it here and export an 800 × 800 JPG.',
   intro:
     'Recruiters mostly meet your photo at 48 px in the feed and 56 px in messages, long before they open your profile.',
-  surface: { light: '#ffffff', dark: '#1b1f23' },
-  accent: '#2867b2',
+  font: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  colors: {
+    light: {
+      page: '#f4f2ee',
+      surface: '#ffffff',
+      ink: 'rgb(0 0 0 / 0.9)',
+      dim: 'rgb(0 0 0 / 0.6)',
+      line: 'rgb(140 140 140 / 0.2)',
+      fill: '#f4f2ee',
+      raised: '#edf3f8',
+      accent: '#0a66c2',
+      link: '#0a66c2'
+    },
+    dark: {
+      page: '#000000',
+      surface: '#1b1f23',
+      ink: 'rgb(255 255 255 / 0.9)',
+      dim: 'rgb(255 255 255 / 0.6)',
+      line: 'rgb(140 140 140 / 0.25)',
+      fill: '#293037',
+      raised: '#293037',
+      accent: '#0a66c2',
+      link: '#71b7fb'
+    }
+  },
   avatars: {
     profile: { label: 'Profile', size: 152 },
-    sidebar: { label: 'Feed sidebar', size: 72 },
+    sidebar: { label: 'Feed sidebar', size: 76 },
     inbox: { label: 'Inbox', size: 56 },
     post: { label: 'Post', size: 48 },
     message: { label: 'Message', size: 40 },
@@ -115,8 +212,31 @@ export const tiktok = defineSpec({
     'Preview your TikTok profile picture on your profile, beside videos, in comments and in messages at real size. Crop it here and export a 720 × 720 JPG.',
   intro:
     'Beside a video, the follow button covers the bottom edge of your picture. Leave some room under your chin.',
-  surface: { light: '#ffffff', dark: '#121212' },
-  accent: '#e0355a',
+  font: "'Mock TikTok Sans', Arial, Tahoma, sans-serif",
+  colors: {
+    light: {
+      page: '#ffffff',
+      surface: '#ffffff',
+      ink: '#161823',
+      dim: 'rgb(0 0 0 / 0.48)',
+      line: 'rgb(22 24 35 / 0.12)',
+      fill: 'rgb(0 0 0 / 0.05)',
+      raised: '#f8f8f8',
+      accent: '#fe2c55',
+      link: '#fe2c55'
+    },
+    dark: {
+      page: '#000000',
+      surface: '#000000',
+      ink: 'rgb(255 255 255 / 0.9)',
+      dim: 'rgb(255 255 255 / 0.6)',
+      line: 'rgb(255 255 255 / 0.12)',
+      fill: 'rgb(255 255 255 / 0.13)',
+      raised: '#1e1e1e',
+      accent: '#fe2c55',
+      link: '#fe2c55'
+    }
+  },
   avatars: {
     profile: { label: 'Profile', size: 172 },
     video: { label: 'Beside video', size: 48 },
@@ -141,8 +261,31 @@ export const youtube = defineSpec({
     'Preview your YouTube channel picture on your channel, home feed, watch page, comments and live chat at real size. Crop it here and export an 800 × 800 JPG.',
   intro:
     'Viewers see your channel picture at 36 px under every thumbnail, and at 24 px in replies and live chat.',
-  surface: { light: '#ffffff', dark: '#0f0f0f' },
-  accent: '#cc3b33',
+  font: "'Mock Roboto', Arial, sans-serif",
+  colors: {
+    light: {
+      page: '#ffffff',
+      surface: '#ffffff',
+      ink: '#0f0f0f',
+      dim: '#606060',
+      line: 'rgb(0 0 0 / 0.1)',
+      fill: 'rgb(0 0 0 / 0.05)',
+      raised: '#ffffff',
+      accent: '#ff0033',
+      link: '#065fd4'
+    },
+    dark: {
+      page: '#0f0f0f',
+      surface: '#0f0f0f',
+      ink: '#f1f1f1',
+      dim: '#aaaaaa',
+      line: 'rgb(255 255 255 / 0.2)',
+      fill: 'rgb(255 255 255 / 0.1)',
+      raised: '#212121',
+      accent: '#ff0033',
+      link: '#3ea6ff'
+    }
+  },
   avatars: {
     channel: { label: 'Channel', size: 160 },
     watch: { label: 'Watch page', size: 40 },

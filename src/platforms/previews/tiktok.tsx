@@ -1,7 +1,20 @@
-import { Bookmark, Heart, MessageCircleMore, Plus, Share2 } from 'lucide-react';
+import {
+  Bookmark,
+  Ellipsis,
+  Forward,
+  Heart,
+  MessageCircleMore,
+  Music,
+  Play,
+  Plus,
+  Repeat2,
+  Rows3,
+  UserPlus
+} from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { Bar, Meta, Name, Picture, Stranger } from '../mock';
+import { Meta, Name, Picture, Stranger } from '../mock';
 import { tiktok } from '../specs';
 import type { PreviewView } from '../types';
 
@@ -9,65 +22,130 @@ const { avatars } = tiktok;
 
 function Profile() {
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="flex flex-wrap items-center gap-6">
+    <div className="px-4 py-6 @2xl:px-8 @2xl:py-9">
+      <div className="flex gap-5 @max-xl:flex-col @xl:gap-7">
         <Avatar size={avatars.profile.size} />
-        <div className="flex flex-col gap-4">
-          <p className="flex items-baseline gap-3">
-            <Name className="text-2xl">yourname</Name>
-            <span className="text-lg">Your name</span>
+        <div className="min-w-0 text-base/5.25">
+          <p className="flex items-center">
+            {/* profile names use the tighter display cut */}
+            <Name className="text-2xl/[30px] font-bold [font-variation-settings:'opsz'_36]">
+              Your Name
+            </Name>
+            <span className="bg-mock-line mx-3 h-4 w-px" />
+            <span className="text-mock-dim">yourname</span>
           </p>
-          <p className="text-mock-dim flex flex-wrap gap-x-5">
-            <span>
-              <b className="text-mock-ink">305</b> Following
-            </span>
-            <span>
-              <b className="text-mock-ink">612</b> Followers
-            </span>
-            <span>
-              <b className="text-mock-ink">4.8K</b> Likes
-            </span>
+          <p className="mt-1.5 flex flex-wrap gap-x-5">
+            <Stat count="305">Following</Stat>
+            <Stat count="612">Followers</Stat>
+            <Stat count="4.8K">Likes</Stat>
           </p>
-          <Bar className="w-56" />
+          <div className="mt-3.5 flex flex-wrap gap-3 font-semibold">
+            <span className="bg-mock-accent flex h-11 w-27 items-center justify-center rounded-full text-white">
+              Follow
+            </span>
+            <span className="bg-mock-fill flex h-11 items-center rounded-full px-4">
+              Message
+            </span>
+            <span className="bg-mock-fill grid size-11 place-items-center rounded-full">
+              <UserPlus size={20} aria-hidden />
+            </span>
+            <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-sm:hidden">
+              <Forward size={20} aria-hidden />
+            </span>
+          </div>
+          <p className="mt-3.5">Small walks, no filter</p>
         </div>
       </div>
-      <div className="mt-8 grid grid-cols-3 gap-3 @xl:grid-cols-4">
-        {[1, 0, 2].map((variant) => (
-          <Picture
-            key={variant}
-            variant={variant}
-            className="aspect-[3/4] rounded"
-          />
+      <div className="border-mock-line text-mock-dim mt-6 flex gap-9 border-b text-lg/6 font-medium @max-xl:justify-around @max-xl:gap-2">
+        <Tab
+          icon={<Rows3 size={20} aria-hidden className="rotate-90" />}
+          isActive
+        >
+          Videos
+        </Tab>
+        <Tab icon={<Repeat2 size={20} aria-hidden />}>Reposts</Tab>
+        <Tab icon={<Heart size={20} aria-hidden />}>Liked</Tab>
+      </div>
+      <div className="mt-5 grid grid-cols-3 gap-2 @xl:gap-4 @2xl:grid-cols-4">
+        {['1.2K', '860', '4,031', '612'].map((plays, index) => (
+          <div
+            key={plays}
+            className="relative overflow-hidden rounded last:@max-2xl:hidden"
+          >
+            <Picture variant={index + 1} className="aspect-[3/4]" />
+            <span className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-linear-to-t from-black/55 px-2.5 pt-6 pb-2 text-sm font-semibold text-white">
+              <Play size={15} aria-hidden /> {plays}
+            </span>
+          </div>
         ))}
-        <Picture className="aspect-[3/4] rounded @max-xl:hidden" variant={1} />
       </div>
     </div>
   );
 }
 
+interface StatProps {
+  count: string;
+  children: ReactNode;
+}
+
+function Stat({ count, children }: StatProps) {
+  return (
+    <span>
+      <b className="mr-1 font-bold">{count}</b> {children}
+    </span>
+  );
+}
+
+interface TabProps {
+  icon: ReactNode;
+  isActive?: boolean;
+  children: ReactNode;
+}
+
+function Tab({ icon, isActive, children }: TabProps) {
+  return (
+    <span
+      className={`-mb-px flex items-center gap-1.5 px-2 pb-3 ${isActive ? 'text-mock-ink border-mock-ink border-b-2 font-semibold' : ''}`}
+    >
+      {icon}
+      {children}
+    </span>
+  );
+}
+
+const actions = [
+  { Icon: Heart, count: '1,204' },
+  { Icon: MessageCircleMore, count: '38' },
+  { Icon: Bookmark, count: '96' },
+  { Icon: Forward, count: '17' }
+];
+
 function Video() {
   return (
-    <div className="flex items-end justify-center gap-4">
-      <div className="relative w-64 overflow-hidden rounded-2xl">
-        <Picture className="aspect-[9/16]" variant={1} />
-        <p className="text-mock-ink absolute inset-x-4 bottom-4 text-sm">
-          <Name className="block">yourname</Name>
-          Morning walk, no filter
-        </p>
+    <div className="flex items-end justify-center gap-3 px-3 py-6 @xl:gap-5 @xl:py-8">
+      <div className="relative w-full max-w-80 overflow-hidden rounded-2xl">
+        <Picture className="aspect-[9/16]" variant={2} />
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 px-4 pt-20 pb-4 text-sm/5 text-white">
+          <Name className="block text-base/6">yourname</Name>
+          <p>Morning walk, no filter</p>
+          <p className="mt-1 flex items-center gap-1.5">
+            <Music size={14} aria-hidden /> original sound - yourname
+          </p>
+        </div>
       </div>
-      <div className="text-mock-ink flex flex-col items-center gap-5 pb-2">
-        <span className="relative mb-2 block">
+      <div className="flex shrink-0 flex-col items-center">
+        <span className="relative mb-6 block">
           <Avatar size={avatars.video.size} />
-          <span className="absolute -bottom-2.5 left-1/2 grid size-6 -translate-x-1/2 place-items-center rounded-full bg-(--mock-accent) text-white">
-            <Plus size={16} strokeWidth={3} aria-hidden />
+          <span className="bg-mock-accent absolute -bottom-2.5 left-1/2 grid size-6 -translate-x-1/2 place-items-center rounded-full text-white">
+            <Plus size={15} strokeWidth={3} aria-hidden />
           </span>
         </span>
-        {[Heart, MessageCircleMore, Bookmark, Share2].map((Icon, index) => (
-          <span
-            key={index}
-            className="bg-mock-raised grid size-12 place-items-center rounded-full"
-          >
-            <Icon size={22} aria-hidden />
+        {actions.map(({ Icon, count }) => (
+          <span key={count} className="mb-2 flex flex-col items-center gap-1.5">
+            <span className="bg-mock-fill grid size-12 place-items-center rounded-full">
+              <Icon size={24} fill="currentColor" aria-hidden />
+            </span>
+            <Meta className="font-bold">{count}</Meta>
           </span>
         ))}
       </div>
@@ -76,87 +154,153 @@ function Video() {
 }
 
 function Comments() {
-  const { comment, reply } = avatars;
+  return (
+    <div className="mx-auto max-w-[544px] px-4 py-6">
+      <p className="mb-5 font-bold">38 comments</p>
+      <div className="flex flex-col gap-5">
+        <Comment name="wanda.walks" tone={1} time="4h" likes="52">
+          I could watch this for an hour
+        </Comment>
+        <VisitorThread />
+        <Comment name="petros_k" tone={2} time="1h" likes="6">
+          Where do you find these places
+        </Comment>
+      </div>
+    </div>
+  );
+}
+
+function VisitorThread() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Comment time="3h" likes="118">
+        The ending got me
+      </Comment>
+      <Comment name="wanda.walks" tone={1} time="3h" likes="9" isReply>
+        Every single time
+      </Comment>
+      <Comment time="2h" likes="4" isReply>
+        Glad it is not just me
+      </Comment>
+    </div>
+  );
+}
+
+interface CommentProps {
+  /** Left out for the visitor. */
+  name?: string;
+  tone?: number;
+  time: string;
+  likes: string;
+  isReply?: boolean;
+  children: ReactNode;
+}
+
+function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
+  const { size } = isReply ? avatars.reply : avatars.comment;
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col gap-6">
-      <div className="flex gap-3">
-        <Stranger size={comment.size} tone={1} />
-        <div className="flex flex-1 flex-col gap-2 pt-1">
-          <Bar className="w-24" />
-          <Bar className="w-4/5" />
-        </div>
+    <div className={`flex ${isReply ? 'gap-2 pl-13' : 'gap-3'}`}>
+      {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
+      <div className="min-w-0 flex-1">
+        <p className="text-mock-dim text-sm/4.5 font-medium">
+          {name ?? 'yourname'}
+        </p>
+        <p className="mt-0.5 text-base/5.25">{children}</p>
+        <p className="text-mock-dim mt-1.5 flex items-center gap-4 text-sm/4.5">
+          <span>{time}</span>
+          <span>Reply</span>
+          <span className="ml-auto flex items-center gap-1">
+            <Heart size={18} aria-hidden /> {likes}
+          </span>
+        </p>
       </div>
-      <div className="flex gap-3">
-        <Avatar size={comment.size} />
-        <div className="flex-1">
-          <Name className="text-mock-dim block">yourname</Name>
-          <p>The ending got me</p>
-          <Meta>2h, Reply</Meta>
-          <div className="mt-4 flex gap-2">
-            <Stranger size={reply.size} tone={3} />
-            <div className="flex flex-1 flex-col gap-2">
-              <Bar className="w-20" />
-              <Bar className="w-1/2" />
-            </div>
-          </div>
-          <div className="mt-4 flex gap-2">
-            <Avatar size={reply.size} />
-            <div>
-              <Name className="text-mock-dim block">yourname</Name>
-              <p>Every single time</p>
-            </div>
-          </div>
+    </div>
+  );
+}
+
+const threads = [
+  { name: 'Wanda', text: 'Shared a video', time: '10:20', tone: 1 },
+  { name: 'Petros K', text: 'Which bridge was it?', time: '12/21', tone: 2 },
+  { name: 'Sun-hee', text: 'Haha yes', time: '12/19', tone: 0 }
+];
+
+function Messages() {
+  const { inbox, message } = avatars;
+
+  return (
+    <div className="grid @2xl:grid-cols-[19rem_1fr]">
+      <div className="border-mock-line @2xl:border-r">
+        <p className="px-5 pt-5 pb-3 text-2xl/8 font-bold">Messages</p>
+        <div className="bg-mock-fill flex items-center gap-3 px-5 py-2.5">
+          <Avatar size={inbox.size} />
+          <Thread
+            name="Your Name"
+            text="You have to see this one"
+            time="9:41"
+          />
         </div>
+        {threads.map(({ tone, ...thread }) => (
+          <div
+            key={thread.name}
+            className="flex items-center gap-3 px-5 py-2.5"
+          >
+            <Stranger size={inbox.size} tone={tone} />
+            <Thread {...thread} />
+          </div>
+        ))}
       </div>
-      <div className="flex gap-3">
-        <Stranger size={comment.size} tone={2} />
-        <div className="flex flex-1 flex-col gap-2 pt-1">
-          <Bar className="w-28" />
-          <Bar className="w-3/5" />
+      <div className="border-mock-line flex flex-col @max-2xl:border-t">
+        <div className="border-mock-line flex items-center gap-3 border-b px-5 py-3">
+          <Avatar size={inbox.size} />
+          <div>
+            <Name className="block text-lg/6">Your Name</Name>
+            <Meta className="text-sm">@yourname</Meta>
+          </div>
+          <Ellipsis size={24} aria-hidden className="ml-auto" />
+        </div>
+        <div className="mt-auto flex flex-col gap-4 px-5 pt-8 pb-6">
+          <Meta className="text-center">Today 9:38</Meta>
+          <div className="flex items-start gap-3">
+            <Avatar size={message.size} />
+            <p className="bg-mock-fill rounded-xl rounded-tl-xs px-3 py-2">
+              You have to see this one
+            </p>
+          </div>
+          <div className="flex items-start justify-end gap-3">
+            <p className="bg-mock-accent rounded-xl rounded-tr-xs px-3 py-2 text-white">
+              Watching now
+            </p>
+            <Stranger size={message.size} tone={3} />
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-function Messages() {
-  const { inbox, message } = avatars;
+interface ThreadProps {
+  name: string;
+  text: string;
+  time: string;
+}
 
+function Thread({ name, text, time }: ThreadProps) {
   return (
-    <div className="grid @xl:grid-cols-[16rem_1fr]">
-      <div className="border-mock-line @max-xl:border-b @max-xl:pb-4 @xl:border-r @xl:pr-4">
-        <div className="bg-mock-raised flex items-center gap-3 rounded-lg p-3">
-          <Avatar size={inbox.size} />
-          <div>
-            <Name className="block text-base">Your name</Name>
-            <Meta>You have to see this one</Meta>
-          </div>
-        </div>
-        {[2, 0, 1].map((tone) => (
-          <div key={tone} className="flex items-center gap-3 p-3">
-            <Stranger size={inbox.size} tone={tone} />
-            <div className="flex flex-1 flex-col gap-2">
-              <Bar className="w-24" />
-              <Bar className="w-32" />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="flex flex-col gap-4 @max-xl:pt-6 @xl:pl-6">
-        <div className="flex items-start gap-3">
-          <Avatar size={message.size} />
-          <p className="bg-mock-fill rounded-xl px-3 py-2">
-            You have to see this one
-          </p>
-        </div>
-        <div className="flex items-start justify-end gap-3">
-          <p className="rounded-xl bg-(--mock-accent) px-3 py-2 text-white">
-            Watching now
-          </p>
-          <Stranger size={message.size} tone={1} />
-        </div>
-      </div>
+    <div className="min-w-0 flex-1">
+      <Name className="block truncate text-base/5.5">{name}</Name>
+      <p className="text-mock-dim flex gap-2 text-sm/5">
+        <span className="min-w-0 truncate">{text}</span>
+        <span className="shrink-0">{time}</span>
+      </p>
+    </div>
+  );
+}
+
+export function TiktokGlance() {
+  return (
+    <div className="px-4 py-5">
+      <VisitorThread />
     </div>
   );
 }

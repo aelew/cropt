@@ -1,106 +1,231 @@
-import { ChartNoAxesColumn, Heart, MessageCircle, Repeat2 } from 'lucide-react';
+import {
+  Bookmark,
+  CalendarDays,
+  ChartNoAxesColumn,
+  Ellipsis,
+  Heart,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Repeat2,
+  Upload
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { Bar, Meta, Name, Picture, Stranger } from '../mock';
+import { Name, Picture, Stranger } from '../mock';
 import { x } from '../specs';
 import type { PreviewView } from '../types';
 
 const { avatars } = x;
 
-const column = 'mx-auto max-w-[598px]';
+/** X keeps every page in one bordered column. */
+function Column({ children }: { children: ReactNode }) {
+  return (
+    <div className="border-mock-line mx-auto max-w-[600px] text-[15px]/5 @[601px]:border-x">
+      {children}
+    </div>
+  );
+}
 
 function Profile() {
+  const { profile } = avatars;
+
   return (
-    <div className={column}>
-      <Picture className="aspect-[3/1]" />
-      <div className="flex items-start justify-between px-4 pt-3">
-        <div className="-mt-20 rounded-full border-4 border-(--mock-surface)">
-          <Avatar size={avatars.profile.size} />
+    <Column>
+      <Picture className="aspect-[5/2]" variant={5} />
+      <div className="flex items-start justify-between px-4">
+        {/* half of picture and ring overlap banner */}
+        <div
+          className="bg-mock-surface rounded-full p-1"
+          style={{ marginTop: -(profile.size / 2 + 6) }}
+        >
+          <Avatar size={profile.size} />
         </div>
-        <span className="border-mock-line rounded-full border px-4 py-2 text-sm font-semibold">
-          Edit profile
-        </span>
+        <div className="flex gap-2 pt-3">
+          <RoundButton>
+            <Ellipsis size={20} aria-hidden />
+          </RoundButton>
+          <RoundButton>
+            <Mail size={20} aria-hidden />
+          </RoundButton>
+          <span className="bg-mock-ink text-mock-surface flex h-9 items-center rounded-full px-4 font-bold">
+            Follow
+          </span>
+        </div>
       </div>
-      <div className="flex flex-col gap-3 px-4 pt-3">
-        <div>
-          <Name className="block text-xl">Your name</Name>
-          <span className="text-mock-dim text-[15px]">@yourname</span>
-        </div>
-        <Bar className="w-3/4" />
-        <p className="text-mock-dim flex gap-5 text-sm">
+      <div className="px-4 pt-3">
+        <Name className="block text-xl/6 font-extrabold">Your Name</Name>
+        <span className="text-mock-dim">@yourname</span>
+        <p className="mt-3">Notes on type, maps and small tools.</p>
+        <p className="text-mock-dim mt-3 flex flex-wrap gap-x-3 gap-y-1">
+          <span className="flex items-center gap-1">
+            <MapPin size={18} aria-hidden /> Lisbon
+          </span>
+          <span className="flex items-center gap-1">
+            <CalendarDays size={18} aria-hidden /> Joined March 2016
+          </span>
+        </p>
+        <p className="text-mock-dim mt-3 flex gap-5 text-sm/4">
           <span>
-            <b className="text-mock-ink font-semibold">305</b> Following
+            <b className="text-mock-ink">305</b> Following
           </span>
           <span>
-            <b className="text-mock-ink font-semibold">612</b> Followers
+            <b className="text-mock-ink">612</b> Followers
           </span>
         </p>
       </div>
-    </div>
+      <div className="border-mock-line text-mock-dim mt-3 flex justify-between border-b px-6 font-medium">
+        <span className="text-mock-ink border-mock-accent border-b-4 py-3.5 font-bold">
+          Posts
+        </span>
+        <span className="py-3.5">Replies</span>
+        <span className="py-3.5">Media</span>
+        <span className="py-3.5 @max-sm:hidden">Likes</span>
+      </div>
+      <VisitorPost />
+    </Column>
+  );
+}
+
+function RoundButton({ children }: { children: ReactNode }) {
+  return (
+    <span className="mock-dark:border-[#536471] grid size-9 place-items-center rounded-full border border-[#cfd9de]">
+      {children}
+    </span>
   );
 }
 
 interface PostProps {
   avatar: ReactNode;
-  byline?: ReactNode;
+  name?: string;
+  handle?: string;
+  time: string;
+  /** Reply, repost, like and view counts. */
+  counts: [string, string, string, string];
   /** Draws the line that joins a post to its reply. */
   isThreaded?: boolean;
   children: ReactNode;
 }
 
-function Post({ avatar, byline, isThreaded, children }: PostProps) {
+function Post({
+  avatar,
+  name = 'Your Name',
+  handle = '@yourname',
+  time,
+  counts,
+  isThreaded,
+  children
+}: PostProps) {
+  const [replies, reposts, likes, views] = counts;
+
   return (
-    <article className="flex gap-2 px-4 pt-3">
+    <article className="flex gap-2 px-4 pt-3 text-[15px]/5">
       <div className="flex flex-col items-center gap-1">
         {avatar}
-        {isThreaded && <span className="bg-mock-line w-0.5 flex-1" />}
+        {isThreaded && (
+          <span className="mock-dark:bg-[#333639] w-0.5 flex-1 bg-[#cfd9de]" />
+        )}
       </div>
-      <div className="min-w-0 flex-1 pb-3 text-[15px]">
-        {byline ?? <Bar className="mt-1.5 mb-4 w-32" />}
+      <div className="min-w-0 flex-1 pb-3">
+        <div className="flex gap-1">
+          <p className="min-w-0 truncate">
+            <Name className="font-bold">{name}</Name>{' '}
+            <span className="text-mock-dim">
+              {handle} · {time}
+            </span>
+          </p>
+          <Ellipsis
+            size={19}
+            aria-hidden
+            className="text-mock-dim ml-auto shrink-0"
+          />
+        </div>
         {children}
-        <div className="text-mock-dim mt-3 flex max-w-md justify-between">
-          <MessageCircle size={18} aria-hidden />
-          <Repeat2 size={18} aria-hidden />
-          <Heart size={18} aria-hidden />
-          <ChartNoAxesColumn size={18} aria-hidden />
+        <div className="text-mock-dim mt-3 flex justify-between text-[13px]/4">
+          <Action Icon={MessageCircle}>{replies}</Action>
+          <Action Icon={Repeat2}>{reposts}</Action>
+          <Action Icon={Heart}>{likes}</Action>
+          <Action Icon={ChartNoAxesColumn}>{views}</Action>
+          <span className="flex gap-3">
+            <Bookmark size={18} aria-hidden className="@max-sm:hidden" />
+            <Upload size={18} aria-hidden />
+          </span>
         </div>
       </div>
     </article>
   );
 }
 
-const visitorByline = (
-  <p>
-    <Name className="text-[15px]">Your name</Name>{' '}
-    <span className="text-mock-dim">@yourname 2h</span>
-  </p>
-);
+interface ActionProps {
+  Icon: typeof Heart;
+  children: ReactNode;
+}
+
+function Action({ Icon, children }: ActionProps) {
+  return (
+    <span className="flex items-center gap-1">
+      <Icon size={18} aria-hidden />
+      {children}
+    </span>
+  );
+}
+
+function VisitorPost() {
+  return (
+    <Post
+      avatar={<Avatar size={avatars.post.size} />}
+      time="2h"
+      counts={['14', '9', '128', '4.1K']}
+    >
+      <p>Small update: new picture, same person.</p>
+    </Post>
+  );
+}
+
+function QuotePost() {
+  return (
+    <Post
+      avatar={<Stranger size={avatars.post.size} tone={2} />}
+      name="Ines Duarte"
+      handle="@inesduarte"
+      time="1h"
+      counts={['3', '1', '42', '1.8K']}
+    >
+      <p>Finally, I can tell you apart from the default one</p>
+      <div className="mock-dark:border-[#2f3336] mt-3 rounded-2xl border border-[#cfd9de] p-3">
+        <p className="flex items-center gap-1">
+          <Avatar size={avatars.quote.size} />
+          <Name className="shrink-0 font-bold">Your Name</Name>
+          <span className="text-mock-dim truncate">@yourname · 2h</span>
+        </p>
+        <p className="mt-1">Small update: new picture, same person.</p>
+      </div>
+    </Post>
+  );
+}
 
 function Timeline() {
-  const { post, quote } = avatars;
-
   return (
-    <div className={`${column} divide-mock-line divide-y`}>
-      <Post avatar={<Avatar size={post.size} />} byline={visitorByline}>
-        <p>Small update: new picture, same person.</p>
-      </Post>
-      <Post avatar={<Stranger size={post.size} tone={1} />}>
-        <Bar className="w-4/5" />
-        <div className="border-mock-line mt-3 rounded-2xl border p-3">
-          <p className="flex items-center gap-1">
-            <Avatar size={quote.size} />
-            <Name className="text-[15px]">Your name</Name>
-            <span className="text-mock-dim truncate">@yourname</span>
-          </p>
-          <p className="mt-1">Small update: new picture, same person.</p>
-        </div>
-      </Post>
-      <Post avatar={<Stranger size={post.size} tone={2} />}>
-        <Bar className="w-3/4" />
-        <Bar className="mt-2 w-2/5" />
-      </Post>
-    </div>
+    <Column>
+      <div className="divide-mock-line divide-y">
+        <VisitorPost />
+        <QuotePost />
+        <Post
+          avatar={<Stranger size={avatars.post.size} tone={4} />}
+          name="Harbor Notes"
+          handle="@harbornotes"
+          time="3h"
+          counts={['8', '21', '230', '12K']}
+        >
+          <p>The morning ferry, five minutes late and worth it.</p>
+          <Picture
+            variant={1}
+            className="mock-dark:border-[#2f3336] mt-3 aspect-video rounded-2xl border border-[#cfd9de]"
+          />
+        </Post>
+      </div>
+    </Column>
   );
 }
 
@@ -108,61 +233,112 @@ function Replies() {
   const { reply } = avatars;
 
   return (
-    <div className={column}>
-      <Post avatar={<Stranger size={reply.size} tone={3} />} isThreaded>
-        <Bar className="w-4/5" />
-        <Bar className="mt-2 w-3/5" />
+    <Column>
+      <Post
+        avatar={<Stranger size={reply.size} tone={3} />}
+        name="Marcus Bell"
+        handle="@marcusbell"
+        time="5h"
+        counts={['36', '88', '940', '51K']}
+        isThreaded
+      >
+        <p>
+          A map is a list of decisions about what to leave out. Most bad maps
+          are maps that could not decide.
+        </p>
       </Post>
-      <Post avatar={<Avatar size={reply.size} />} byline={visitorByline}>
+      <Post
+        avatar={<Avatar size={reply.size} />}
+        time="4h"
+        counts={['2', '1', '37', '1.2K']}
+      >
         <p>This is the best explanation I have read.</p>
       </Post>
       <div className="border-mock-line border-t">
-        <Post avatar={<Stranger size={reply.size} tone={0} />}>
-          <Bar className="w-1/2" />
+        <Post
+          avatar={<Stranger size={reply.size} tone={1} />}
+          name="Priya Raman"
+          handle="@priyamaps"
+          time="4h"
+          counts={['1', '0', '12', '640']}
+        >
+          <p>Saving this for my students</p>
         </Post>
       </div>
-    </div>
+    </Column>
   );
 }
+
+const threads = [
+  { name: 'Ines Duarte', text: 'Ha, exactly', time: '1h', tone: 2 },
+  { name: 'Marcus Bell', text: 'You: will do', time: '6h', tone: 3 },
+  { name: 'Priya Raman', text: 'Thanks again!', time: '2d', tone: 1 }
+];
 
 function Messages() {
   const { inbox, chatIntro } = avatars;
 
   return (
-    <div className="grid @xl:grid-cols-[16rem_1fr]">
-      <div className="border-mock-line flex flex-col gap-1 @max-xl:border-b @max-xl:pb-6 @xl:border-r @xl:pr-4">
-        <div className="bg-mock-raised flex gap-3 rounded-lg p-3">
+    <div className="grid text-[15px]/5 @2xl:grid-cols-[19rem_1fr]">
+      <div className="border-mock-line @2xl:border-r">
+        <p className="px-4 py-4 text-xl/6 font-bold">Chat</p>
+        <div className="bg-mock-fill flex gap-2 px-4 py-3">
           <Avatar size={inbox.size} />
-          <div className="min-w-0 text-[15px]">
-            <Name className="block text-[15px]">Your name</Name>
-            <Meta className="text-sm">Sent the file over</Meta>
-          </div>
+          <Thread name="Your Name" text="Sent the file over" time="3m" />
         </div>
-        {[1, 2, 3].map((tone) => (
-          <div key={tone} className="flex items-center gap-3 p-3">
+        {threads.map(({ tone, ...thread }) => (
+          <div key={thread.name} className="flex gap-2 px-4 py-3">
             <Stranger size={inbox.size} tone={tone} />
-            <div className="flex flex-1 flex-col gap-2">
-              <Bar className="w-24" />
-              <Bar className="w-32" />
-            </div>
+            <Thread {...thread} />
           </div>
         ))}
       </div>
-      <div className="@max-xl:pt-6 @xl:pl-6">
-        <div className="border-mock-line flex flex-col items-center border-b pb-6 text-center">
+      <div className="border-mock-line flex flex-col px-4 py-5 @max-2xl:border-t">
+        <div className="flex flex-col items-center pb-8 text-center">
           <Avatar size={chatIntro.size} />
-          <Name className="mt-2 text-[15px]">Your name</Name>
-          <span className="text-mock-dim text-[15px]">@yourname</span>
+          <Name className="mt-2 font-bold">Your Name</Name>
+          <span className="text-mock-dim">@yourname</span>
+          <span className="text-mock-dim mt-2 text-[13px]/4">
+            Joined March 2016 · 612 Followers
+          </span>
         </div>
-        <div className="flex flex-col gap-2 pt-6 text-[15px]">
-          <p className="bg-mock-fill w-fit rounded-3xl px-4 py-3">
+        <div className="mt-auto flex flex-col gap-1.5">
+          <p className="bg-mock-accent ml-auto w-fit rounded-3xl rounded-br-sm px-4 py-3 text-white">
+            Can you send the map?
+          </p>
+          <p className="bg-mock-bubble w-fit rounded-3xl rounded-bl-sm px-4 py-3">
             Sent the file over
           </p>
-          <p className="ml-auto w-fit rounded-3xl bg-(--mock-accent) px-4 py-3 text-white">
-            Got it, thanks
-          </p>
+          <span className="text-mock-dim text-[13px]/4">9:41 AM</span>
         </div>
       </div>
+    </div>
+  );
+}
+
+interface ThreadProps {
+  name: string;
+  text: string;
+  time: string;
+}
+
+function Thread({ name, text, time }: ThreadProps) {
+  return (
+    <div className="min-w-0 flex-1">
+      <p className="flex justify-between gap-2">
+        <Name className="truncate font-bold">{name}</Name>
+        <span className="text-mock-dim shrink-0">{time}</span>
+      </p>
+      <p className="text-mock-dim truncate">{text}</p>
+    </div>
+  );
+}
+
+export function XGlance() {
+  return (
+    <div className="divide-mock-line divide-y">
+      <VisitorPost />
+      <QuotePost />
     </div>
   );
 }

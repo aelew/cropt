@@ -1,169 +1,395 @@
+import {
+  ArrowDownWideNarrow,
+  Bookmark,
+  ChevronDown,
+  ChevronUp,
+  EllipsisVertical,
+  Forward,
+  Play,
+  SquarePlay,
+  ThumbsDown,
+  ThumbsUp,
+  UsersRound
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { Bar, Meta, Name, Picture, Stranger } from '../mock';
+import { Meta, Name, Picture, Stranger } from '../mock';
 import { youtube } from '../specs';
 import type { PreviewView } from '../types';
 
 const { avatars } = youtube;
 
+const VIDEO_TITLE = 'Building a cabin in a single weekend';
+
+function SubscribeButton({ className = '' }: { className?: string }) {
+  return (
+    <span
+      className={`bg-mock-ink text-mock-surface flex h-10 w-fit shrink-0 items-center rounded-full px-4 text-sm font-medium ${className}`}
+    >
+      Subscribe
+    </span>
+  );
+}
+
 function Channel() {
   return (
-    <div className="mx-auto max-w-3xl">
-      <Picture className="aspect-[6/1] rounded-xl" />
-      <div className="mt-4 flex flex-wrap items-center gap-6">
+    <div className="px-4 py-4 @2xl:px-8 @2xl:py-6">
+      <Picture className="aspect-[25/4] rounded-xl" />
+      <div className="mt-5 flex gap-4 @max-xl:flex-col">
         <Avatar size={avatars.channel.size} />
-        <div>
-          <Name className="block text-4xl">Your channel</Name>
-          <p className="mt-2 text-sm">
-            <b className="font-medium">@yourchannel</b>{' '}
-            <span className="text-mock-dim">612 subscribers, 48 videos</span>
+        <div className="min-w-0 text-sm/5">
+          <p className="text-3xl/10 font-bold @xl:text-4xl/[43px]">
+            Your Channel
           </p>
-          <span className="bg-mock-ink mt-4 inline-block rounded-full px-4 py-2 text-sm font-medium text-(--mock-surface)">
-            Subscribe
-          </span>
+          <p className="mt-1 flex flex-wrap items-center gap-x-2.5">
+            <span className="font-medium">@yourchannel</span>
+            <span className="flex items-center gap-1">
+              <UsersRound size={14} aria-hidden /> 612
+            </span>
+            <span className="flex items-center gap-1">
+              <SquarePlay size={14} aria-hidden /> 48
+            </span>
+          </p>
+          <p className="text-mock-dim mt-3">
+            Small buildings, slowly made{' '}
+            <span className="text-mock-ink font-medium">...more</span>
+          </p>
+          <SubscribeButton className="mt-3.5" />
         </div>
       </div>
+      <div className="border-mock-line text-mock-dim mt-4 flex gap-6 overflow-hidden border-b text-base font-medium">
+        <span className="text-mock-ink border-mock-ink border-b-2 py-3">
+          Home
+        </span>
+        <span className="py-3">Videos</span>
+        <span className="py-3">Shorts</span>
+        <span className="py-3">Playlists</span>
+        <span className="py-3">Posts</span>
+      </div>
+      <div className="mt-6 grid gap-4 @xl:grid-cols-3">
+        {[
+          { title: VIDEO_TITLE, length: '18:35' },
+          { title: 'A stove for a very small room', length: '12:08' },
+          { title: 'What the first winter broke', length: '24:51' }
+        ].map(({ title, length }, index) => (
+          <div key={title} className={index > 0 ? '@max-xl:hidden' : ''}>
+            <Thumbnail variant={[2, 4, 0][index]} length={length} />
+            <p className="mt-2 text-sm/5 font-medium">{title}</p>
+          </div>
+        ))}
+      </div>
     </div>
+  );
+}
+
+interface ThumbnailProps {
+  variant: number;
+  length: string;
+}
+
+function Thumbnail({ variant, length }: ThumbnailProps) {
+  return (
+    <div className="relative overflow-hidden rounded-xl">
+      <Picture className="aspect-video" variant={variant} />
+      <span className="absolute right-2 bottom-2 rounded bg-black/70 px-1 text-xs/5 font-medium text-white">
+        {length}
+      </span>
+    </div>
+  );
+}
+
+interface VideoCardProps extends ThumbnailProps {
+  avatar: ReactNode;
+  title: string;
+  channel: string;
+  views: string;
+  age: string;
+}
+
+function VideoCard({
+  avatar,
+  title,
+  channel,
+  views,
+  age,
+  ...thumbnail
+}: VideoCardProps) {
+  return (
+    <div>
+      <Thumbnail {...thumbnail} />
+      <div className="mt-3 flex gap-3">
+        {avatar}
+        <div className="min-w-0 flex-1">
+          <p className="line-clamp-2 text-base/5.5 font-medium">{title}</p>
+          <p className="text-mock-dim mt-1 text-sm/5">{channel}</p>
+          <p className="text-mock-dim flex items-center gap-1 text-sm/5">
+            <Play size={12} aria-hidden /> {views}
+            <span className="ml-1.5">{age}</span>
+          </p>
+        </div>
+        <EllipsisVertical size={20} aria-hidden className="shrink-0" />
+      </div>
+    </div>
+  );
+}
+
+function VisitorVideo() {
+  return (
+    <VideoCard
+      avatar={<Avatar size={avatars.home.size} />}
+      variant={2}
+      length="18:35"
+      title={VIDEO_TITLE}
+      channel="Your Channel"
+      views="1.2K"
+      age="2h ago"
+    />
   );
 }
 
 function Home() {
-  const { home } = avatars;
+  const { size } = avatars.home;
 
   return (
-    <div className="grid gap-x-4 gap-y-8 @xl:grid-cols-2">
-      <VideoCard avatar={<Avatar size={home.size} />}>
-        <p className="font-medium">Building a cabin in a single weekend</p>
-        <Meta className="mt-1 block text-sm">
-          Your channel, 1.2K views, 2 hours ago
-        </Meta>
-      </VideoCard>
-      {[1, 2, 3].map((tone) => (
-        <VideoCard
-          key={tone}
-          variant={tone}
-          avatar={<Stranger size={home.size} tone={tone} />}
-        >
-          <Bar className="mt-1 w-4/5" />
-          <Bar className="mt-3 w-1/2" />
-        </VideoCard>
-      ))}
-    </div>
-  );
-}
-
-interface VideoCardProps {
-  avatar: ReactNode;
-  variant?: number;
-  children: ReactNode;
-}
-
-function VideoCard({ avatar, variant, children }: VideoCardProps) {
-  return (
-    <div>
-      <Picture className="aspect-video rounded-xl" variant={variant} />
-      <div className="mt-3 flex gap-3">
-        {avatar}
-        <div className="min-w-0 flex-1">{children}</div>
-      </div>
+    <div className="grid gap-x-4 gap-y-8 px-4 py-4 @xl:grid-cols-2 @2xl:px-6 @2xl:py-6">
+      <VisitorVideo />
+      <VideoCard
+        avatar={<Stranger size={size} tone={3} />}
+        variant={3}
+        length="42:10"
+        title="Night trains across four countries"
+        channel="Slow Atlas"
+        views="318K"
+        age="5d ago"
+      />
+      <VideoCard
+        avatar={<Stranger size={size} tone={4} />}
+        variant={1}
+        length="9:27"
+        title="How to read the wind from the shore"
+        channel="Harbor School"
+        views="54K"
+        age="3w ago"
+      />
+      <VideoCard
+        avatar={<Stranger size={size} tone={1} />}
+        variant={5}
+        length="27:44"
+        title="800 miles of desert with one spare tire"
+        channel="Maren Drives"
+        views="1.1M"
+        age="1y ago"
+      />
     </div>
   );
 }
 
 function Watch() {
   return (
-    <div className="mx-auto max-w-2xl">
-      <Picture className="aspect-video rounded-xl" variant={1} />
-      <p className="mt-3 text-xl font-semibold">
-        Building a cabin in a single weekend
-      </p>
-      <div className="mt-3 flex items-center gap-3">
+    <div className="mx-auto max-w-[760px] px-4 py-4 @2xl:py-6">
+      <div className="relative overflow-hidden rounded-xl">
+        <Picture className="aspect-video" variant={2} />
+        <span className="absolute inset-x-3 bottom-3 h-1 rounded-full bg-white/40">
+          <span className="block h-full w-1/3 rounded-full bg-linear-to-r from-[#ff0033] from-80% to-[#ff2791]" />
+        </span>
+      </div>
+      <p className="mt-3 text-xl/7 font-bold">{VIDEO_TITLE}</p>
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-3">
         <Avatar size={avatars.watch.size} />
         <div>
-          <Name className="block text-base font-medium">Your channel</Name>
-          <Meta>612 subscribers</Meta>
+          <Name className="block text-base/5.5 font-medium">Your Channel</Name>
+          <Meta className="block leading-4.5">612 subscribers</Meta>
         </div>
-        <span className="bg-mock-ink ml-3 rounded-full px-4 py-2 text-sm font-medium text-(--mock-surface)">
-          Subscribe
-        </span>
+        <SubscribeButton className="ml-3 @max-sm:ml-auto" />
+        <div className="flex gap-2 text-sm font-medium @xl:ml-auto">
+          <span className="bg-mock-fill flex h-10 items-center rounded-full">
+            <span className="border-mock-line flex items-center gap-2 border-r px-4">
+              <ThumbsUp size={20} aria-hidden /> 94
+            </span>
+            <span className="px-4">
+              <ThumbsDown size={20} aria-hidden />
+            </span>
+          </span>
+          <span className="bg-mock-fill grid size-10 place-items-center rounded-full">
+            <Forward size={20} aria-hidden />
+          </span>
+          <span className="bg-mock-fill grid size-10 place-items-center rounded-full">
+            <Bookmark size={20} aria-hidden />
+          </span>
+        </div>
+      </div>
+      <div className="bg-mock-fill mt-3 rounded-xl p-3 text-sm/5">
+        <p className="font-medium">1.2K views&ensp;2h ago</p>
+        <p>
+          Four walls, one roof and a very patient neighbor.{' '}
+          <span className="font-medium">...more</span>
+        </p>
       </div>
     </div>
   );
 }
 
 function Comments() {
-  const { comment, reply } = avatars;
-
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-6">
-      <div className="flex gap-4">
-        <Stranger size={comment.size} tone={2} />
-        <div className="flex flex-1 flex-col gap-2 pt-1">
-          <Bar className="w-28" />
-          <Bar className="w-3/4" />
-        </div>
-      </div>
-      <div className="flex gap-4">
-        <Avatar size={comment.size} />
-        <div className="flex-1 text-sm">
-          <p>
-            <b className="text-[13px] font-medium">@yourchannel</b>{' '}
-            <Meta>2 hours ago</Meta>
-          </p>
-          <p className="mt-0.5">The joinery at 4:12 is worth rewatching.</p>
-          <div className="mt-4 flex gap-4">
-            <Stranger size={reply.size} tone={1} />
-            <div className="flex flex-1 flex-col gap-2">
-              <Bar className="w-24" />
-              <Bar className="w-1/2" />
-            </div>
-          </div>
-          <div className="mt-4 flex gap-4">
-            <Avatar size={reply.size} />
-            <div>
-              <p>
-                <b className="text-[13px] font-medium">@yourchannel</b>{' '}
-                <Meta>1 hour ago</Meta>
-              </p>
-              <p className="mt-0.5">Plans are in the description.</p>
-            </div>
-          </div>
-        </div>
+    <div className="mx-auto max-w-[760px] px-4 py-6">
+      <p className="mb-6 flex items-center gap-8 text-xl/7 font-bold">
+        128 Comments
+        <span className="flex items-center gap-2 text-sm font-medium">
+          <ArrowDownWideNarrow size={22} aria-hidden /> Sort by
+        </span>
+      </p>
+      <div className="flex flex-col gap-5">
+        <Comment name="@oakandash" tone={2} time="5 hours ago" likes="41">
+          The joinery at 4:12 is worth rewatching.
+        </Comment>
+        <Comment time="4 hours ago" likes="63" replies="2 replies">
+          That corner took longer than the whole roof.
+        </Comment>
+        <Comment
+          name="@lenabuilds"
+          tone={1}
+          time="3 hours ago"
+          likes="7"
+          isReply
+        >
+          Are the plans available anywhere?
+        </Comment>
+        <Comment time="2 hours ago" likes="12" isReply>
+          Yes, in the description.
+        </Comment>
       </div>
     </div>
   );
 }
 
+interface CommentProps {
+  /** Left out for the visitor. */
+  name?: string;
+  tone?: number;
+  time: string;
+  likes: string;
+  isReply?: boolean;
+  /** Label of the open thread below. */
+  replies?: string;
+  children: ReactNode;
+}
+
+function Comment({
+  name,
+  tone,
+  time,
+  likes,
+  isReply,
+  replies,
+  children
+}: CommentProps) {
+  const { size } = isReply ? avatars.reply : avatars.comment;
+
+  return (
+    <div className={`flex gap-4 ${isReply ? 'pl-13' : ''}`}>
+      {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
+      <div className="min-w-0 flex-1 text-sm/5">
+        <p>
+          {name ? (
+            <span className="text-[13px] font-medium">{name}</span>
+          ) : (
+            // channel owner's own comments get a filled label
+            <span className="bg-mock-dim text-mock-surface rounded-full px-1.5 py-0.5 text-xs font-medium">
+              @yourchannel
+            </span>
+          )}{' '}
+          <Meta>{time}</Meta>
+        </p>
+        <div className="mt-0.5">{children}</div>
+        <p className="mt-2 flex items-center gap-2">
+          <ThumbsUp size={17} aria-hidden />
+          <Meta>{likes}</Meta>
+          <ThumbsDown size={17} aria-hidden className="ml-2" />
+          <span className="ml-4 text-xs font-medium">Reply</span>
+        </p>
+        {replies ? (
+          <p className="text-mock-link mt-3 flex items-center gap-1.5 font-medium">
+            <ChevronUp size={18} aria-hidden /> {replies}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+const chat = [
+  { name: '@oakandash', tone: 2, text: 'made it just in time' },
+  { name: '@lenabuilds', tone: 1, text: 'the roof looks so good' },
+  { name: '@slowatlas', tone: 3, text: 'hello from Porto' }
+];
+
 function LiveChat() {
   const { liveChat } = avatars;
 
   return (
-    <div className="border-mock-line mx-auto max-w-sm rounded-xl border">
-      <p className="border-mock-line border-b px-4 py-3 font-medium">
-        Live chat
-      </p>
-      <div className="flex flex-col gap-3 p-4 text-[13px]">
-        {[1, 3, 0].map((tone) => (
-          <div key={tone} className="flex items-center gap-4">
-            <Stranger size={liveChat.size} tone={tone} />
-            <Bar className="w-16 opacity-70" />
-            <Bar className="w-32" />
-          </div>
-        ))}
-        <p className="flex items-center gap-4">
+    <div className="px-4 py-6 @xl:py-10">
+      <div className="border-mock-line mx-auto max-w-[400px] overflow-hidden rounded-xl border text-[13px]/4">
+        <p className="border-mock-line flex items-center gap-1.5 border-b px-4 py-3.5 text-base font-medium">
+          Top chat <ChevronDown size={18} aria-hidden />
+        </p>
+        <div className="flex flex-col py-2">
+          {chat.map(({ name, tone, text }) => (
+            <ChatLine
+              key={name}
+              avatar={<Stranger size={liveChat.size} tone={tone} />}
+              name={name}
+            >
+              {text}
+            </ChatLine>
+          ))}
+          <ChatLine
+            avatar={<Avatar size={liveChat.size} />}
+            name="@yourchannel"
+          >
+            Hello from Lisbon! Starting with the floor today, then the windows
+            if the rain holds off.
+          </ChatLine>
+          <ChatLine
+            avatar={<Stranger size={liveChat.size} tone={4} />}
+            name="@harborschool"
+          >
+            windows!!
+          </ChatLine>
+        </div>
+        <p className="border-mock-line flex items-center gap-4 border-t px-6 py-3">
           <Avatar size={liveChat.size} />
-          <span>
-            <span className="text-mock-dim mr-2 font-medium">@yourchannel</span>
-            Hello from Lisbon
+          <span className="bg-mock-fill text-mock-dim flex-1 rounded-full px-4 py-2.5 text-sm/5">
+            Chat...
           </span>
         </p>
-        <div className="flex items-center gap-4">
-          <Stranger size={liveChat.size} tone={2} />
-          <Bar className="w-20 opacity-70" />
-          <Bar className="w-24" />
-        </div>
       </div>
+    </div>
+  );
+}
+
+interface ChatLineProps {
+  avatar: ReactNode;
+  name: string;
+  children: ReactNode;
+}
+
+function ChatLine({ avatar, name, children }: ChatLineProps) {
+  return (
+    <div className="flex gap-4 px-6 py-1">
+      {avatar}
+      <p className="py-1">
+        <span className="text-mock-dim mr-2 font-medium">{name}</span>
+        {children}
+      </p>
+    </div>
+  );
+}
+
+export function YoutubeGlance() {
+  return (
+    <div className="p-3">
+      <VisitorVideo />
     </div>
   );
 }

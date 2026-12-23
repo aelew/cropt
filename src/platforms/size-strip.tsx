@@ -6,22 +6,21 @@ interface SizeStripProps {
   spec: PlatformSpec;
 }
 
-/** Every distinct size a platform uses, side by side on its own page color. */
+/** Every distinct size a platform uses, each over a line that measures it. */
 export function SizeStrip({ spec }: SizeStripProps) {
-  const sizes = distinctSizes(spec);
-  const tallest = sizes[0].size;
-
   return (
-    <MockSurface spec={spec} className="overflow-x-auto p-4 md:p-6">
-      <ul className="flex w-max gap-5 md:gap-7">
-        {sizes.map(({ size, labels }) => (
-          <li key={size}>
-            {/* shared height puts every avatar on one baseline */}
-            <div className="flex items-end" style={{ height: tallest }}>
-              <Avatar size={size} />
-            </div>
-            <p className="mt-3 text-xs leading-snug">
-              <span className="block font-semibold tabular-nums">
+    <MockSurface
+      spec={spec}
+      className="rounded-xl border px-4 py-6 font-sans! md:px-8 md:py-8"
+    >
+      <ul className="flex flex-wrap items-start gap-x-7 gap-y-8 @2xl:justify-between">
+        {distinctSizes(spec).map(({ size, labels }) => (
+          <li key={size} className="flex flex-col @2xl:self-end">
+            <Avatar size={size} />
+            <DimensionLine size={size} />
+            {/* fixed height keeps avatars level when some sizes have more labels */}
+            <p className="text-xs leading-snug @2xl:min-h-16">
+              <span className="block text-sm font-semibold tabular-nums">
                 {size} px
               </span>
               {labels.map((label) => (
@@ -34,6 +33,16 @@ export function SizeStrip({ spec }: SizeStripProps) {
         ))}
       </ul>
     </MockSurface>
+  );
+}
+
+function DimensionLine({ size }: { size: number }) {
+  return (
+    <span
+      aria-hidden
+      style={{ width: size }}
+      className="border-mock-dim relative my-2.5 block h-2 border-x before:absolute before:inset-x-0 before:top-1/2 before:border-t before:border-inherit"
+    />
   );
 }
 
