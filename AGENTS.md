@@ -13,9 +13,9 @@ Before editing files for a substantial task:
 
 <!-- intent-skills:end -->
 
-# Cropt
+# cropt
 
-Cropt previews a profile picture at the sizes real platforms use, then exports a file for each one. Everything runs in the browser. There is no backend, no account and no upload.
+cropt previews a profile picture at the sizes real platforms use, then exports a file for each one. Everything runs in the browser. There is no backend, no account and no upload.
 
 The mockups must be accurate: avatar size, crop shape, spacing, type sizes and colors follow the live sites. Do not copy platform logos, icons or full page chrome. Use Lucide icons, invented people and the drawn scenes in `mock.tsx`.
 

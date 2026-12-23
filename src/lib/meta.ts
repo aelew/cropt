@@ -1,6 +1,6 @@
 import type { PlatformSpec } from '@/platforms/types';
 
-export const APP_NAME = 'Cropt';
+export const APP_NAME = 'cropt';
 
 // empty when VITE_SITE_URL is unset, which leaves out absolute URLs
 const SITE_URL = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/$/, '');

@@ -1,4 +1,4 @@
-# Cropt
+# cropt
 
 See your profile picture at real size on Instagram, Discord, X, LinkedIn, TikTok and YouTube, then export a file for each one.
 
@@ -24,7 +24,7 @@ bun run check
 
 ## Deployment
 
-Cropt runs on Cloudflare Workers. Sign in once with `bunx wrangler login`, then:
+cropt runs on Cloudflare Workers. Sign in once with `bunx wrangler login`, then:
 
 ```bash
 bun run deploy
