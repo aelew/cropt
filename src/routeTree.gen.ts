@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as StudioRouteImport } from './routes/_studio'
 import { Route as StudioIndexRouteImport } from './routes/_studio.index'
+import { Route as StudioInstagramRouteImport } from './routes/_studio.instagram'
 
 const StudioRoute = StudioRouteImport.update({
   id: '/_studio',
@@ -21,24 +22,32 @@ const StudioIndexRoute = StudioIndexRouteImport.update({
   path: '/',
   getParentRoute: () => StudioRoute,
 } as any)
+const StudioInstagramRoute = StudioInstagramRouteImport.update({
+  id: '/instagram',
+  path: '/instagram',
+  getParentRoute: () => StudioRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof StudioIndexRoute
+  '/instagram': typeof StudioInstagramRoute
 }
 export interface FileRoutesByTo {
+  '/instagram': typeof StudioInstagramRoute
   '/': typeof StudioIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_studio': typeof StudioRouteWithChildren
+  '/_studio/instagram': typeof StudioInstagramRoute
   '/_studio/': typeof StudioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/instagram'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/_studio' | '/_studio/'
+  to: '/instagram' | '/'
+  id: '__root__' | '/_studio' | '/_studio/instagram' | '/_studio/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -61,14 +70,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioIndexRouteImport
       parentRoute: typeof StudioRoute
     }
+    '/_studio/instagram': {
+      id: '/_studio/instagram'
+      path: '/instagram'
+      fullPath: '/instagram'
+      preLoaderRoute: typeof StudioInstagramRouteImport
+      parentRoute: typeof StudioRoute
+    }
   }
 }
 
 interface StudioRouteChildren {
+  StudioInstagramRoute: typeof StudioInstagramRoute
   StudioIndexRoute: typeof StudioIndexRoute
 }
 
 const StudioRouteChildren: StudioRouteChildren = {
+  StudioInstagramRoute: StudioInstagramRoute,
   StudioIndexRoute: StudioIndexRoute,
 }
 

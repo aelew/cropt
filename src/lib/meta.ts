@@ -1,3 +1,5 @@
+import type { PlatformSpec } from '@/platforms/types';
+
 export const APP_NAME = 'Cropt';
 
 // empty when VITE_SITE_URL is unset, which leaves out absolute URLs
@@ -26,4 +28,12 @@ export function pageHead({ title, description, path }: PageMeta) {
     ],
     links: url ? [{ rel: 'canonical', href: url }] : []
   };
+}
+
+export function platformHead({ name, description, path }: PlatformSpec) {
+  return pageHead({
+    title: `${name} Profile Picture Preview`,
+    description,
+    path
+  });
 }

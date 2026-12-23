@@ -16,6 +16,29 @@
   --color-rule: var(--rule);
   --color-crayon: var(--crayon);
   --color-alert: var(--alert);
+
+  --color-mock-ink: var(--mock-ink);
+  --color-mock-dim: var(--mock-dim);
+  --color-mock-line: var(--mock-line);
+  --color-mock-fill: var(--mock-fill);
+  --color-mock-raised: var(--mock-raised);
+  /* muted, so visitor's picture stays most vivid thing in mockup */
+  --color-mock-scene-sky: color-mix(
+    in oklab,
+    var(--mock-accent) 9%,
+    var(--mock-fill)
+  );
+  --color-mock-scene-sun: var(--mock-surface);
+  --color-mock-scene-far: color-mix(
+    in oklab,
+    var(--mock-accent) 24%,
+    var(--mock-fill)
+  );
+  --color-mock-scene-near: color-mix(
+    in oklab,
+    var(--mock-accent) 42%,
+    var(--mock-fill)
+  );
 }
 
 :root {
@@ -41,6 +64,23 @@
     --rule: #454b57;
     --alert: #ff9d94;
   }
+}
+
+/* mockups follow preview toggle, not system theme */
+[data-mock-scheme='light'] {
+  --mock-ink: #171a20;
+  --mock-dim: #656c79;
+  --mock-line: #dfe3e8;
+  --mock-fill: #e6e9ee;
+  --mock-raised: #f2f4f7;
+}
+
+[data-mock-scheme='dark'] {
+  --mock-ink: #f1f3f6;
+  --mock-dim: #a1a8b4;
+  --mock-line: #30353e;
+  --mock-fill: #31363f;
+  --mock-raised: #1f232a;
 }
 
 @layer base {
