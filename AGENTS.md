@@ -5,8 +5,8 @@
 Use the repository’s installed Intent. If it is unavailable, report the missing dependency instead of downloading a replacement.
 Before editing files for a substantial task:
 
-- Run `bunx --no-install --package @tanstack/intent intent list` from the workspace root to see available local skills.
-- If a listed skill matches the task, run `bunx --no-install --package @tanstack/intent intent load <package>#<skill>` before changing files.
+- Run `bunx --no-install @tanstack/intent list` from the workspace root to see available local skills.
+- If a listed skill matches the task, run `bunx --no-install @tanstack/intent load <package>#<skill>` before changing files.
 - Use the loaded `SKILL.md` guidance while making the change.
 - Monorepos: when working across packages, run the skill check from the workspace root and prefer the local skill for the package being changed.
 - Multiple matches: prefer the most specific local skill for the package or concern you are changing; load additional skills only when the task spans multiple packages or concerns.
@@ -128,6 +128,7 @@ When you confirm a size, update `specs.ts` and this table together.
 
 ## Known gotchas
 
+- `intent install` writes `bunx --package @tanstack/intent intent ...` in the block at the top of this file, which Bun 1.4.5 rejects. The block is corrected by hand, so check it after running `install` again.
 - `intent install` fails without a prompt unless `intent.skills` exists in `package.json`.
 - Do not run `dev` and `preview` at the same time. On macOS the second one failed with `write EPIPE`, because the system killed `workerd` while another process held the same file. Stop both, then start one.
 - After dependencies change, restart the dev server. An old one can fail with "Failed to fetch dynamically imported module".
