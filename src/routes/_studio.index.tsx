@@ -1,8 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 
+import { Avatar } from '@/components/avatar';
 import { pageHead } from '@/lib/meta';
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute('/_studio/')({
   head: () =>
     pageHead({
       title: 'Profile Picture Preview',
@@ -15,8 +16,15 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   return (
-    <main className="mx-auto max-w-6xl px-6 py-10">
-      <h1 className="text-2xl font-semibold">Profile picture preview</h1>
-    </main>
+    <>
+      <h1 className="text-3xl font-semibold tracking-tight">
+        Profile picture preview
+      </h1>
+      <div className="mt-8 flex items-end gap-6">
+        {[160, 48, 32].map((size) => (
+          <Avatar key={size} size={size} />
+        ))}
+      </div>
+    </>
   );
 }

@@ -1,0 +1,29 @@
+import { createContext, use } from 'react';
+
+import type { CropPainter } from './crop-painter';
+
+export type PreviewScheme = 'light' | 'dark';
+
+export interface StudioContextValue {
+  painter: CropPainter;
+  hasPhoto: boolean;
+  isLoading: boolean;
+  isDraggingFile: boolean;
+  error: string | null;
+  openPhoto: (file: File) => void;
+  reportError: (message: string) => void;
+  previewScheme: PreviewScheme;
+  setPreviewScheme: (scheme: PreviewScheme) => void;
+}
+
+export const StudioContext = createContext<StudioContextValue | null>(null);
+
+export function useStudio() {
+  const studio = use(StudioContext);
+
+  if (!studio) {
+    throw new Error('useStudio must run inside StudioProvider');
+  }
+
+  return studio;
+}
