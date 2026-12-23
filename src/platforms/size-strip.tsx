@@ -12,8 +12,8 @@ export function SizeStrip({ spec }: SizeStripProps) {
   const tallest = sizes[0].size;
 
   return (
-    <MockSurface spec={spec} className="overflow-x-auto rounded-2xl p-5">
-      <ul className="flex w-max gap-7">
+    <MockSurface spec={spec} className="overflow-x-auto p-4 md:p-6">
+      <ul className="flex w-max gap-5 md:gap-7">
         {sizes.map(({ size, labels }) => (
           <li key={size}>
             {/* shared height puts every avatar on one baseline */}

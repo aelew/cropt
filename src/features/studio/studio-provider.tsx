@@ -4,6 +4,7 @@ import * as Cropper from '@zriz/react/cropper';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { PropsWithChildren } from 'react';
 
+import { platforms } from '@/platforms/specs';
 import { CropPainter } from './crop-painter';
 import { NOT_AN_IMAGE, photoErrorMessage } from './photo-errors';
 import { StudioContext } from './studio-context';
@@ -28,6 +29,9 @@ export function StudioProvider({ children }: PropsWithChildren) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [previewScheme, setPreviewScheme] = useState<PreviewScheme>('light');
+  const [exportPlatformId, setExportPlatformId] = useState<string>(
+    platforms[0].id
+  );
 
   const openPhoto = useCallback((file: File) => {
     // some systems leave type empty for formats such as HEIC, so zriz decides those
@@ -54,7 +58,9 @@ export function StudioProvider({ children }: PropsWithChildren) {
       openPhoto,
       reportError: setError,
       previewScheme,
-      setPreviewScheme
+      setPreviewScheme,
+      exportPlatformId,
+      setExportPlatformId
     }),
     [
       painter,
@@ -63,7 +69,8 @@ export function StudioProvider({ children }: PropsWithChildren) {
       isDraggingFile,
       error,
       openPhoto,
-      previewScheme
+      previewScheme,
+      exportPlatformId
     ]
   );
 

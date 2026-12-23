@@ -1,14 +1,10 @@
 import { useRef } from 'react';
-import type { ReactNode } from 'react';
+import type { ComponentProps } from 'react';
 
+import { Button } from '@/components/ui/button';
 import { useStudio } from './studio-context';
 
-interface PhotoPickerProps {
-  className?: string;
-  children: ReactNode;
-}
-
-export function PhotoPicker({ className, children }: PhotoPickerProps) {
+export function PhotoPicker(props: ComponentProps<typeof Button>) {
   const inputRef = useRef<HTMLInputElement>(null);
   const { openPhoto } = useStudio();
 
@@ -30,13 +26,7 @@ export function PhotoPicker({ className, children }: PhotoPickerProps) {
           }
         }}
       />
-      <button
-        type="button"
-        className={className}
-        onClick={() => inputRef.current?.click()}
-      >
-        {children}
-      </button>
+      <Button {...props} onClick={() => inputRef.current?.click()} />
     </>
   );
 }

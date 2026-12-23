@@ -10,11 +10,11 @@ const { avatars } = instagram;
 function Profile() {
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="flex items-center gap-6 sm:gap-16 sm:pl-10">
+      <div className="flex items-center gap-4 @xl:gap-16 @xl:pl-10">
         <Avatar size={avatars.profile.size} />
-        <div className="min-w-0 space-y-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <Name className="text-xl font-normal">yourname</Name>
+            <Name className="text-lg font-normal @xl:text-xl">yourname</Name>
             <span className="bg-mock-fill rounded-lg px-4 py-1.5 text-sm font-semibold">
               Edit profile
             </span>
@@ -30,9 +30,9 @@ function Profile() {
               <b className="font-semibold">305</b> following
             </span>
           </div>
-          <div className="space-y-2">
+          <div className="flex flex-col gap-2">
             <Name className="block">Your name</Name>
-            <Bar className="w-44" />
+            <Bar className="w-full max-w-44" />
             <Bar className="w-28" />
           </div>
         </div>
@@ -70,7 +70,7 @@ function Feed() {
 
 function Comments() {
   return (
-    <div className="mx-auto max-w-[468px] space-y-6">
+    <div className="mx-auto flex max-w-[468px] flex-col gap-6">
       <Comment avatar={<Stranger size={avatars.comment.size} tone={1} />}>
         <Bar className="w-3/4" />
         <Bar className="w-2/5" />
@@ -104,7 +104,7 @@ function Comment({ avatar, children }: CommentProps) {
   return (
     <div className="flex gap-3">
       {avatar}
-      <div className="min-w-0 flex-1 space-y-2 pt-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 pt-1">
         {children}
         <Meta className="block">3h</Meta>
       </div>
@@ -117,8 +117,8 @@ function Messages() {
   const { inbox, chatHeader, message } = avatars;
 
   return (
-    <div className="grid sm:grid-cols-[15rem_1fr]">
-      <div className="border-mock-line space-y-4 pb-6 sm:border-r sm:pr-5 sm:pb-0">
+    <div className="grid @xl:grid-cols-[15rem_1fr]">
+      <div className="border-mock-line flex flex-col gap-4 pb-6 @xl:border-r @xl:pr-5 @xl:pb-0">
         <div className="bg-mock-raised -mx-2 flex items-center gap-3 rounded-lg p-2">
           <Avatar size={inbox.size} />
           <div className="min-w-0">
@@ -129,19 +129,19 @@ function Messages() {
         {[1, 2, 3].map((tone) => (
           <div key={tone} className="flex items-center gap-3">
             <Stranger size={inbox.size} tone={tone} />
-            <div className="flex-1 space-y-2">
+            <div className="flex flex-1 flex-col gap-2">
               <Bar className="w-24" />
               <Bar className="w-16" />
             </div>
           </div>
         ))}
       </div>
-      <div className="border-mock-line max-sm:border-t max-sm:pt-4 sm:pl-5">
+      <div className="border-mock-line @max-xl:border-t @max-xl:pt-4 @xl:pl-5">
         <div className="border-mock-line flex items-center gap-3 border-b pb-4">
           <Avatar size={chatHeader.size} />
           <Name className="text-base">Your name</Name>
         </div>
-        <div className="space-y-2 pt-8">
+        <div className="flex flex-col gap-2 pt-8">
           <p className="ml-auto w-fit rounded-[18px] bg-(--mock-accent) px-3 py-2 text-sm text-white">
             Trailhead at nine?
           </p>

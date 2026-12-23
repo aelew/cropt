@@ -1,19 +1,18 @@
-import { SegmentedControl } from '@/components/segmented-control';
-import { useStudio } from '@/features/studio/studio-context';
-import type { PreviewScheme } from '@/features/studio/studio-context';
+import { MoonIcon, SunIcon } from 'lucide-react';
 
-const SCHEMES: Array<{ id: PreviewScheme; label: string }> = [
-  { id: 'light', label: 'Light' },
-  { id: 'dark', label: 'Dark' }
-];
+import { OptionToggle } from '@/components/option-toggle';
+import { useStudio } from '@/features/studio/studio-context';
 
 export function SchemeToggle() {
   const { previewScheme, setPreviewScheme } = useStudio();
 
   return (
-    <SegmentedControl
+    <OptionToggle
       label="Preview theme"
-      options={SCHEMES}
+      options={[
+        { id: 'light', label: 'Light', icon: <SunIcon /> },
+        { id: 'dark', label: 'Dark', icon: <MoonIcon /> }
+      ]}
       value={previewScheme}
       onChange={setPreviewScheme}
     />

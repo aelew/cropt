@@ -32,7 +32,7 @@ function Home() {
   const { home } = avatars;
 
   return (
-    <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2">
+    <div className="grid gap-x-4 gap-y-8 @xl:grid-cols-2">
       <VideoCard avatar={<Avatar size={home.size} />}>
         <p className="font-medium">Building a cabin in a single weekend</p>
         <Meta className="mt-1 block text-sm">
@@ -96,10 +96,10 @@ function Comments() {
   const { comment, reply } = avatars;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto flex max-w-2xl flex-col gap-6">
       <div className="flex gap-4">
         <Stranger size={comment.size} tone={2} />
-        <div className="flex-1 space-y-2 pt-1">
+        <div className="flex flex-1 flex-col gap-2 pt-1">
           <Bar className="w-28" />
           <Bar className="w-3/4" />
         </div>
@@ -114,7 +114,7 @@ function Comments() {
           <p className="mt-0.5">The joinery at 4:12 is worth rewatching.</p>
           <div className="mt-4 flex gap-4">
             <Stranger size={reply.size} tone={1} />
-            <div className="flex-1 space-y-2">
+            <div className="flex flex-1 flex-col gap-2">
               <Bar className="w-24" />
               <Bar className="w-1/2" />
             </div>
@@ -143,7 +143,7 @@ function LiveChat() {
       <p className="border-mock-line border-b px-4 py-3 font-medium">
         Live chat
       </p>
-      <div className="space-y-3 p-4 text-[13px]">
+      <div className="flex flex-col gap-3 p-4 text-[13px]">
         {[1, 3, 0].map((tone) => (
           <div key={tone} className="flex items-center gap-4">
             <Stranger size={liveChat.size} tone={tone} />

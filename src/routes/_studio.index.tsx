@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { ChevronRightIcon } from 'lucide-react';
 
+import { buttonVariants } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { pageHead } from '@/lib/meta';
 import { SchemeToggle } from '@/platforms/scheme-toggle';
 import { SizeStrip } from '@/platforms/size-strip';
@@ -19,33 +22,36 @@ export const Route = createFileRoute('/_studio/')({
 function Home() {
   return (
     <>
-      <h1 className="text-3xl font-semibold tracking-tight">
-        Profile picture preview
-      </h1>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-        <p className="text-graphite max-w-lg">
-          Crop your photo once and check it at the real size of every place it
-          shows up. The smallest ones decide whether people recognize you.
-        </p>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+          Profile picture preview
+        </h1>
         <SchemeToggle />
       </div>
+      <p className="text-muted-foreground mt-2 max-w-lg text-pretty">
+        Crop your photo once and check it at the real size of every place it
+        shows up. The smallest ones decide whether people recognize you.
+      </p>
 
-      <div className="mt-8 space-y-8">
+      <div className="mt-6 flex flex-col gap-5">
         {platforms.map((spec) => (
-          <section key={spec.id} aria-labelledby={spec.id}>
-            <div className="mb-3 flex items-baseline justify-between gap-4">
-              <h2 id={spec.id} className="text-xl font-semibold">
-                {spec.name}
-              </h2>
+          <Card key={spec.id} className="gap-0 py-0">
+            <div className="flex items-center justify-between gap-4 border-b py-2 pr-2 pl-4 md:pl-6">
+              <h2 className="text-base font-semibold">{spec.name}</h2>
               <Link
                 to={spec.path}
-                className="text-graphite decoration-rule hover:text-ink hover:decoration-ink text-sm font-medium underline underline-offset-4"
+                aria-label={`Open ${spec.name} previews`}
+                className={buttonVariants({
+                  variant: 'ghost',
+                  className: 'max-md:h-11'
+                })}
               >
-                Preview in {spec.name}
+                Open previews
+                <ChevronRightIcon data-icon="inline-end" />
               </Link>
             </div>
             <SizeStrip spec={spec} />
-          </section>
+          </Card>
         ))}
       </div>
     </>

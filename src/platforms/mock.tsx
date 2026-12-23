@@ -1,7 +1,7 @@
 import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 
 import { useStudio } from '@/features/studio/studio-context';
-import { cn } from '@/lib/cn';
+import { cn } from '@/lib/utils';
 import type { PlatformSpec } from './types';
 
 interface MockSurfaceProps extends PropsWithChildren {
@@ -16,7 +16,7 @@ export function MockSurface({ spec, className, children }: MockSurfaceProps) {
   return (
     <div
       data-mock-scheme={previewScheme}
-      className={cn('text-mock-ink bg-(--mock-surface)', className)}
+      className={cn('text-mock-ink @container bg-(--mock-surface)', className)}
       style={
         {
           '--mock-surface': spec.surface[previewScheme],

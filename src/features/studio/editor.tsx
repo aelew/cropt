@@ -1,5 +1,20 @@
 import * as Cropper from '@zriz/react/cropper';
+import { CircleAlertIcon, ImageUpIcon } from 'lucide-react';
 
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle
+} from '@/components/ui/empty';
+import { Separator } from '@/components/ui/separator';
+import { Spinner } from '@/components/ui/spinner';
+import { cn } from '@/lib/utils';
 import { CropControls } from './crop-controls';
 import { ExportPanel } from './export-panel';
 import { PhotoPicker } from './photo-picker';
@@ -10,48 +25,53 @@ const SAMPLE_PHOTO = '/sample-portrait.jpg';
 export function Editor() {
   const { hasPhoto, isLoading, isDraggingFile, error } = useStudio();
 
+  // phones hide controls until there is a photo to edit
+  const isBare = !hasPhoto && !error;
+
   return (
-    <section aria-label="Photo editor" className="bg-sheet rounded-2xl p-3">
-      <Cropper.Viewport
-        wheel="zoom"
-        data-dropping={isDraggingFile || undefined}
-        className="bg-well data-dropping:outline-crayon relative aspect-square rounded-xl p-4 text-white outline-4 -outline-offset-4 outline-transparent transition-[outline-color]"
-      >
-        <Cropper.Image alt="" />
-        <Cropper.Mask />
-        <Cropper.Area aria-label="Crop area">
-          <Cropper.Grid />
-        </Cropper.Area>
-        {!hasPhoto && <EmptyFrame />}
-        {isDraggingFile && (
-          <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center">
-            <span className="bg-crayon rounded-full px-4 py-2 text-sm font-medium text-[#1c2028]">
+    <section aria-label="Photo editor">
+      <Card size="sm" className={cn('pt-0', isBare && 'max-md:pb-0')}>
+        {/* dark well in both themes, so photo edges stay visible */}
+        <Cropper.Viewport
+          wheel="zoom"
+          data-dropping={isDraggingFile || undefined}
+          className="dark bg-background text-foreground data-dropping:outline-ring relative aspect-[4/3] max-h-[46svh] w-full p-4 outline-4 -outline-offset-4 outline-transparent transition-[outline-color] md:aspect-square"
+        >
+          <Cropper.Image alt="" />
+          <Cropper.Mask />
+          <Cropper.Area aria-label="Crop area">
+            <Cropper.Grid />
+          </Cropper.Area>
+          {!hasPhoto && <EmptyFrame />}
+          {isDraggingFile && (
+            <Badge className="pointer-events-none absolute inset-x-0 bottom-6 mx-auto">
               Drop to use this photo
-            </span>
-          </p>
-        )}
-      </Cropper.Viewport>
+            </Badge>
+          )}
+        </Cropper.Viewport>
 
-      <p
-        role="status"
-        className="text-alert px-1 text-sm not-empty:mt-3 not-empty:mb-1"
-      >
-        {error}
-      </p>
-
-      <div
-        inert={!hasPhoto || isLoading}
-        className="px-1 pt-4 transition-opacity inert:opacity-40"
-      >
-        <CropControls />
-        <ExportPanel />
-      </div>
-
-      {hasPhoto && (
-        <PhotoPicker className="border-rule hover:bg-table mt-2 h-11 w-full rounded-lg border text-sm font-medium transition-colors">
-          Replace photo
-        </PhotoPicker>
-      )}
+        <CardContent className={cn('gap-4', isBare && 'max-md:hidden')}>
+          {error && (
+            <Alert variant="destructive">
+              <CircleAlertIcon />
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+          )}
+          <div
+            inert={!hasPhoto || isLoading}
+            className="flex flex-col gap-4 transition-opacity inert:opacity-40 max-md:inert:hidden"
+          >
+            <CropControls />
+            <Separator />
+            <ExportPanel />
+          </div>
+          {hasPhoto && (
+            <PhotoPicker variant="outline" size="lg" className="max-md:h-11">
+              Replace photo
+            </PhotoPicker>
+          )}
+        </CardContent>
+      </Card>
     </section>
   );
 }
@@ -78,49 +98,38 @@ function EmptyFrame() {
   }
 
   return (
-    <div className="absolute inset-4 grid place-items-center">
-      <CropMarks />
-      <div className="relative flex max-w-60 flex-col items-center text-center">
-        <PhotoPicker className="bg-crayon h-12 rounded-full px-6 font-semibold text-[#1c2028] outline-white transition-transform active:scale-97">
-          {isLoading ? 'Opening photo' : 'Choose a photo'}
+    <Empty className="absolute inset-0 p-6">
+      <EmptyHeader>
+        <EmptyTitle>Add your photo</EmptyTitle>
+        <EmptyDescription>
+          <span className="max-md:hidden">
+            Drop it anywhere on this page, or paste it.{' '}
+          </span>
+          It never leaves your device.
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent className="gap-2">
+        <PhotoPicker
+          size="lg"
+          disabled={isLoading}
+          className="px-4 max-md:h-11"
+        >
+          {isLoading ? (
+            <Spinner data-icon="inline-start" />
+          ) : (
+            <ImageUpIcon data-icon="inline-start" />
+          )}
+          Choose photo
         </PhotoPicker>
-        <p className="mt-4 text-sm text-white/80">
-          You can also drop one anywhere on this page, or paste it. It never
-          leaves your device.
-        </p>
-        <button
-          type="button"
+        <Button
+          variant="link"
+          disabled={isLoading}
           onClick={() => void openSample()}
-          className="mt-3 rounded p-1 text-sm font-medium underline decoration-white/50 underline-offset-4 outline-white hover:decoration-white"
+          className="text-foreground max-md:h-11"
         >
           Try a sample photo
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function CropMarks() {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      aria-hidden
-      className="absolute inset-0 size-full fill-none stroke-white/40"
-    >
-      <circle
-        cx="50"
-        cy="50"
-        r="49.5"
-        strokeWidth="1"
-        strokeDasharray="4 4"
-        vectorEffect="non-scaling-stroke"
-      />
-      <path
-        d="M.5 9V.5H9M91 .5h8.5V9M99.5 91v8.5H91M9 99.5H.5V91"
-        className="stroke-white"
-        strokeWidth="2"
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
+        </Button>
+      </EmptyContent>
+    </Empty>
   );
 }

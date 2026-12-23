@@ -38,7 +38,7 @@ function Feed() {
   const { sidebar, post } = avatars;
 
   return (
-    <div className="grid items-start gap-6 md:grid-cols-[14rem_1fr]">
+    <div className="grid items-start gap-6 @xl:grid-cols-[14rem_1fr]">
       <aside className="border-mock-line overflow-hidden rounded-lg border pb-5">
         <Picture className="h-14" />
         <div className="px-3">
@@ -77,7 +77,7 @@ function Comments() {
   const { comment } = avatars;
 
   return (
-    <div className="mx-auto max-w-[555px] space-y-5">
+    <div className="mx-auto flex max-w-[555px] flex-col gap-5">
       <Comment avatar={<Stranger size={comment.size} tone={2} />}>
         <Bar className="w-32" />
         <Bar className="w-4/5" />
@@ -109,7 +109,7 @@ function Comment({ avatar, children }: CommentProps) {
   return (
     <div className="flex gap-2">
       {avatar}
-      <div className="min-w-0 flex-1 space-y-2">
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
         {children}
         <Meta className="block font-semibold">Like, Reply</Meta>
       </div>
@@ -121,8 +121,8 @@ function Messages() {
   const { inbox, message } = avatars;
 
   return (
-    <div className="grid sm:grid-cols-[17rem_1fr]">
-      <div className="border-mock-line max-sm:border-b max-sm:pb-4 sm:border-r sm:pr-4">
+    <div className="grid @xl:grid-cols-[17rem_1fr]">
+      <div className="border-mock-line @max-xl:border-b @max-xl:pb-4 @xl:border-r @xl:pr-4">
         <div className="bg-mock-raised flex items-center gap-2 border-l-4 border-(--mock-accent) p-3">
           <Avatar size={inbox.size} />
           <div className="min-w-0">
@@ -133,17 +133,17 @@ function Messages() {
         {[0, 2, 3].map((tone) => (
           <div key={tone} className="flex items-center gap-2 p-3 pl-4">
             <Stranger size={inbox.size} tone={tone} />
-            <div className="flex-1 space-y-2">
+            <div className="flex flex-1 flex-col gap-2">
               <Bar className="w-28" />
               <Bar className="w-20" />
             </div>
           </div>
         ))}
       </div>
-      <div className="space-y-6 max-sm:pt-6 sm:pl-6">
+      <div className="flex flex-col gap-6 @max-xl:pt-6 @xl:pl-6">
         <div className="flex gap-2">
           <Stranger size={message.size} tone={1} />
-          <div className="flex-1 space-y-2 pt-1">
+          <div className="flex flex-1 flex-col gap-2 pt-1">
             <Bar className="w-24" />
             <Bar className="w-3/4" />
           </div>

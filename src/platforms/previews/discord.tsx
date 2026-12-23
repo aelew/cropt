@@ -76,7 +76,7 @@ function ProfileCard({ size, className, banner }: ProfileCardProps) {
         </div>
         <Name className="mt-2 block text-xl">Your name</Name>
         <span className="text-sm">yourname</span>
-        <div className="mt-4 space-y-2">
+        <div className="mt-4 flex flex-col gap-2">
           <Bar className="w-4/5" />
           <Bar className="w-3/5" />
         </div>
@@ -89,8 +89,8 @@ function ServerChat() {
   const { message, reply, memberList } = avatars;
 
   return (
-    <div className="grid gap-8 md:grid-cols-[1fr_12rem]">
-      <div className="space-y-6">
+    <div className="grid gap-8 @xl:grid-cols-[1fr_12rem]">
+      <div className="flex min-w-0 flex-col gap-6">
         <ChatMessage avatar={<Stranger size={message.size} tone={2} />}>
           <Bar className="mt-1 w-24 opacity-70" />
           <Bar className="mt-3 w-3/4" />
@@ -102,7 +102,7 @@ function ServerChat() {
         </ChatMessage>
         <div>
           <div className="mb-1 flex items-center gap-1 pl-5">
-            <span className="border-mock-fill mt-2 h-3 w-8 rounded-tl-md border-t-2 border-l-2" />
+            <span className="border-mock-fill mt-2 h-3 w-8 shrink-0 rounded-tl-md border-t-2 border-l-2" />
             <Avatar size={reply.size} />
             <span className="text-mock-dim truncate text-sm">
               <span className="font-medium">Your name</span> Raid starts at
@@ -115,7 +115,7 @@ function ServerChat() {
           </ChatMessage>
         </div>
       </div>
-      <div className="border-mock-line space-y-3 max-md:border-t max-md:pt-6 md:border-l md:pl-5">
+      <div className="border-mock-line flex flex-col gap-3 @max-xl:border-t @max-xl:pt-6 @xl:border-l @xl:pl-5">
         <Meta className="block font-medium">Online, 3</Meta>
         <div className="flex items-center gap-3">
           <Presence size={memberList.size}>
@@ -154,8 +154,8 @@ function DirectMessages() {
   const { directMessage, popout, message } = avatars;
 
   return (
-    <div className="grid gap-8 md:grid-cols-[14rem_1fr]">
-      <div className="border-mock-line space-y-1 max-md:border-b max-md:pb-6 md:border-r md:pr-4">
+    <div className="grid gap-8 @xl:grid-cols-[14rem_1fr]">
+      <div className="border-mock-line flex flex-col gap-1 @max-xl:border-b @max-xl:pb-6 @xl:border-r @xl:pr-4">
         <div className="bg-mock-fill flex items-center gap-3 rounded-lg px-2 py-1.5">
           <Presence size={directMessage.size} ring="var(--mock-fill)">
             <Avatar size={directMessage.size} />
@@ -191,7 +191,7 @@ function Voice() {
   const { voice } = avatars;
 
   return (
-    <div className="mx-auto max-w-72 space-y-1">
+    <div className="mx-auto flex max-w-72 flex-col gap-1">
       <span className="mb-2 block font-medium">Game night</span>
       <div className="bg-mock-raised flex items-center gap-2 rounded-md py-1 pr-2 pl-6">
         <span className="rounded-full shadow-[0_0_0_2px_#2f9e5f]">

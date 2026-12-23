@@ -14,6 +14,10 @@ export interface StudioContextValue {
   reportError: (message: string) => void;
   previewScheme: PreviewScheme;
   setPreviewScheme: (scheme: PreviewScheme) => void;
+
+  /** Platform picked on homepage, where route names none. */
+  exportPlatformId: string;
+  setExportPlatformId: (id: string) => void;
 }
 
 export const StudioContext = createContext<StudioContextValue | null>(null);

@@ -4,6 +4,7 @@ import {
   createRootRouteWithContext,
   HeadContent,
   Link,
+  ScriptOnce,
   Scripts
 } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
@@ -16,11 +17,26 @@ interface RootRouteContext {
   queryClient: QueryClient;
 }
 
+// runs before first paint, since prerendered HTML cannot know system theme
+const SYSTEM_THEME_SCRIPT = `(() => {
+  const query = matchMedia('(prefers-color-scheme: dark)');
+  const apply = () => {
+    const root = document.documentElement;
+    root.classList.toggle('dark', query.matches);
+    root.style.colorScheme = query.matches ? 'dark' : 'light';
+  };
+  apply();
+  query.addEventListener('change', apply);
+})()`;
+
 export const Route = createRootRouteWithContext<RootRouteContext>()({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      {
+        name: 'viewport',
+        content: 'width=device-width, initial-scale=1, viewport-fit=cover'
+      },
       { name: 'color-scheme', content: 'light dark' }
     ],
     links: [
@@ -34,11 +50,12 @@ export const Route = createRootRouteWithContext<RootRouteContext>()({
 
 function RootDocument({ children }: PropsWithChildren) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body className="font-sans antialiased">
+        <ScriptOnce>{SYSTEM_THEME_SCRIPT}</ScriptOnce>
         {children}
         <TanStackDevtools
           config={{ position: 'bottom-right' }}
@@ -60,9 +77,9 @@ function NotFound() {
   return (
     <main className="mx-auto max-w-md px-6 py-24">
       <h1 className="text-2xl font-semibold">There is no page here</h1>
-      <p className="text-graphite mt-2">
+      <p className="text-muted-foreground mt-2">
         The link may be mistyped.{' '}
-        <Link to="/" className="text-ink underline underline-offset-4">
+        <Link to="/" className="text-foreground underline underline-offset-4">
           Go to the photo editor
         </Link>
       </p>

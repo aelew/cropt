@@ -4,14 +4,26 @@ import * as Cropper from '@zriz/react/cropper';
 import {
   CaretsToAxisDashedHorizontal,
   CaretsToAxisDashedVertical,
-  Minus,
-  Plus,
-  RotateCcw,
-  RotateCw
+  MinusIcon,
+  PlusIcon,
+  RotateCcwIcon,
+  RotateCwIcon
 } from 'lucide-react';
+import type { ReactElement } from 'react';
 
-const iconButton =
-  'grid size-10 place-items-center rounded-lg text-ink transition-colors hover:bg-table aria-disabled:opacity-35';
+import { buttonVariants } from '@/components/ui/button';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger
+} from '@/components/ui/tooltip';
+
+const iconButton = buttonVariants({
+  variant: 'ghost',
+  size: 'icon',
+  className: 'max-md:size-11'
+});
 
 const formatAngle = (angle: number) => {
   const rounded = Math.round(angle * 10) / 10;
@@ -22,51 +34,72 @@ const formatAngle = (angle: number) => {
 
 export function CropControls() {
   return (
-    <div className="space-y-4">
-      <div>
-        <div className="flex items-baseline justify-between text-sm">
-          <span className="font-medium">Straighten</span>
-          <Cropper.DialValue
-            format={formatAngle}
-            className="text-graphite tabular-nums"
-          />
+    <TooltipProvider delay={400}>
+      <div className="flex flex-col gap-3">
+        <div>
+          <div className="flex items-baseline justify-between text-sm">
+            <span className="font-medium">Straighten</span>
+            <Cropper.DialValue
+              format={formatAngle}
+              className="text-muted-foreground tabular-nums"
+            />
+          </div>
+          <Cropper.Dial aria-label="Straighten" className="mt-4">
+            <Cropper.DialTicks />
+          </Cropper.Dial>
         </div>
-        <Cropper.Dial aria-label="Straighten" className="mt-4">
-          <Cropper.DialTicks />
-        </Cropper.Dial>
+        <ZoomControl />
+        <div className="-mx-2 flex items-center">
+          <WithTooltip label="Rotate left">
+            <Cropper.Rotate className={iconButton}>
+              <RotateCcwIcon />
+            </Cropper.Rotate>
+          </WithTooltip>
+          <WithTooltip label="Rotate right">
+            <Cropper.Rotate direction="cw" className={iconButton}>
+              <RotateCwIcon />
+            </Cropper.Rotate>
+          </WithTooltip>
+          <WithTooltip label="Flip horizontally">
+            <Cropper.Flip className={iconButton}>
+              <CaretsToAxisDashedVertical />
+            </Cropper.Flip>
+          </WithTooltip>
+          <WithTooltip label="Flip vertically">
+            <Cropper.Flip axis="y" className={iconButton}>
+              <CaretsToAxisDashedHorizontal />
+            </Cropper.Flip>
+          </WithTooltip>
+          <Cropper.Reset
+            className={buttonVariants({
+              variant: 'ghost',
+              className: 'ml-auto max-md:h-11'
+            })}
+          >
+            Reset crop
+          </Cropper.Reset>
+        </div>
+        <Cropper.Instructions>
+          Drag the photo to move it. Arrow keys move the crop, plus and minus
+          zoom, and 0 resets.
+        </Cropper.Instructions>
+        <Cropper.Announcer announce={announceTurn} />
       </div>
-      <ZoomControl />
-      <div className="flex items-center gap-1">
-        <Cropper.Rotate aria-label="Rotate left" className={iconButton}>
-          <RotateCcw size={18} aria-hidden />
-        </Cropper.Rotate>
-        <Cropper.Rotate
-          direction="cw"
-          aria-label="Rotate right"
-          className={iconButton}
-        >
-          <RotateCw size={18} aria-hidden />
-        </Cropper.Rotate>
-        <Cropper.Flip aria-label="Flip horizontally" className={iconButton}>
-          <CaretsToAxisDashedVertical size={18} aria-hidden />
-        </Cropper.Flip>
-        <Cropper.Flip
-          axis="y"
-          aria-label="Flip vertically"
-          className={iconButton}
-        >
-          <CaretsToAxisDashedHorizontal size={18} aria-hidden />
-        </Cropper.Flip>
-        <Cropper.Reset className="hover:bg-table ml-auto h-10 rounded-lg px-3 text-sm font-medium transition-colors">
-          Reset crop
-        </Cropper.Reset>
-      </div>
-      <Cropper.Instructions>
-        Drag the photo to move it. Arrow keys move the crop, plus and minus
-        zoom, and 0 resets.
-      </Cropper.Instructions>
-      <Cropper.Announcer announce={announceTurn} />
-    </div>
+    </TooltipProvider>
+  );
+}
+
+interface WithTooltipProps {
+  label: string;
+  children: ReactElement;
+}
+
+function WithTooltip({ label, children }: WithTooltipProps) {
+  return (
+    <Tooltip>
+      <TooltipTrigger aria-label={label} render={children} />
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -74,16 +107,19 @@ function ZoomControl() {
   const zoom = useZoom();
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="-mx-2 flex items-center gap-3">
       <Cropper.ZoomStep
         factor={0.8}
         aria-label="Zoom out"
         aria-disabled={zoom.value <= zoom.min || undefined}
         className={iconButton}
       >
-        <Minus size={18} aria-hidden />
+        <MinusIcon />
       </Cropper.ZoomStep>
-      <Cropper.Zoom aria-label="Zoom" className="zoom-track h-10 flex-1">
+      <Cropper.Zoom
+        aria-label="Zoom"
+        className="zoom-track h-9 flex-1 max-md:h-11"
+      >
         <Cropper.ZoomThumb className="zoom-thumb" />
       </Cropper.Zoom>
       <Cropper.ZoomStep
@@ -92,7 +128,7 @@ function ZoomControl() {
         aria-disabled={zoom.value >= zoom.max || undefined}
         className={iconButton}
       >
-        <Plus size={18} aria-hidden />
+        <PlusIcon />
       </Cropper.ZoomStep>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
-import { SegmentedControl } from '@/components/segmented-control';
+import { OptionToggle } from '@/components/option-toggle';
+import { Card } from '@/components/ui/card';
 import { MockSurface } from './mock';
 import { SchemeToggle } from './scheme-toggle';
 import { SizeStrip } from './size-strip';
@@ -16,33 +17,53 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
   const { Component } = views.find(({ id }) => id === viewId) ?? views[0];
 
   return (
-    <>
-      <h1 className="text-3xl font-semibold tracking-tight">
-        {spec.name} profile picture preview
-      </h1>
-      <p className="text-graphite mt-2 max-w-prose">{spec.intro}</p>
+    <div className="flex flex-col gap-10 md:gap-12">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+          {spec.name} profile picture preview
+        </h1>
+        <p className="text-muted-foreground mt-2 max-w-prose text-pretty">
+          {spec.intro}
+        </p>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <SegmentedControl
-          label={`${spec.name} preview`}
-          options={views}
-          value={viewId}
-          onChange={setViewId}
-        />
-        <SchemeToggle />
+        <Card className="mt-6 gap-0 py-0">
+          <div className="flex items-center border-b">
+            <div className="min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto p-2">
+              <OptionToggle
+                label={`${spec.name} preview`}
+                options={views}
+                value={viewId}
+                onChange={setViewId}
+              />
+            </div>
+            <div className="border-l p-2">
+              <SchemeToggle />
+            </div>
+          </div>
+          <MockSurface spec={spec} className="min-h-96 p-4 md:p-8">
+            <Component />
+          </MockSurface>
+        </Card>
       </div>
-      <MockSurface spec={spec} className="mt-3 min-h-96 rounded-2xl p-4 sm:p-8">
-        <Component />
-      </MockSurface>
 
-      <h2 className="mt-12 text-xl font-semibold">Every size it appears at</h2>
-      <p className="text-graphite mt-1 mb-4 max-w-prose">
-        Shown at 100%, in the CSS pixels {spec.name} uses on desktop web.
-      </p>
-      <SizeStrip spec={spec} />
+      <section>
+        <h2 className="text-lg font-semibold md:text-xl">
+          Every size it appears at
+        </h2>
+        <p className="text-muted-foreground mt-1 mb-4 max-w-prose text-pretty">
+          Shown at 100%, in the CSS pixels {spec.name} uses on desktop web.
+        </p>
+        <Card className="py-0">
+          <SizeStrip spec={spec} />
+        </Card>
+      </section>
 
-      <h2 className="mt-12 text-xl font-semibold">What to upload</h2>
-      <p className="text-graphite mt-1 max-w-prose">{spec.upload.guidance}</p>
-    </>
+      <section>
+        <h2 className="text-lg font-semibold md:text-xl">What to upload</h2>
+        <p className="text-muted-foreground mt-1 max-w-prose text-pretty">
+          {spec.upload.guidance}
+        </p>
+      </section>
+    </div>
   );
 }

@@ -22,7 +22,7 @@ function Profile() {
           Edit profile
         </span>
       </div>
-      <div className="space-y-3 px-4 pt-3">
+      <div className="flex flex-col gap-3 px-4 pt-3">
         <div>
           <Name className="block text-xl">Your name</Name>
           <span className="text-mock-dim text-[15px]">@yourname</span>
@@ -129,8 +129,8 @@ function Messages() {
   const { inbox, chatIntro } = avatars;
 
   return (
-    <div className="grid sm:grid-cols-[16rem_1fr]">
-      <div className="border-mock-line space-y-1 max-sm:border-b max-sm:pb-6 sm:border-r sm:pr-4">
+    <div className="grid @xl:grid-cols-[16rem_1fr]">
+      <div className="border-mock-line flex flex-col gap-1 @max-xl:border-b @max-xl:pb-6 @xl:border-r @xl:pr-4">
         <div className="bg-mock-raised flex gap-3 rounded-lg p-3">
           <Avatar size={inbox.size} />
           <div className="min-w-0 text-[15px]">
@@ -141,20 +141,20 @@ function Messages() {
         {[1, 2, 3].map((tone) => (
           <div key={tone} className="flex items-center gap-3 p-3">
             <Stranger size={inbox.size} tone={tone} />
-            <div className="flex-1 space-y-2">
+            <div className="flex flex-1 flex-col gap-2">
               <Bar className="w-24" />
               <Bar className="w-32" />
             </div>
           </div>
         ))}
       </div>
-      <div className="max-sm:pt-6 sm:pl-6">
+      <div className="@max-xl:pt-6 @xl:pl-6">
         <div className="border-mock-line flex flex-col items-center border-b pb-6 text-center">
           <Avatar size={chatIntro.size} />
           <Name className="mt-2 text-[15px]">Your name</Name>
           <span className="text-mock-dim text-[15px]">@yourname</span>
         </div>
-        <div className="space-y-2 pt-6 text-[15px]">
+        <div className="flex flex-col gap-2 pt-6 text-[15px]">
           <p className="bg-mock-fill w-fit rounded-3xl px-4 py-3">
             Sent the file over
           </p>

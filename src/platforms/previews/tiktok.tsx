@@ -12,7 +12,7 @@ function Profile() {
     <div className="mx-auto max-w-3xl">
       <div className="flex flex-wrap items-center gap-6">
         <Avatar size={avatars.profile.size} />
-        <div className="space-y-4">
+        <div className="flex flex-col gap-4">
           <p className="flex items-baseline gap-3">
             <Name className="text-2xl">yourname</Name>
             <span className="text-lg">Your name</span>
@@ -31,7 +31,7 @@ function Profile() {
           <Bar className="w-56" />
         </div>
       </div>
-      <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4">
+      <div className="mt-8 grid grid-cols-3 gap-3 @xl:grid-cols-4">
         {[1, 0, 2].map((variant) => (
           <Picture
             key={variant}
@@ -39,7 +39,7 @@ function Profile() {
             className="aspect-[3/4] rounded"
           />
         ))}
-        <Picture className="aspect-[3/4] rounded max-sm:hidden" variant={1} />
+        <Picture className="aspect-[3/4] rounded @max-xl:hidden" variant={1} />
       </div>
     </div>
   );
@@ -79,10 +79,10 @@ function Comments() {
   const { comment, reply } = avatars;
 
   return (
-    <div className="mx-auto max-w-lg space-y-6">
+    <div className="mx-auto flex max-w-lg flex-col gap-6">
       <div className="flex gap-3">
         <Stranger size={comment.size} tone={1} />
-        <div className="flex-1 space-y-2 pt-1">
+        <div className="flex flex-1 flex-col gap-2 pt-1">
           <Bar className="w-24" />
           <Bar className="w-4/5" />
         </div>
@@ -95,7 +95,7 @@ function Comments() {
           <Meta>2h, Reply</Meta>
           <div className="mt-4 flex gap-2">
             <Stranger size={reply.size} tone={3} />
-            <div className="flex-1 space-y-2">
+            <div className="flex flex-1 flex-col gap-2">
               <Bar className="w-20" />
               <Bar className="w-1/2" />
             </div>
@@ -111,7 +111,7 @@ function Comments() {
       </div>
       <div className="flex gap-3">
         <Stranger size={comment.size} tone={2} />
-        <div className="flex-1 space-y-2 pt-1">
+        <div className="flex flex-1 flex-col gap-2 pt-1">
           <Bar className="w-28" />
           <Bar className="w-3/5" />
         </div>
@@ -124,8 +124,8 @@ function Messages() {
   const { inbox, message } = avatars;
 
   return (
-    <div className="grid sm:grid-cols-[16rem_1fr]">
-      <div className="border-mock-line max-sm:border-b max-sm:pb-4 sm:border-r sm:pr-4">
+    <div className="grid @xl:grid-cols-[16rem_1fr]">
+      <div className="border-mock-line @max-xl:border-b @max-xl:pb-4 @xl:border-r @xl:pr-4">
         <div className="bg-mock-raised flex items-center gap-3 rounded-lg p-3">
           <Avatar size={inbox.size} />
           <div>
@@ -136,14 +136,14 @@ function Messages() {
         {[2, 0, 1].map((tone) => (
           <div key={tone} className="flex items-center gap-3 p-3">
             <Stranger size={inbox.size} tone={tone} />
-            <div className="flex-1 space-y-2">
+            <div className="flex flex-1 flex-col gap-2">
               <Bar className="w-24" />
               <Bar className="w-32" />
             </div>
           </div>
         ))}
       </div>
-      <div className="space-y-4 max-sm:pt-6 sm:pl-6">
+      <div className="flex flex-col gap-4 @max-xl:pt-6 @xl:pl-6">
         <div className="flex items-start gap-3">
           <Avatar size={message.size} />
           <p className="bg-mock-fill rounded-xl px-3 py-2">
