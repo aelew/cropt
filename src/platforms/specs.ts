@@ -81,4 +81,35 @@ export const x = defineSpec({
   }
 });
 
-export const platforms = [instagram, discord, x] satisfies Array<PlatformSpec>;
+export const linkedin = defineSpec({
+  id: 'linkedin',
+  name: 'LinkedIn',
+  path: '/linkedin',
+  description:
+    'Preview your LinkedIn profile photo on your profile, feed posts, comments and messages at real size. Crop it here and export an 800 × 800 JPG.',
+  intro:
+    'Recruiters mostly meet your photo at 48 px in the feed and 56 px in messages, long before they open your profile.',
+  surface: { light: '#ffffff', dark: '#1b1f23' },
+  accent: '#2867b2',
+  avatars: {
+    profile: { label: 'Profile', size: 152 },
+    sidebar: { label: 'Feed sidebar', size: 72 },
+    inbox: { label: 'Inbox', size: 56 },
+    post: { label: 'Post', size: 48 },
+    message: { label: 'Message', size: 40 },
+    comment: { label: 'Comment', size: 32 }
+  },
+  upload: {
+    size: 800,
+    type: 'image/jpeg',
+    guidance:
+      'LinkedIn accepts JPG or PNG files up to 8 MB, from 400 × 400 px to 7680 × 4320 px. It shows the photo as a circle.'
+  }
+});
+
+export const platforms = [
+  instagram,
+  discord,
+  x,
+  linkedin
+] satisfies Array<PlatformSpec>;
