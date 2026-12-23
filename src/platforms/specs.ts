@@ -10,7 +10,7 @@ export const instagram = defineSpec({
     'Preview your Instagram profile picture on your profile, posts, comments and messages at real size. Crop it here and export a 1080 × 1080 JPG.',
   intro:
     'Instagram shows your picture at 150 px on your profile, 32 px beside posts and comments, and 28 px in messages.',
-  font: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  font: "-apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
     light: {
       page: '#ffffff',
@@ -61,12 +61,13 @@ export const discord = defineSpec({
     'Preview your Discord avatar in profiles, server chat, direct messages and voice channels at real size. Crop it here and export a 1024 × 1024 PNG.',
   intro:
     'Discord places a status badge over the lower right of your avatar, and shrinks it to 16 px when someone replies to you.',
-  font: "'gg sans', 'Mock Figtree', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  font: "'gg sans', 'Mock Schibsted Grotesk', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
   colors: {
     light: {
       page: '#f3f3f4',
       surface: '#fbfbfb',
       ink: '#2e2e34',
+      online: '#269153',
       dim: '#6c6d76',
       line: 'rgb(151 151 159 / 0.28)',
       fill: 'rgb(151 151 159 / 0.24)',
@@ -78,6 +79,8 @@ export const discord = defineSpec({
       page: '#121214',
       surface: '#1a1a1e',
       ink: '#efeff1',
+      strong: '#fbfbfb',
+      online: '#45a366',
       dim: '#96979e',
       line: 'rgb(151 151 159 / 0.12)',
       fill: 'rgb(151 151 159 / 0.2)',
@@ -130,6 +133,7 @@ export const x = defineSpec({
       page: '#000000',
       surface: '#000000',
       ink: '#e7e9ea',
+      strong: '#eff3f4',
       dim: '#71767b',
       line: '#2f3336',
       fill: '#202327',
@@ -209,9 +213,9 @@ export const tiktok = defineSpec({
   name: 'TikTok',
   path: '/tiktok',
   description:
-    'Preview your TikTok profile picture on your profile, beside videos, in comments and in messages at real size. Crop it here and export a 720 × 720 JPG.',
+    'Preview your TikTok profile picture on your profile, on videos, in comments and in messages at real size. Crop it here and export a 720 × 720 JPG.',
   intro:
-    'Beside a video, the follow button covers the bottom edge of your picture. Leave some room under your chin.',
+    'TikTok shows your picture at 172 px on your profile, 32 px in comments and 24 px on videos and in replies.',
   font: "'Mock TikTok Sans', Arial, Tahoma, sans-serif",
   colors: {
     light: {
@@ -229,6 +233,7 @@ export const tiktok = defineSpec({
       page: '#000000',
       surface: '#000000',
       ink: 'rgb(255 255 255 / 0.9)',
+      strong: '#f6f6f6',
       dim: 'rgb(255 255 255 / 0.6)',
       line: 'rgb(255 255 255 / 0.12)',
       fill: 'rgb(255 255 255 / 0.13)',
@@ -239,10 +244,10 @@ export const tiktok = defineSpec({
   },
   avatars: {
     profile: { label: 'Profile', size: 172 },
-    video: { label: 'Beside video', size: 48 },
     inbox: { label: 'Inbox', size: 48 },
-    comment: { label: 'Comment', size: 40 },
+    comment: { label: 'Comment', size: 32 },
     message: { label: 'Message', size: 32 },
+    video: { label: 'Video', size: 24 },
     reply: { label: 'Reply', size: 24 }
   },
   upload: {
@@ -262,6 +267,7 @@ export const youtube = defineSpec({
   intro:
     'Viewers see your channel picture at 36 px under every thumbnail, and at 24 px in replies and live chat.',
   font: "'Mock Roboto', Arial, sans-serif",
+  displayFont: "'YouTube Marquee', 'Mock Roboto', Arial, sans-serif",
   colors: {
     light: {
       page: '#ffffff',

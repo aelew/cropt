@@ -3,13 +3,14 @@ import {
   Ellipsis,
   Forward,
   Heart,
+  HeartOff,
   MessageCircleMore,
-  Music,
+  Pause,
   Play,
-  Plus,
   Repeat2,
   Rows3,
-  UserPlus
+  UserPlus,
+  Volume2
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -34,29 +35,32 @@ function Profile() {
             <span className="bg-mock-line mx-3 h-4 w-px" />
             <span className="text-mock-dim">yourname</span>
           </p>
-          <p className="mt-1.5 flex flex-wrap gap-x-5">
+          <p className="text-mock-strong mt-1.5 flex flex-wrap gap-x-5 @max-sm:justify-between @max-sm:gap-x-1 @max-sm:text-sm @max-xs:text-xs">
             <Stat count="305">Following</Stat>
             <Stat count="612">Followers</Stat>
             <Stat count="4.8K">Likes</Stat>
           </p>
-          <div className="mt-3.5 flex flex-wrap gap-3 font-semibold">
+          <div className="text-mock-strong mt-3.5 flex flex-wrap gap-3 font-medium tracking-[0.03px]">
             <span className="bg-mock-accent flex h-11 w-27 items-center justify-center rounded-full text-white">
               Follow
             </span>
             <span className="bg-mock-fill flex h-11 items-center rounded-full px-4">
               Message
             </span>
-            <span className="bg-mock-fill grid size-11 place-items-center rounded-full">
+            <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-xs:hidden">
               <UserPlus size={20} aria-hidden />
             </span>
-            <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-sm:hidden">
+            <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-[580px]:hidden">
               <Forward size={20} aria-hidden />
+            </span>
+            <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-[680px]:hidden">
+              <Ellipsis size={20} aria-hidden />
             </span>
           </div>
           <p className="mt-3.5">Small walks, no filter</p>
         </div>
       </div>
-      <div className="border-mock-line text-mock-dim mt-6 flex gap-9 border-b text-lg/6 font-medium @max-xl:justify-around @max-xl:gap-2">
+      <div className="border-mock-line text-mock-dim mt-5 flex border-b text-base/6 font-semibold @max-[688px]:justify-around @xl:text-lg/6">
         <Tab
           icon={<Rows3 size={20} aria-hidden className="rotate-90" />}
           isActive
@@ -64,7 +68,10 @@ function Profile() {
           Videos
         </Tab>
         <Tab icon={<Repeat2 size={20} aria-hidden />}>Reposts</Tab>
-        <Tab icon={<Heart size={20} aria-hidden />}>Liked</Tab>
+        <span className="@max-[688px]:hidden">
+          <Tab icon={<Bookmark size={20} aria-hidden />}>Favorites</Tab>
+        </span>
+        <Tab icon={<HeartOff size={20} aria-hidden />}>Liked</Tab>
       </div>
       <div className="mt-5 grid grid-cols-3 gap-2 @xl:gap-4 @2xl:grid-cols-4">
         {['1.2K', '860', '4,031', '612'].map((plays, index) => (
@@ -91,7 +98,7 @@ interface StatProps {
 function Stat({ count, children }: StatProps) {
   return (
     <span>
-      <b className="mr-1 font-bold">{count}</b> {children}
+      <b className="mr-0.5 font-bold">{count}</b> {children}
     </span>
   );
 }
@@ -105,7 +112,7 @@ interface TabProps {
 function Tab({ icon, isActive, children }: TabProps) {
   return (
     <span
-      className={`-mb-px flex items-center gap-1.5 px-2 pb-3 ${isActive ? 'text-mock-ink border-mock-ink border-b-2 font-semibold' : ''}`}
+      className={`-mb-px flex h-11 items-center gap-1 @[688px]:px-8 @max-xs:[&>svg]:hidden ${isActive ? 'text-mock-ink border-mock-ink border-b-2' : ''}`}
     >
       {icon}
       {children}
@@ -122,32 +129,41 @@ const actions = [
 
 function Video() {
   return (
-    <div className="flex items-end justify-center gap-3 px-3 py-6 @xl:gap-5 @xl:py-8">
-      <div className="relative w-full max-w-80 overflow-hidden rounded-2xl">
-        <Picture className="aspect-[9/16]" variant={2} />
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 px-4 pt-20 pb-4 text-sm/5 text-white">
-          <Name className="block text-base/6">yourname</Name>
-          <p>Morning walk, no filter</p>
-          <p className="mt-1 flex items-center gap-1.5">
-            <Music size={14} aria-hidden /> original sound - yourname
+    <div className="p-4 @max-xs:p-2">
+      <div className="relative mx-auto max-w-[720px] overflow-hidden rounded-[12px] bg-black text-white">
+        <Picture className="h-[min(135cqw,560px)]" variant={2} />
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent px-5 pt-36 pr-16 pb-20 @max-xs:pl-3">
+          <div className="flex items-center gap-2 font-medium">
+            <Avatar size={avatars.video.size} />
+            <span className="truncate text-[17px]/5.5">yourname</span>
+            <span className="bg-mock-accent rounded-full px-2 text-[13px]/7 tracking-[0.126px]">
+              Follow
+            </span>
+          </div>
+          <p className="mt-3 text-sm/4.5 tracking-[0.094px]">
+            Morning walk, no filter
           </p>
         </div>
-      </div>
-      <div className="flex shrink-0 flex-col items-center">
-        <span className="relative mb-6 block">
-          <Avatar size={avatars.video.size} />
-          <span className="bg-mock-accent absolute -bottom-2.5 left-1/2 grid size-6 -translate-x-1/2 place-items-center rounded-full text-white">
-            <Plus size={15} strokeWidth={3} aria-hidden />
-          </span>
-        </span>
-        {actions.map(({ Icon, count }) => (
-          <span key={count} className="mb-2 flex flex-col items-center gap-1.5">
-            <span className="bg-mock-fill grid size-12 place-items-center rounded-full">
-              <Icon size={24} fill="currentColor" aria-hidden />
+        <div className="absolute right-6 bottom-18 flex flex-col items-center gap-2.5">
+          {actions.map(({ Icon, count }) => (
+            <span
+              key={count}
+              className="flex flex-col items-center gap-1.5 text-xs/4 font-bold text-white/75"
+            >
+              <Icon
+                size={20}
+                fill="currentColor"
+                aria-hidden
+                className="text-white"
+              />
+              {count}
             </span>
-            <Meta className="font-bold">{count}</Meta>
-          </span>
-        ))}
+          ))}
+        </div>
+        <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 border-t border-white/40 pt-2.5 text-sm/4.5">
+          <Pause size={20} fill="currentColor" aria-hidden /> 00:06 / 00:24
+          <Volume2 size={20} aria-hidden className="ml-auto" />
+        </div>
       </div>
     </div>
   );
@@ -155,16 +171,22 @@ function Video() {
 
 function Comments() {
   return (
-    <div className="mx-auto max-w-[544px] px-4 py-6">
-      <p className="mb-5 font-bold">38 comments</p>
-      <div className="flex flex-col gap-5">
-        <Comment name="wanda.walks" tone={1} time="4h" likes="52">
-          I could watch this for an hour
-        </Comment>
-        <VisitorThread />
-        <Comment name="petros_k" tone={2} time="1h" likes="6">
-          Where do you find these places
-        </Comment>
+    <div className="py-4">
+      <div className="bg-mock-raised mx-auto max-w-96 rounded-[12px] px-3 pb-6">
+        <div className="border-mock-line text-mock-dim mb-3 flex h-12 items-center gap-6 border-b px-4 text-[15px]/5 font-medium tracking-[0.06px]">
+          <span className="text-mock-strong">Comments</span>
+          <span>Related</span>
+        </div>
+        <p className="text-center text-sm/5.25 font-medium">38 comments</p>
+        <div className="flex flex-col gap-6">
+          <Comment name="wanda.walks" tone={1} time="4h" likes="52">
+            I could watch this for an hour
+          </Comment>
+          <VisitorThread />
+          <Comment name="petros_k" tone={2} time="1h" likes="6">
+            Where do you find these places
+          </Comment>
+        </div>
       </div>
     </div>
   );
@@ -200,18 +222,22 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
   const { size } = isReply ? avatars.reply : avatars.comment;
 
   return (
-    <div className={`flex ${isReply ? 'gap-2 pl-13' : 'gap-3'}`}>
+    <div className={`flex gap-2 ${isReply ? 'pl-13' : ''}`}>
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1">
-        <p className="text-mock-dim text-sm/4.5 font-medium">
+        <p className="text-mock-strong text-[13px]/5.25 font-medium tracking-[0.126px]">
           {name ?? 'yourname'}
         </p>
-        <p className="mt-0.5 text-base/5.25">{children}</p>
-        <p className="text-mock-dim mt-1.5 flex items-center gap-4 text-sm/4.5">
-          <span>{time}</span>
-          <span>Reply</span>
-          <span className="ml-auto flex items-center gap-1">
-            <Heart size={18} aria-hidden /> {likes}
+        <p className="text-mock-strong mt-1.5 text-[15px]/[22.5px] font-[478]">
+          {children}
+        </p>
+        <p className="text-mock-dim mt-1.5 flex items-center gap-3 text-sm/5.25">
+          <span className="text-[13px] opacity-[0.667]">{time}</span>
+          <span className={isReply ? 'text-[13px] font-medium' : 'font-medium'}>
+            Reply
+          </span>
+          <span className="ml-auto flex items-center">
+            <Heart size={20} aria-hidden /> {likes}
           </span>
         </p>
       </div>
@@ -229,7 +255,7 @@ function Messages() {
   const { inbox, message } = avatars;
 
   return (
-    <div className="grid @2xl:grid-cols-[19rem_1fr]">
+    <div className="grid grid-cols-1 @2xl:grid-cols-[19rem_1fr]">
       <div className="border-mock-line @2xl:border-r">
         <p className="px-5 pt-5 pb-3 text-2xl/8 font-bold">Messages</p>
         <div className="bg-mock-fill flex items-center gap-3 px-5 py-2.5">
@@ -299,7 +325,7 @@ function Thread({ name, text, time }: ThreadProps) {
 
 export function TiktokGlance() {
   return (
-    <div className="px-4 py-5">
+    <div className="bg-mock-raised px-3 py-5">
       <VisitorThread />
     </div>
   );

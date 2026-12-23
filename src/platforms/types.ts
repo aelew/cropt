@@ -12,6 +12,8 @@ export interface PlatformColors {
   /** Color directly behind avatar. It decides whether edges stay visible. */
   surface: string;
   ink: string;
+  strong?: string;
+  online?: string;
   dim: string;
   line: string;
   /** Quiet buttons and chips. */
@@ -35,6 +37,7 @@ export interface PlatformSpec {
   intro: string;
   /** Platform's own font stack, so visitors who have the font see it. */
   font: string;
+  displayFont?: string;
   colors: Record<'light' | 'dark', PlatformColors>;
   avatars: Record<string, AvatarSlot>;
   upload: {

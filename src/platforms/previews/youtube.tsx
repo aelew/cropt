@@ -5,6 +5,7 @@ import {
   ChevronUp,
   EllipsisVertical,
   Forward,
+  Link2,
   Play,
   SquarePlay,
   ThumbsDown,
@@ -35,37 +36,43 @@ function SubscribeButton({ className = '' }: { className?: string }) {
 function Channel() {
   return (
     <div className="px-4 py-4 @2xl:px-8 @2xl:py-6">
-      <Picture className="aspect-[25/4] rounded-xl" />
-      <div className="mt-5 flex gap-4 @max-xl:flex-col">
+      <Picture className="aspect-[1284/207] rounded-[16px]" />
+      <div className="mt-4 flex gap-4 @max-xl:flex-col @xl:items-center">
         <Avatar size={avatars.channel.size} />
-        <div className="min-w-0 text-sm/5">
-          <p className="text-3xl/10 font-bold @xl:text-4xl/[43px]">
+        <div className="min-w-0 pb-2 text-sm/5">
+          <p className="font-mock-display text-3xl/10 font-semibold @xl:text-4xl/[50px]">
             Your Channel
           </p>
-          <p className="mt-1 flex flex-wrap items-center gap-x-2.5">
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-2">
             <span className="font-medium">@yourchannel</span>
             <span className="flex items-center gap-1">
-              <UsersRound size={14} aria-hidden /> 612
+              <UsersRound size={12} aria-hidden /> 612
             </span>
             <span className="flex items-center gap-1">
-              <SquarePlay size={14} aria-hidden /> 48
+              <SquarePlay size={12} aria-hidden /> 48
             </span>
           </p>
           <p className="text-mock-dim mt-3">
             Small buildings, slowly made{' '}
             <span className="text-mock-ink font-medium">...more</span>
           </p>
+          <p className="mt-3 flex flex-wrap items-center gap-x-1">
+            <span className="text-mock-link flex items-center gap-1">
+              <Link2 size={14} aria-hidden /> fieldnote.example
+            </span>
+            <span className="font-medium">and 2 more links</span>
+          </p>
           <SubscribeButton className="mt-3.5" />
         </div>
       </div>
-      <div className="border-mock-line text-mock-dim mt-4 flex gap-6 overflow-hidden border-b text-base font-medium">
+      <div className="border-mock-line text-mock-dim mt-1 flex h-12 gap-6 overflow-hidden border-b text-base/5.5 font-medium">
         <span className="text-mock-ink border-mock-ink border-b-2 py-3">
           Home
         </span>
         <span className="py-3">Videos</span>
         <span className="py-3">Shorts</span>
-        <span className="py-3">Playlists</span>
-        <span className="py-3">Posts</span>
+        <span className="py-3 @max-sm:hidden">Playlists</span>
+        <span className="py-3 @max-md:hidden">Posts</span>
       </div>
       <div className="mt-6 grid gap-4 @xl:grid-cols-3">
         {[
@@ -92,7 +99,7 @@ function Thumbnail({ variant, length }: ThumbnailProps) {
   return (
     <div className="relative overflow-hidden rounded-xl">
       <Picture className="aspect-video" variant={variant} />
-      <span className="absolute right-2 bottom-2 rounded bg-black/70 px-1 text-xs/5 font-medium text-white">
+      <span className="absolute right-2 bottom-2 rounded-[4px] bg-black/70 px-1 text-xs/4.5 font-medium text-white">
         {length}
       </span>
     </div>
@@ -118,17 +125,17 @@ function VideoCard({
   return (
     <div>
       <Thumbnail {...thumbnail} />
-      <div className="mt-3 flex gap-3">
+      <div className="mt-3 flex gap-2">
         {avatar}
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 text-base/5.5 font-medium">{title}</p>
-          <p className="text-mock-dim mt-1 text-sm/5">{channel}</p>
+          <p className="text-mock-dim mt-0.5 text-sm/5">{channel}</p>
           <p className="text-mock-dim flex items-center gap-1 text-sm/5">
             <Play size={12} aria-hidden /> {views}
             <span className="ml-1.5">{age}</span>
           </p>
         </div>
-        <EllipsisVertical size={20} aria-hidden className="shrink-0" />
+        <EllipsisVertical size={24} aria-hidden className="shrink-0" />
       </div>
     </div>
   );
@@ -194,8 +201,10 @@ function Watch() {
           <span className="block h-full w-1/3 rounded-full bg-linear-to-r from-[#ff0033] from-80% to-[#ff2791]" />
         </span>
       </div>
-      <p className="mt-3 text-xl/7 font-bold">{VIDEO_TITLE}</p>
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-3">
+      <p className="font-mock-display mt-3 text-xl/7 font-semibold">
+        {VIDEO_TITLE}
+      </p>
+      <div className="mt-2 flex flex-wrap items-center gap-3">
         <Avatar size={avatars.watch.size} />
         <div>
           <Name className="block text-base/5.5 font-medium">Your Channel</Name>
@@ -205,17 +214,17 @@ function Watch() {
         <div className="flex gap-2 text-sm font-medium @xl:ml-auto">
           <span className="bg-mock-fill flex h-10 items-center rounded-full">
             <span className="border-mock-line flex items-center gap-2 border-r px-4">
-              <ThumbsUp size={20} aria-hidden /> 94
+              <ThumbsUp size={24} aria-hidden /> 94
             </span>
             <span className="px-4">
-              <ThumbsDown size={20} aria-hidden />
+              <ThumbsDown size={24} aria-hidden />
             </span>
           </span>
           <span className="bg-mock-fill grid size-10 place-items-center rounded-full">
-            <Forward size={20} aria-hidden />
+            <Forward size={24} aria-hidden />
           </span>
           <span className="bg-mock-fill grid size-10 place-items-center rounded-full">
-            <Bookmark size={20} aria-hidden />
+            <Bookmark size={24} aria-hidden />
           </span>
         </div>
       </div>

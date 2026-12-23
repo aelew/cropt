@@ -20,6 +20,9 @@
   --color-mock-page: var(--mock-page);
   --color-mock-surface: var(--mock-surface);
   --color-mock-ink: var(--mock-ink);
+  --color-mock-strong: var(--mock-strong);
+  --color-mock-online: var(--mock-online);
+  --font-mock-display: var(--mock-display);
   --color-mock-dim: var(--mock-dim);
   --color-mock-line: var(--mock-line);
   --color-mock-fill: var(--mock-fill);

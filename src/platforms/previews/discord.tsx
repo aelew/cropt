@@ -18,36 +18,36 @@ import type { PreviewView } from '../types';
 
 const { avatars } = discord;
 
-const online = 'bg-[#269153] mock-dark:bg-[#3d9e60]';
-
-interface PresenceProps {
+interface AvatarSlotProps {
   size: number;
-  /** Color around badge, which reads as a bite taken out of the picture. */
-  ring?: string;
   children: ReactNode;
 }
 
-/** Online badge that covers the lower right of Discord avatars. */
-function Presence({
-  size,
-  ring = 'var(--mock-surface)',
-  children
-}: PresenceProps) {
-  const isLarge = size >= 80;
-  const badge = isLarge ? size * 0.2 : 10;
+/** Cut through to the actual row color, even on translucent selections. */
+function Presence({ size, children }: AvatarSlotProps) {
+  const badge = size >= avatars.popout.size ? size * 0.2 : 10;
+  const inset =
+    size === avatars.fullProfile.size
+      ? 8
+      : size === avatars.popout.size
+        ? 4
+        : 0;
+  const center = size - inset - badge / 2;
+  const radius = badge / 2 + (size >= avatars.popout.size ? 6 : 3);
 
   return (
     <span className="relative block w-fit shrink-0">
-      {children}
       <span
-        className={`absolute rounded-full ${online}`}
+        className="block"
         style={{
-          width: badge,
-          height: badge,
-          right: isLarge ? size * 0.04 : -1,
-          bottom: isLarge ? size * 0.04 : -1,
-          boxShadow: `0 0 0 ${isLarge ? 6 : 3}px ${ring}`
+          maskImage: `radial-gradient(circle at ${center}px ${center}px, transparent ${radius}px, black ${radius + 0.5}px)`
         }}
+      >
+        {children}
+      </span>
+      <span
+        className="bg-mock-online absolute rounded-full"
+        style={{ width: badge, height: badge, right: inset, bottom: inset }}
       />
     </span>
   );
@@ -58,17 +58,13 @@ function Profile() {
 
   return (
     <div className="flex flex-wrap items-start justify-center gap-6 px-4 py-6 @2xl:py-10">
-      <ProfileCard size={popout.size} className="w-75" banner="h-26.25">
+      <ProfileCard size={popout.size}>
         <p className="bg-mock-fill text-mock-dim mt-4 flex items-center rounded-lg px-3 py-2.5 text-sm">
           Message @yourname
           <Smile size={20} aria-hidden className="ml-auto" />
         </p>
       </ProfileCard>
-      <ProfileCard
-        size={fullProfile.size}
-        className="w-full max-w-105"
-        banner="h-35"
-      >
+      <ProfileCard size={fullProfile.size}>
         <div className="mt-4 flex gap-2 text-sm/4.5 font-medium">
           <span className="bg-mock-accent rounded-lg px-4 py-1.75 text-white">
             Message
@@ -88,30 +84,28 @@ function Profile() {
   );
 }
 
-interface ProfileCardProps {
-  size: number;
-  className: string;
-  banner: string;
-  children: ReactNode;
-}
+function ProfileCard({ size, children }: AvatarSlotProps) {
+  const full = size === avatars.fullProfile.size;
 
-function ProfileCard({ size, className, banner, children }: ProfileCardProps) {
   return (
     <div
-      className={`bg-mock-raised border-mock-line overflow-hidden rounded-lg border shadow-[0_8px_24px_rgb(0_0_0/0.14)] ${className}`}
+      className={`bg-mock-raised overflow-hidden shadow-[0_8px_24px_rgb(0_0_0/0.14)] ${full ? 'w-100 rounded-[16px]' : 'w-75 rounded-[8px]'}`}
     >
-      <div className={`${banner} bg-[#5b7f8c]`} />
-      <div className="px-4 pb-4">
+      <div className={`bg-[#5b7f8c] ${full ? 'h-35' : 'h-26.25'}`} />
+      <div className={full ? 'px-8 pb-8' : 'px-4 pb-4'}>
         <div
-          className="border-mock-raised bg-mock-raised w-fit rounded-full border-6"
-          style={{ marginTop: -(size / 2 + 6), marginLeft: -6 }}
+          className={`bg-mock-raised ring-mock-raised relative w-fit rounded-full ring-6 ${full ? '-mt-15' : '-mt-11'}`}
         >
-          <Presence size={size} ring="var(--mock-raised)">
+          <Presence size={size}>
             <Avatar size={size} />
           </Presence>
         </div>
-        <Name className="mt-2 block text-xl/6 font-bold">Your Name</Name>
-        <span className="text-sm/4.5">yourname</span>
+        <Name
+          className={full ? 'mt-6 block text-2xl/8' : 'mt-2.75 block text-xl/6'}
+        >
+          Your Name
+        </Name>
+        <span className="text-mock-strong block text-sm/4.5">yourname</span>
         <p className="mt-3 text-sm/4.5">Mostly here for the co-op nights.</p>
         {children}
       </div>
@@ -123,7 +117,7 @@ function ServerChat() {
   const { memberList } = avatars;
 
   return (
-    <div className="bg-mock-surface">
+    <div className="bg-mock-surface text-base/5">
       <div className="border-mock-line flex h-12 items-center gap-2 border-b px-4 font-medium">
         <Hash size={22} aria-hidden className="text-mock-dim" />
         general
@@ -275,17 +269,13 @@ function DirectMessages() {
   const { directMessage, popout } = avatars;
 
   return (
-    <div className="grid @2xl:grid-cols-[17rem_1fr]">
+    <div className="grid text-base/5 @2xl:grid-cols-[17rem_1fr]">
       <div className="px-2 pt-3 pb-4">
         <p className="text-mock-dim px-2 py-2 text-sm/4.5 font-medium">
           Direct Messages
         </p>
-        <div className="bg-mock-fill flex h-10.5 items-center gap-3 rounded-lg px-2">
-          {/* selected row is translucent, so ring mixes same colors */}
-          <Presence
-            size={directMessage.size}
-            ring="color-mix(in srgb, rgb(151 151 159) 20%, var(--mock-page))"
-          >
+        <div className="bg-mock-fill flex h-10.5 items-center gap-3 rounded-[8px] px-2">
+          <Presence size={directMessage.size}>
             <Avatar size={directMessage.size} />
           </Presence>
           <span className="truncate font-medium">Your Name</span>
@@ -327,7 +317,7 @@ function Voice() {
   const { voice, userPanel } = avatars;
 
   return (
-    <div className="mx-auto max-w-80 px-2 py-6 @xl:py-10">
+    <div className="mx-auto max-w-[375px] px-2 py-6 text-base/5 @xl:py-10">
       <Channel icon={<Hash size={20} aria-hidden />}>general</Channel>
       <Channel icon={<Hash size={20} aria-hidden />}>screenshots</Channel>
       <Channel icon={<Volume2 size={20} aria-hidden />} isActive>
@@ -336,7 +326,7 @@ function Voice() {
       <div className="flex flex-col pb-6 pl-8 text-sm font-medium">
         <span className="flex h-8 items-center gap-2 px-2">
           {/* green ring shows who is speaking */}
-          <span className="rounded-full shadow-[0_0_0_2px_var(--mock-page),0_0_0_4px_#3d9e60]">
+          <span className="rounded-full shadow-[0_0_0_2px_var(--mock-page),0_0_0_4px_var(--mock-online)]">
             <Avatar size={voice.size} />
           </span>
           <span className="pl-0.5">Your Name</span>
@@ -351,13 +341,13 @@ function Voice() {
           </span>
         ))}
       </div>
-      <div className="bg-mock-raised border-mock-line flex items-center gap-2 rounded-lg border p-2">
-        <Presence size={userPanel.size} ring="var(--mock-raised)">
+      <div className="bg-mock-raised border-mock-line flex h-14.5 items-center gap-2 rounded-[8px] border px-2.75">
+        <Presence size={userPanel.size}>
           <Avatar size={userPanel.size} />
         </Presence>
-        <div className="min-w-0 flex-1 leading-tight">
-          <p className="truncate font-medium">Your Name</p>
-          <Meta>Online</Meta>
+        <div className="min-w-0 flex-1 font-medium">
+          <p className="text-mock-strong truncate text-base/4.5">Your Name</p>
+          <Meta className="mt-0.5 block leading-[13px]">Online</Meta>
         </div>
         <span className="text-mock-dim flex gap-3 pr-1">
           <Mic size={20} aria-hidden />

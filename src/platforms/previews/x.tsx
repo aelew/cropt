@@ -2,6 +2,7 @@ import {
   Bookmark,
   CalendarDays,
   ChartNoAxesColumn,
+  ChevronDown,
   Ellipsis,
   Heart,
   Mail,
@@ -43,27 +44,27 @@ function Profile() {
           <Avatar size={profile.size} />
         </div>
         <div className="flex gap-2 pt-3">
-          <RoundButton>
+          <RoundButton className="@max-[350px]:hidden">
             <Ellipsis size={20} aria-hidden />
           </RoundButton>
-          <RoundButton>
+          <RoundButton className="@max-[306px]:hidden">
             <Mail size={20} aria-hidden />
           </RoundButton>
-          <span className="bg-mock-ink text-mock-surface flex h-9 items-center rounded-full px-4 font-bold">
+          <span className="bg-mock-strong text-mock-surface flex h-9 items-center rounded-full px-4.25 font-bold">
             Follow
           </span>
         </div>
       </div>
-      <div className="px-4 pt-3">
-        <Name className="block text-xl/6 font-extrabold">Your Name</Name>
+      <div className="px-4 pt-4">
+        <Name className="mb-0.5 block text-xl/6 font-extrabold">Your Name</Name>
         <span className="text-mock-dim">@yourname</span>
         <p className="mt-3">Notes on type, maps and small tools.</p>
         <p className="text-mock-dim mt-3 flex flex-wrap gap-x-3 gap-y-1">
           <span className="flex items-center gap-1">
-            <MapPin size={18} aria-hidden /> Lisbon
+            <MapPin size={19} aria-hidden /> Lisbon
           </span>
           <span className="flex items-center gap-1">
-            <CalendarDays size={18} aria-hidden /> Joined March 2016
+            <CalendarDays size={19} aria-hidden /> Joined March 2016
           </span>
         </p>
         <p className="text-mock-dim mt-3 flex gap-5 text-sm/4">
@@ -75,22 +76,31 @@ function Profile() {
           </span>
         </p>
       </div>
-      <div className="border-mock-line text-mock-dim mt-3 flex justify-between border-b px-6 font-medium">
-        <span className="text-mock-ink border-mock-accent border-b-4 py-3.5 font-bold">
-          Posts
+      <div className="border-mock-line text-mock-dim mt-4 flex h-13.5 items-center justify-around border-b font-medium">
+        <span className="text-mock-ink relative flex h-full items-center gap-1">
+          Posts <ChevronDown size={18} aria-hidden />
+          <span className="bg-mock-accent absolute inset-x-0 bottom-0 h-1 rounded-full" />
         </span>
-        <span className="py-3.5">Replies</span>
-        <span className="py-3.5">Media</span>
-        <span className="py-3.5 @max-sm:hidden">Likes</span>
+        <span>Replies</span>
+        <span>Reposts</span>
+        <span>Media</span>
       </div>
       <VisitorPost />
     </Column>
   );
 }
 
-function RoundButton({ children }: { children: ReactNode }) {
+function RoundButton({
+  className,
+  children
+}: {
+  className: string;
+  children: ReactNode;
+}) {
   return (
-    <span className="mock-dark:border-[#536471] grid size-9 place-items-center rounded-full border border-[#cfd9de]">
+    <span
+      className={`mock-dark:border-[#536471] grid size-9 place-items-center rounded-full border border-[#cfd9de] ${className}`}
+    >
       {children}
     </span>
   );
@@ -128,7 +138,7 @@ function Post({
         )}
       </div>
       <div className="min-w-0 flex-1 pb-3">
-        <div className="flex gap-1">
+        <div className="mb-1 flex gap-1">
           <p className="min-w-0 truncate">
             <Name className="font-bold">{name}</Name>{' '}
             <span className="text-mock-dim">
@@ -146,10 +156,12 @@ function Post({
           <Action Icon={MessageCircle}>{replies}</Action>
           <Action Icon={Repeat2}>{reposts}</Action>
           <Action Icon={Heart}>{likes}</Action>
-          <Action Icon={ChartNoAxesColumn}>{views}</Action>
+          <span className="@max-xs:hidden">
+            <Action Icon={ChartNoAxesColumn}>{views}</Action>
+          </span>
           <span className="flex gap-3">
-            <Bookmark size={18} aria-hidden className="@max-sm:hidden" />
-            <Upload size={18} aria-hidden />
+            <Bookmark size={19} aria-hidden className="@max-sm:hidden" />
+            <Upload size={19} aria-hidden />
           </span>
         </div>
       </div>
@@ -165,7 +177,7 @@ interface ActionProps {
 function Action({ Icon, children }: ActionProps) {
   return (
     <span className="flex items-center gap-1">
-      <Icon size={18} aria-hidden />
+      <Icon size={19} aria-hidden />
       {children}
     </span>
   );

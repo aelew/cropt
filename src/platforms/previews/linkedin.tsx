@@ -18,15 +18,15 @@ const { avatars } = linkedin;
 const HEADLINE = 'Product designer at Fieldnote Studio';
 
 const card =
-  'bg-mock-surface border-mock-line overflow-hidden rounded-lg border';
+  'bg-mock-surface border-mock-line overflow-hidden rounded-[8px] border';
 
-const pill = 'rounded-full border px-4 py-1.5 text-sm/4.5 font-semibold';
+const pill = 'rounded-full border px-2.75 py-1.5 text-sm/4.5 font-semibold';
 
 function Profile() {
   return (
     <div className="p-3 @xl:p-6">
       <div className={`${card} mx-auto max-w-[792px] pb-6`}>
-        <Picture className="aspect-[4/1]" variant={3} />
+        <Picture className="aspect-[4/1] min-h-28" variant={3} />
         <div className="px-4 @xl:px-6">
           {/* 96 px of picture and ring overlap banner */}
           <div className="bg-mock-surface relative -mt-24 w-fit rounded-full p-1">
@@ -36,17 +36,17 @@ function Profile() {
             <div>
               <p className="text-2xl/[30px] font-semibold">Your Name</p>
               <p className="mt-1 text-base/5">{HEADLINE}</p>
-              <p className="text-mock-dim mt-1.5 text-sm/4.5">
+              <p className="text-mock-dim mt-1 text-sm/[17.5px]">
                 Lisbon, Portugal ·{' '}
                 <span className="text-mock-link font-semibold">
                   Contact info
                 </span>
               </p>
-              <p className="text-mock-link mt-2 text-sm/4.5 font-semibold">
+              <p className="text-mock-link mt-2 text-sm/[17.5px] font-semibold">
                 500+ connections
               </p>
             </div>
-            <p className="flex shrink-0 items-center gap-2 text-sm/4.5 font-semibold @max-xl:hidden">
+            <p className="mt-1 flex w-1/3 shrink-0 items-center gap-2 text-sm/[17.5px] font-semibold @max-xl:hidden">
               <Picture variant={4} className="size-8 w-8!" />
               Fieldnote Studio
             </p>
@@ -60,7 +60,9 @@ function Profile() {
             <span className={`${pill} border-mock-link text-mock-link`}>
               Message
             </span>
-            <span className={`${pill} border-mock-dim text-mock-dim`}>
+            <span
+              className={`${pill} border-mock-dim text-mock-dim @max-xs:hidden`}
+            >
               More
             </span>
           </div>
@@ -80,22 +82,23 @@ function Post({ picture }: PostProps) {
       <header className="flex gap-2 px-3 pt-3">
         <Avatar size={avatars.post.size} />
         <div className="min-w-0 flex-1">
-          <p className="truncate">
-            <Name className="text-base/4.5">Your Name</Name> <Meta>· 1st</Meta>
+          <p className="truncate text-base/5">
+            <Name>Your Name</Name> <Meta>· 1st</Meta>
           </p>
           <Meta className="block truncate leading-3.75">{HEADLINE}</Meta>
           <Meta className="flex items-center gap-1 leading-4">
-            2h · <Earth size={13} aria-hidden />
+            2h · <Earth size={16} aria-hidden />
           </Meta>
         </div>
         <Ellipsis size={20} aria-hidden className="text-mock-dim shrink-0" />
       </header>
-      <p className="px-3 pt-2.5 pb-3">
+      <p className="px-3 pt-2 pb-3">
         We are hiring a second designer. Tell me about something small you are
         proud of.
       </p>
       <Picture className={picture} variant={4} />
-      <div className="text-mock-dim flex items-center gap-6 px-4 py-3 font-semibold">
+      <div className="text-mock-dim flex h-12 items-center gap-3 px-4 text-sm/[17.5px] font-semibold">
+        <Stranger size={24} tone={2} />
         <Count Icon={ThumbsUp}>86</Count>
         <Count Icon={MessageSquareText}>12</Count>
         <Count Icon={Repeat2}>4</Count>
@@ -130,7 +133,11 @@ function Feed() {
           </div>
           <Name className="mt-2 block text-xl/[25px]">Your Name</Name>
           <p className="mt-0.5 text-xs/3.75">{HEADLINE}</p>
-          <Meta className="mt-1 block">Lisbon, Portugal</Meta>
+          <Meta className="mt-0.5 block leading-3.75">Lisbon, Portugal</Meta>
+          <p className="mt-2 flex items-center gap-2 text-xs/3.75 font-semibold">
+            <Picture variant={4} className="size-6 w-6!" />
+            Fieldnote Studio
+          </p>
         </div>
       </aside>
       <div className={`${card} w-full max-w-[552px] flex-1 @max-2xl:flex-none`}>
@@ -197,8 +204,10 @@ function Comment({
     <div className={`flex gap-2 ${isReply ? 'pl-10' : ''}`}>
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1 text-sm/5">
-        <div className="flex items-baseline gap-1">
-          <Name className="leading-4.5">{name ?? 'Your Name'}</Name>
+        <div className="flex h-5 items-start gap-1">
+          <Name className="truncate leading-[17.5px]">
+            {name ?? 'Your Name'}
+          </Name>
           {name ? (
             <Meta>· 2nd</Meta>
           ) : (
@@ -206,11 +215,16 @@ function Comment({
               Author
             </span>
           )}
-          <Meta className="ml-auto">{time}</Meta>
+          <Meta className="ml-auto shrink-0">{time}</Meta>
+          <Ellipsis size={16} className="text-mock-dim shrink-0" aria-hidden />
         </div>
-        <Meta className="block leading-3.75">{headline}</Meta>
+        <Meta className="block truncate leading-3.75">{headline}</Meta>
         <p className="mt-2">{children}</p>
-        <Meta className="mt-1.5 block font-semibold">Like | Reply</Meta>
+        <div className="text-mock-dim mt-3.5 flex items-center gap-4 text-sm/[17.5px]">
+          <Count Icon={ThumbsUp}>8</Count>
+          <Count Icon={MessageSquareText}>1</Count>
+          <Send size={20} aria-hidden />
+        </div>
       </div>
     </div>
   );

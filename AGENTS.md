@@ -114,32 +114,32 @@ Navigation, homepage, export and prerendering pick it up from there.
 
 ## Where the avatar sizes come from
 
-Sizes are CSS pixels on desktop web. Measured values were read from live pages on 2026-12-22. X, LinkedIn and Discord were read in a signed-in browser. The others are best knowledge and still need a check.
+Sizes are CSS pixels on desktop web. Measurements come from live pages on 2026-12-22 and a signed-in Helium check on 2026-12-23. Unverified sizes are estimates.
 
-| Platform  | Measured                                                               | Not verified                                                                |
-| --------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Instagram | Profile 150, post 32, comment 32                                       | Inbox 56, chat header 44, message 28                                        |
-| Discord   | Direct messages 32, your panel 32                                      | Full profile 120, popout 80, message 40, member list 32, voice 24, reply 16 |
-| X         | Profile 134 (inside a 4 px ring), post 40, reply 40, quoted post 24    | Chat header 64, inbox 40                                                    |
-| LinkedIn  | Profile 152 (inside a 4 px ring), feed sidebar 76, post 48, comment 32 | Inbox 56, message 40                                                        |
-| TikTok    | Profile 172                                                            | All others                                                                  |
-| YouTube   | Channel 160, watch page 40, comment 36, 24 px thumbnails               | Home 36, live chat 24                                                       |
+| Platform  | Measured                                                               | Not verified                                   |
+| --------- | ---------------------------------------------------------------------- | ---------------------------------------------- |
+| Instagram | Profile 150, inbox 56, post 32, comment 32                             | Chat header 44, message 28                     |
+| Discord   | Full profile 120, popout 80, direct messages 32, your panel 32         | Message 40, member list 32, voice 24, reply 16 |
+| X         | Profile 134 (inside a 4 px ring), post 40, reply 40, quoted post 24    | Chat header 64, inbox 40                       |
+| LinkedIn  | Profile 152 (inside a 4 px ring), feed sidebar 76, post 48, comment 32 | Inbox 56, message 40                           |
+| TikTok    | Profile 172, comment 32, video 24, reply 24                            | Inbox 48, message 32                           |
+| YouTube   | Channel 160, watch page 40, home 36, comment 36, 24 px thumbnails      | Reply 24, live chat 24                         |
 
 ## Where the mockup fonts and colors come from
 
 Fonts are declared in `src/platforms/fonts.css`, and each spec lists its stack. Browsers download a font only when a mockup uses it.
 
-| Platform            | Live site        | Mockup                                                              |
-| ------------------- | ---------------- | ------------------------------------------------------------------- |
-| Instagram, LinkedIn | System font      | The same                                                            |
-| YouTube             | Roboto           | The same                                                            |
-| TikTok              | TikTok Sans      | The same, from its open release. Profile names use the display cut  |
-| Discord             | gg sans, private | Figtree at 96%, within about 1% of the original text width          |
-| X                   | Chirp, private   | Libre Franklin at 99%, within about 1.5% of the original text width |
+| Platform            | Live site                                            | Mockup                                                              |
+| ------------------- | ---------------------------------------------------- | ------------------------------------------------------------------- |
+| Instagram, LinkedIn | System font                                          | The same                                                            |
+| YouTube             | Roboto, YouTube Marquee for channel and video titles | Roboto, with locally installed YouTube Marquee when available       |
+| TikTok              | TikTok Sans                                          | The same, from its open release. Profile names use the display cut  |
+| Discord             | gg sans, private                                     | Schibsted Grotesk at 92%, matched against 14–20 px labels in Helium |
+| X                   | Chirp, private                                       | Libre Franklin at 99%, within about 1.5% of the original text width |
 
 Do not bundle gg sans or Chirp. They have no open license.
 
-Colors were read on 2026-12-23 from each site's own tokens, stylesheets or rendered elements, in light and dark. Discord dark is its default "Dark" theme, and X dark is "Lights out". Do not adjust them for contrast. These are not confirmed on a live screen: message screens, selected inbox rows, the Instagram mention color and TikTok message bubbles.
+Colors were read on 2026-12-23 from each site's own tokens, stylesheets or rendered elements, in light and dark. Discord dark is its default "Dark" theme, and X dark is "Lights out". Do not adjust them for contrast. The X layout was checked in Dim. Keep the Lights out palette for dark previews. Open conversations, selected inbox rows, the light Instagram mention color and TikTok message bubbles still need a live check.
 
 ## Upload limits
 
