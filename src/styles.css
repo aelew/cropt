@@ -218,3 +218,23 @@
     linear-gradient(90deg, currentColor 1px, transparent 1px) bottom left / 16px
       50% repeat-x;
 }
+
+@utility header-fade {
+  background-color: var(--background);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--fade-height, 4rem);
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      var(--background),
+      color-mix(in srgb, var(--background) 78%, transparent) 25%,
+      color-mix(in srgb, var(--background) 45%, transparent) 50%,
+      color-mix(in srgb, var(--background) 14%, transparent) 75%,
+      transparent
+    );
+  }
+}
