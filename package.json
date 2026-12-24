@@ -68,5 +68,8 @@
     "skills": [
       "@tanstack/*"
     ]
+  },
+  "patchedDependencies": {
+    "@zriz/core@0.3.0": "patches/@zriz%2Fcore@0.3.0.patch"
   }
 }

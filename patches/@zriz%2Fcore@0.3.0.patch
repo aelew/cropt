@@ -1,0 +1,118 @@
+diff --git a/dist/dom/viewport.js b/dist/dom/viewport.js
+index 74e115d1ace275a2b6ca349611e9a25746cbd736..916600c363216ed48cd24575b5b384439da38383 100644
+--- a/dist/dom/viewport.js
++++ b/dist/dom/viewport.js
+@@ -7,7 +7,9 @@ import { holdCursor } from "./cursor.js";
+ import { bindPointers, capture, claim, claimTouch, claimed, isElement, outside, pressLost, presses, watchLoss, windowOf } from "./input.js";
+ import { localOf, viewOf } from "./view.js";
+ // src/dom/viewport.ts
+-const PAN_BAND = 125;
++const PAN_BAND = 24;
++const PAN_BAND_COEFFICIENT = .35;
++const ZOOM_BAND_STRENGTH = .2;
+ const ZOOM_NOISE = 1e-6;
+ const ZOOM_REACH = 2;
+ const PAD_BAND = .08;
+@@ -47,15 +49,15 @@ const clientPoint = (event) => ({
+ const pixels = (value) => Number(value.slice(0, -2)) || 0;
+ const bandZoom = (excess) => {
+ 	const shown = .5 + .5 / (3 - 2 * Math.exp(-Math.abs(excess)));
+-	return excess < 0 ? shown : 1 / shown;
++	return Math.pow(shown, excess < 0 ? ZOOM_BAND_STRENGTH : -ZOOM_BAND_STRENGTH);
+ };
+-const padZoom = (excess) => Math.exp(Math.sign(excess) * rubberBand(Math.abs(excess), PAD_BAND));
++const padZoom = (excess) => Math.exp(Math.sign(excess) * rubberBand(Math.abs(excess), PAD_BAND) * ZOOM_BAND_STRENGTH);
+ const unpadZoom = (zoom) => {
+-	const shown = Math.log(zoom);
++	const shown = Math.log(zoom) / ZOOM_BAND_STRENGTH;
+ 	return Math.sign(shown) * inverseRubberBand(Math.min(Math.abs(shown), PAD_BAND * .999), PAD_BAND);
+ };
+ const unbandZoom = (zoom) => {
+-	const shown = zoom < 1 ? zoom : 1 / zoom;
++	const shown = Math.pow(zoom, (zoom < 1 ? 1 : -1) / ZOOM_BAND_STRENGTH);
+ 	const ratio = (3 - .5 / Math.max(shown - .5, 1e-9)) / 2;
+ 	const excess = -Math.log(Math.min(Math.max(ratio, 1e-9), 1));
+ 	return zoom < 1 ? -excess : excess;
+@@ -308,7 +310,7 @@ const viewportController = (cropper, initial = {}) => {
+ 			const length = Math.hypot(excess.x, excess.y);
+ 			view.setOverscroll(excess);
+ 			rebase();
+-			if (length > 0) backStart(excess, inverseRubberBand(length, PAN_BAND, 1) / length);
++			if (length > 0) backStart(excess, inverseRubberBand(length, PAN_BAND, PAN_BAND_COEFFICIENT) / length);
+ 			return;
+ 		}
+ 		start = null;
+@@ -371,7 +373,7 @@ const viewportController = (cropper, initial = {}) => {
+ 				view.setOverscroll(rubberBandPoint(excess, {
+ 					x: 0,
+ 					y: 0
+-				}, PAN_BAND, 1));
++				}, PAN_BAND, PAN_BAND_COEFFICIENT));
+ 				return;
+ 			}
+ 			const { distance, angle } = spread(points);
+diff --git a/src/dom/viewport.ts b/src/dom/viewport.ts
+index e4fce1e7ed78752fd2921beb248ac124938fbf4d..6571275431ee435842613e387ed24cdc939249be 100644
+--- a/src/dom/viewport.ts
++++ b/src/dom/viewport.ts
+@@ -58,7 +58,9 @@ type Start = {
+   angle: number;
+ };
+ 
+-const PAN_BAND = 125;
++const PAN_BAND = 24;
++const PAN_BAND_COEFFICIENT = 0.35;
++const ZOOM_BAND_STRENGTH = 0.2;
+ const ZOOM_NOISE = 1e-6;
+ const ZOOM_REACH = 2;
+ const PAD_BAND = 0.08;
+@@ -107,14 +109,16 @@ const pixels = (value: string): number => Number(value.slice(0, -2)) || 0;
+ const bandZoom = (excess: number): number => {
+   const shown = 0.5 + 0.5 / (3 - 2 * Math.exp(-Math.abs(excess)));
+ 
+-  return excess < 0 ? shown : 1 / shown;
++  return Math.pow(shown, excess < 0 ? ZOOM_BAND_STRENGTH : -ZOOM_BAND_STRENGTH);
+ };
+ 
+ const padZoom = (excess: number): number =>
+-  Math.exp(Math.sign(excess) * rubberBand(Math.abs(excess), PAD_BAND));
++  Math.exp(
++    Math.sign(excess) * rubberBand(Math.abs(excess), PAD_BAND) * ZOOM_BAND_STRENGTH
++  );
+ 
+ const unpadZoom = (zoom: number): number => {
+-  const shown = Math.log(zoom);
++  const shown = Math.log(zoom) / ZOOM_BAND_STRENGTH;
+ 
+   return (
+     Math.sign(shown) *
+@@ -123,7 +127,7 @@ const unpadZoom = (zoom: number): number => {
+ };
+ 
+ const unbandZoom = (zoom: number): number => {
+-  const shown = zoom < 1 ? zoom : 1 / zoom;
++  const shown = Math.pow(zoom, (zoom < 1 ? 1 : -1) / ZOOM_BAND_STRENGTH);
+   const ratio = (3 - 0.5 / Math.max(shown - 0.5, 1e-9)) / 2;
+   const excess = -Math.log(Math.min(Math.max(ratio, 1e-9), 1));
+ 
+@@ -493,7 +497,10 @@ const viewportController = (
+       rebase();
+ 
+       if (length > 0) {
+-        backStart(excess, inverseRubberBand(length, PAN_BAND, 1) / length);
++        backStart(
++          excess,
++          inverseRubberBand(length, PAN_BAND, PAN_BAND_COEFFICIENT) / length
++        );
+       }
+ 
+       return;
+@@ -608,7 +615,7 @@ const viewportController = (
+         );
+ 
+         view.setOverscroll(
+-          rubberBandPoint(excess, { x: 0, y: 0 }, PAN_BAND, 1)
++          rubberBandPoint(excess, { x: 0, y: 0 }, PAN_BAND, PAN_BAND_COEFFICIENT)
+         );
+ 
+         return;
