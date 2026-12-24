@@ -109,8 +109,10 @@ function EditorPanel() {
           wheel="zoom"
           rotateGesture={false}
           className={cn(
-            'cutting-mat relative w-full p-4 md:aspect-square',
-            hasPhoto ? 'max-md:h-(--mat-height)' : 'max-md:h-60'
+            'relative w-full p-4 md:aspect-square',
+            hasPhoto
+              ? 'bg-neutral-900 max-md:h-(--mat-height)'
+              : 'cutting-mat max-md:h-60'
           )}
         >
           <Cropper.Image alt="" />
