@@ -1,6 +1,6 @@
 # cropt
 
-See your profile picture at real size on Instagram, Discord, X, LinkedIn, TikTok and YouTube, then export a file for each one.
+See your profile picture at real size on Instagram, Discord, X (Twitter), LinkedIn, TikTok, and YouTube, then export a file for each one.
 
 Crop, zoom, rotate, straighten or flip once, and every preview updates as you edit. Your photo never leaves your browser.
 
