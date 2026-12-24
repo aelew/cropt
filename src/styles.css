@@ -121,6 +121,12 @@
   [data-zriz-item='root'],
   .photo-editor {
     --mat-height: 27svh;
+
+    /* shrink the crop area in short windows so the export button stays in view */
+    @variant md {
+      --mat-height: max(10rem, 100svh - 25rem);
+    }
+
     --zriz-accent: var(--ring);
     --zriz-line: var(--foreground);
     --zriz-tick: var(--muted-foreground);

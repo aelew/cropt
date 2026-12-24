@@ -1,9 +1,8 @@
 import { CropperContext, useCropperValue, useZoom } from '@zriz/react';
 import { DownloadIcon } from 'lucide-react';
-import { use, useId } from 'react';
+import { use } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { Field, FieldLabel } from '@/components/ui/field';
 import {
   NativeSelect,
   NativeSelectOption
@@ -18,23 +17,16 @@ import { usePlatformExport } from './use-platform-export';
 import type { PlatformExport } from './use-platform-export';
 
 export function ExportPanel() {
-  const selectId = useId();
   const platformExport = usePlatformExport();
   const { exportPlatformId, setExportPlatformId } = useStudio();
 
   return (
     <div className="flex gap-3 max-md:items-center max-md:justify-center md:flex-col">
-      {!platformExport.isPlatformRoute && (
-        <Field
-          orientation="horizontal"
-          className="max-md:w-auto max-md:shrink-0"
-        >
-          <FieldLabel htmlFor={selectId} className="max-md:sr-only">
-            Platform
-          </FieldLabel>
+      <div className="flex gap-2 max-md:contents">
+        {!platformExport.isPlatformRoute && (
           <NativeSelect
-            id={selectId}
-            className="max-md:[&_select]:h-11"
+            aria-label="Platform"
+            className="shrink-0 [&_select]:h-11"
             value={exportPlatformId}
             onChange={(event) => setExportPlatformId(event.target.value)}
           >
@@ -44,11 +36,15 @@ export function ExportPanel() {
               </NativeSelectOption>
             ))}
           </NativeSelect>
-        </Field>
-      )}
+        )}
 
-      {/* the dock bar already has an export button on phones */}
-      <ExportButton {...platformExport} className="h-11 w-full max-md:hidden" />
+        {/* the dock bar already has an export button on phones */}
+        <ExportButton
+          {...platformExport}
+          isCompact={!platformExport.isPlatformRoute}
+          className="h-11 min-w-0 flex-1 max-md:hidden"
+        />
+      </div>
       <ExportSize spec={platformExport.platform} />
       {platformExport.hasFailed && (
         <div className="max-md:hidden">
@@ -60,6 +56,8 @@ export function ExportPanel() {
 }
 
 interface ExportButtonProps extends PlatformExport {
+  // the select beside a compact button already shows the platform name
+  isCompact?: boolean;
   className?: string;
 }
 
@@ -67,6 +65,7 @@ export function ExportButton({
   platform,
   isExporting,
   exportPhoto,
+  isCompact,
   className
 }: ExportButtonProps) {
   return (
@@ -81,7 +80,10 @@ export function ExportButton({
       ) : (
         <DownloadIcon strokeWidth={1.5} data-icon="inline-start" />
       )}
-      <span className="truncate">Export for {platform.name}</span>
+      <span className="truncate">
+        Export
+        <span className={cn(isCompact && 'sr-only')}> for {platform.name}</span>
+      </span>
     </Button>
   );
 }

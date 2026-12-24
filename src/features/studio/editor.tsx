@@ -111,7 +111,7 @@ function EditorPanel() {
           className={cn(
             'relative w-full p-4 md:aspect-square',
             hasPhoto
-              ? 'bg-neutral-900 max-md:h-(--mat-height)'
+              ? 'bg-neutral-900 max-md:h-(--mat-height) md:max-h-(--mat-height)'
               : 'cutting-mat max-md:h-60'
           )}
         >

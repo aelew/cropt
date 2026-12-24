@@ -33,7 +33,7 @@ function StudioLayout() {
           )}
           <div aria-hidden className="studio-ruler mb-6 md:mb-8" />
           <div className="grid md:grid-cols-[minmax(0,1fr)_18rem] md:gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-9">
-            <div className="min-w-0 md:sticky md:top-32 md:order-last md:self-start">
+            <div className="min-w-0 md:sticky md:top-26 md:order-last md:self-start">
               <Editor />
             </div>
             <div id="previews" className="min-w-0 scroll-mt-20">
