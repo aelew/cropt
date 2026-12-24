@@ -56,7 +56,7 @@ interface PageIntroProps {
 
 function PageIntro({ platformId, title, text }: PageIntroProps) {
   return (
-    <div className="flex items-center justify-between gap-8 pt-8 pb-5 md:pt-16 md:pb-7">
+    <div className="flex items-center justify-between gap-8 pt-6 pb-5 md:pt-8 md:pb-7">
       <div>
         <h1 className="headline text-2xl leading-tight text-balance md:text-[1.875rem]">
           {platformId && (
