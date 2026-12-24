@@ -28,7 +28,7 @@ function StudioLayout() {
           ) : (
             <PageIntro
               title="Profile picture preview"
-              text="Preview your crop at actual size on six platforms. Export a square photo for each."
+              text="Preview your crop at actual size and export a photo for each platform."
             />
           )}
           <div aria-hidden className="studio-ruler mb-6 md:mb-8" />
