@@ -79,7 +79,7 @@ export function Header() {
           </Link>
           <DeviceNote className="md:hidden" />
         </div>
-        <div className="max-md:header-fade max-md:sticky max-md:top-0 max-md:z-20 max-md:[--fade-height:2rem] md:contents">
+        <div className="max-md:header-fade max-md:sticky max-md:top-0 max-md:z-20 max-md:[--fade-overhang:1rem] md:contents">
           <nav
             ref={navRef}
             aria-label="Platforms"

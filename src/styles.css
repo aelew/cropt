@@ -221,21 +221,24 @@
 }
 
 @utility header-fade {
-  background-color: var(--background);
+  --fade-length: calc(var(--fade-overhang, 2rem) * 1.5);
 
-  &::after {
+  &::before {
     content: '';
     position: absolute;
-    inset: 100% 0 auto;
-    height: var(--fade-height, 4rem);
+    inset: 0 0 calc(var(--fade-overhang, 2rem) * -1);
+    z-index: -1;
     pointer-events: none;
     background: linear-gradient(
-      to bottom,
-      var(--background),
-      color-mix(in srgb, var(--background) 78%, transparent) 25%,
-      color-mix(in srgb, var(--background) 45%, transparent) 50%,
-      color-mix(in srgb, var(--background) 14%, transparent) 75%,
-      transparent
+      to top,
+      transparent,
+      color-mix(in srgb, var(--background) 8%, transparent)
+        calc(var(--fade-length) * 0.25),
+      color-mix(in srgb, var(--background) 30%, transparent)
+        calc(var(--fade-length) * 0.5),
+      color-mix(in srgb, var(--background) 62%, transparent)
+        calc(var(--fade-length) * 0.75),
+      var(--background) var(--fade-length)
     );
   }
 }
