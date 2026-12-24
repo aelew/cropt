@@ -1,5 +1,5 @@
 import { CropperContext, useCropperValue, useZoom } from '@zriz/react';
-import { DownloadIcon, TriangleAlertIcon } from 'lucide-react';
+import { CheckIcon, DownloadIcon, TriangleAlertIcon } from 'lucide-react';
 import { use } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -64,6 +64,7 @@ interface ExportButtonProps extends PlatformExport {
 export function ExportButton({
   platform,
   isExporting,
+  hasSaved,
   exportPhoto,
   isCompact,
   className
@@ -75,17 +76,34 @@ export function ExportButton({
       onClick={exportPhoto}
       className={cn('px-4', className)}
     >
-      {isExporting ? (
-        <Spinner data-icon="inline-start" />
-      ) : (
-        <DownloadIcon strokeWidth={1.5} data-icon="inline-start" />
-      )}
-      <span className="truncate">
-        Export
-        <span className={cn(isCompact && 'sr-only')}> for {platform.name}</span>
+      <ExportIcon isExporting={isExporting} hasSaved={hasSaved} />
+      <span aria-live="polite" className="truncate">
+        {hasSaved ? (
+          'Saved'
+        ) : (
+          <>
+            Export
+            <span className={cn(isCompact && 'sr-only')}>
+              {' '}
+              for {platform.name}
+            </span>
+          </>
+        )}
       </span>
     </Button>
   );
+}
+
+type ExportIconProps = Pick<PlatformExport, 'isExporting' | 'hasSaved'>;
+
+function ExportIcon({ isExporting, hasSaved }: ExportIconProps) {
+  if (isExporting) {
+    return <Spinner data-icon="inline-start" />;
+  }
+
+  const Icon = hasSaved ? CheckIcon : DownloadIcon;
+
+  return <Icon strokeWidth={1.5} data-icon="inline-start" />;
 }
 
 export function ExportError() {
