@@ -118,7 +118,7 @@ Sizes are CSS pixels on desktop web. Measurements come from live pages on 2026-1
 
 | Platform  | Measured                                                               | Not verified                                   |
 | --------- | ---------------------------------------------------------------------- | ---------------------------------------------- |
-| Instagram | Profile 150, inbox 56, post 32, comment 32                             | Chat header 44, message 28                     |
+| Instagram | Profile 150, inbox 56, post 32, comment 32                             | Mobile profile 77, chat header 44, message 28  |
 | Discord   | Full profile 120, popout 80, direct messages 32, your panel 32         | Message 40, member list 32, voice 24, reply 16 |
 | X         | Profile 134 (inside a 4 px ring), post 40, reply 40, quoted post 24    | Chat header 64, inbox 40                       |
 | LinkedIn  | Profile 152 (inside a 4 px ring), feed sidebar 76, post 48, comment 32 | Inbox 56, message 40                           |

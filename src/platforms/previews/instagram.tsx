@@ -28,45 +28,55 @@ const storyRing =
 
 function Profile() {
   return (
-    <div className="mx-auto max-w-[935px] pt-7.5">
-      <div className="mx-auto max-w-[720px] px-5 text-sm/4.5">
-        <div className="flex min-h-41 items-center gap-4 @max-xs:flex-col @xl:items-start @xl:gap-7">
-          <div className={`${storyRing} -mx-1.75 shrink-0 p-0.75`}>
+    <div className="mx-auto max-w-[935px] pt-4 @xl:pt-7.5">
+      <div className="mx-auto max-w-[720px] px-4 text-sm/4.5 @xl:px-5">
+        <div className="flex items-center gap-7 @max-[370px]:gap-4">
+          <div className="@xl:hidden">
+            <Avatar size={avatars.profile.mobileSize} />
+          </div>
+          <div
+            className={`${storyRing} -mx-1.75 shrink-0 p-0.75 @max-xl:hidden`}
+          >
             <div className="bg-mock-surface rounded-full p-1">
               <Avatar size={avatars.profile.size} />
             </div>
           </div>
-          <div className="min-w-0 flex-1 @max-xs:text-center @xl:pt-4">
-            <p className="flex h-8 items-center gap-2 text-lg/7.5 font-bold @xl:text-2xl/7.5">
+          <div className="min-w-0 flex-1">
+            <p className="flex h-8 items-center gap-2 font-semibold @xl:text-2xl/7.5 @xl:font-bold">
               <span className="truncate">yourname</span>
               <Ellipsis size={16} aria-hidden className="shrink-0" />
             </p>
-            <p className="mt-1">Your Name</p>
+            <p className="mt-1 @max-xl:hidden">Your Name</p>
+            <Stats className="mt-2 flex max-w-61 justify-between gap-2 @max-[340px]:text-xs/4 @max-xs:hidden @xl:hidden [&_b]:block" />
             <Stats className="mt-3 flex gap-4 @max-xl:hidden" />
             <Bio className="mt-5 @max-xl:hidden" />
           </div>
         </div>
-        <Stats className="mt-6 flex justify-between text-center @xl:hidden [&_b]:block" />
-        <Bio className="mt-4 @xl:hidden" />
-        <div className="mt-6 flex h-11 gap-2 text-center font-semibold [&>span]:grid [&>span]:place-items-center [&>span]:rounded-[12px]">
+        <Stats className="mt-3 grid grid-cols-3 @xs:hidden [&_b]:block" />
+        <p className="mt-6 font-semibold @xl:hidden">Your Name</p>
+        <Bio className="mt-1 @xl:hidden" />
+        <div className="mt-4 flex h-8 gap-1 text-center font-semibold @xl:mt-6 @xl:h-11 @xl:gap-2 [&>span]:grid [&>span]:place-items-center [&>span]:rounded-lg @xl:[&>span]:rounded-[12px]">
           <span className="bg-mock-accent flex-1 text-white">Follow</span>
           <span className="bg-mock-fill flex-1">Message</span>
-          <span className="bg-mock-fill w-11">
+          <span className="bg-mock-fill w-8 @xl:w-11">
             <UserPlus size={16} aria-hidden />
           </span>
         </div>
 
-        <div className="mt-10 flex gap-3 overflow-hidden py-2 @xl:px-3">
+        <div className="mt-5 flex [scrollbar-width:none] gap-1 overflow-x-auto py-2 @xl:mt-10 @xl:gap-3 @xl:px-3">
           {['Hiking', 'Sailing', 'Cabin', 'Lisbon', 'Coffee', 'Road trip'].map(
             (label, index) => (
-              <div key={label} className="w-21.25 shrink-0 text-center">
-                <span className="border-mock-line mx-auto block w-fit rounded-full border-[3px] p-1">
+              <div
+                key={label}
+                className="w-16 shrink-0 text-center @xl:w-21.25"
+              >
+                <span className="border-mock-line mx-auto block w-fit rounded-full border-2 p-0.5 @xl:border-[3px] @xl:p-1">
                   <Picture
                     variant={index}
-                    className="size-18 w-auto! rounded-full"
+                    className="size-14 w-auto! rounded-full @xl:size-18"
                   />
                 </span>
-                <span className="mt-2 block text-xs/4 font-semibold">
+                <span className="mt-1 block text-xs/4 @xl:mt-2 @xl:font-semibold">
                   {label}
                 </span>
               </div>
@@ -74,7 +84,7 @@ function Profile() {
           )}
         </div>
       </div>
-      <div className="text-mock-dim mx-auto mt-5 flex h-12 max-w-[788px] items-center justify-around [&>svg]:mx-5">
+      <div className="text-mock-dim mx-auto mt-1 flex h-12 max-w-[788px] items-center justify-around @xl:mt-5 [&>svg]:mx-5">
         <span className="border-mock-ink text-mock-ink grid h-full place-items-center border-b-2 px-5">
           <Grid3x3 size={24} aria-hidden />
         </span>

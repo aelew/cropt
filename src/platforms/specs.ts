@@ -9,7 +9,7 @@ export const instagram = defineSpec({
   description:
     'Preview your Instagram profile picture on your profile, posts, comments and messages at real size. Crop it here and export a 1080 × 1080 JPG.',
   intro:
-    'Instagram shows your picture at 150 px on your profile, 32 px beside posts and comments, and 28 px in messages.',
+    'Instagram shows your picture at 150 px on your desktop profile, 32 px beside posts and comments, and 28 px in messages.',
   font: "-apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
     light: {
@@ -38,7 +38,7 @@ export const instagram = defineSpec({
     }
   },
   avatars: {
-    profile: { label: 'Profile', size: 150 },
+    profile: { label: 'Profile', size: 150, mobileSize: 77 },
     inbox: { label: 'Inbox', size: 56 },
     chatHeader: { label: 'Chat header', size: 44 },
     post: { label: 'Post', size: 32 },
