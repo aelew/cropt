@@ -22,14 +22,14 @@ export function SizeStrip({ spec }: SizeStripProps) {
         style={{ '--tallest': `${sizes[0].size}px` } as CSSProperties}
       >
         {sizes.map(({ size, labels }) => (
-          <li key={size}>
+          <li key={size} className="flex flex-col items-center text-center">
             {/* reserve the same height above each group of labels to align avatar bases */}
             <div className="flex items-end @2xl:h-(--tallest)">
               <Avatar size={size} />
             </div>
             <DimensionLine size={size} className="border-mock-dim my-2" />
             <p className="text-xs leading-snug">
-              <span className="block text-sm font-semibold tabular-nums">
+              <span className="mb-1 block font-mono tabular-nums">
                 {size} px
               </span>
               {labels.map((label) => (
