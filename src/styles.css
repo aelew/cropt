@@ -207,3 +207,14 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
 }
+
+@utility studio-ruler {
+  height: 6px;
+  color: color-mix(in srgb, var(--foreground) 12%, transparent);
+  background:
+    linear-gradient(var(--border) 0 0) bottom / 100% 1px no-repeat,
+    linear-gradient(90deg, currentColor 1px, transparent 1px) bottom left / 80px
+      100% repeat-x,
+    linear-gradient(90deg, currentColor 1px, transparent 1px) bottom left / 16px
+      50% repeat-x;
+}
