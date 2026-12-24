@@ -10,7 +10,6 @@ import type { platforms } from './specs';
 
 type PlatformId = (typeof platforms)[number]['id'];
 
-/** One small mockup per platform for the homepage. */
 export const glances: Record<PlatformId, ComponentType> = {
   instagram: InstagramGlance,
   discord: DiscordGlance,

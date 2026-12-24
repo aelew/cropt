@@ -9,7 +9,6 @@ interface SizeStripProps {
   spec: PlatformSpec;
 }
 
-/** Every distinct size a platform uses, each over a line that measures it. */
 export function SizeStrip({ spec }: SizeStripProps) {
   const sizes = distinctSizes(spec);
 
@@ -24,7 +23,7 @@ export function SizeStrip({ spec }: SizeStripProps) {
       >
         {sizes.map(({ size, labels }) => (
           <li key={size}>
-            {/* shared height keeps avatars level, however many labels follow */}
+            {/* reserve the same height above each group of labels to align avatar bases */}
             <div className="flex items-end @2xl:h-(--tallest)">
               <Avatar size={size} />
             </div>

@@ -25,17 +25,13 @@ import { usePlatformExport } from './use-platform-export';
 
 const SAMPLE_PHOTO = '/sample-portrait.jpg';
 
-/**
- * Sits beside the previews on wide screens. On phones it docks to the bottom
- * once there is a photo, so previews stay in view while cropping.
- */
 export function Editor() {
   const panelId = useId();
   const router = useRouter();
   const { hasPhoto, isLoading, isDraggingFile, error } = useStudio();
   const [isOpen, setIsOpen] = useState(true);
 
-  // The dock leaves room for the preview above it, but not the page intro.
+  // scroll past the intro so the preview fits above the dock
   useEffect(() => {
     if (!hasPhoto) {
       return;
@@ -58,13 +54,12 @@ export function Editor() {
       data-dock-open={(hasPhoto && isOpen) || undefined}
       className={cn(
         'bg-card overflow-hidden rounded-xl border',
-        // spacing lives here, so it goes away when the editor docks
         !hasPhoto && 'max-md:mb-8',
         hasPhoto &&
           'max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:rounded-b-none max-md:border-x-0 max-md:border-b-0 max-md:shadow-[0_-4px_16px_rgb(0_0_0/0.08)] dark:max-md:shadow-none'
       )}
     >
-      {/* closing clips the panel instead of resizing it, so the crop area keeps its size */}
+      {/* clip the closed panel to preserve the crop area dimensions */}
       <div
         id={panelId}
         className={cn(
@@ -148,7 +143,6 @@ interface DockBarProps {
   onToggle: () => void;
 }
 
-/** Keeps live avatar and export in reach on phones, whether or not the crop panel is open. */
 function DockBar({ panelId, isOpen, onToggle }: DockBarProps) {
   const platformExport = usePlatformExport();
 

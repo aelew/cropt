@@ -20,7 +20,6 @@ import type { PreviewView } from '../types';
 
 const { avatars } = x;
 
-/** X keeps every page in one bordered column. */
 function Column({ children }: { children: ReactNode }) {
   return (
     <div className="border-mock-line mx-auto max-w-[600px] text-[15px]/5 @[601px]:border-x">
@@ -36,7 +35,7 @@ function Profile() {
     <Column>
       <Picture className="aspect-[5/2]" variant={5} />
       <div className="flex items-start justify-between px-4">
-        {/* half of picture and ring overlap banner */}
+        {/* use the avatar size so the banner overlap stays proportional */}
         <div
           className="bg-mock-surface rounded-full p-1"
           style={{ marginTop: -(profile.size / 2 + 6) }}
@@ -114,9 +113,8 @@ interface PostProps {
   name?: string;
   handle?: string;
   time: string;
-  /** Reply, repost, like and view counts. */
+  // order matches the action row: replies, reposts, likes, views
   counts: [string, string, string, string];
-  /** Draws the line that joins a post to its reply. */
   isThreaded?: boolean;
   children: ReactNode;
 }

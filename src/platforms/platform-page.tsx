@@ -14,7 +14,7 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
     <div className="flex flex-col gap-8 md:gap-12">
       <Tabs defaultValue={views[0].id} className="gap-3">
         <div className="flex items-center gap-3">
-          {/* bleeds to the screen edge on phones, where the row scrolls */}
+          {/* let tabs scroll to the screen edge without shifting the first tab off the page gutter */}
           <div className="min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto max-md:-ml-4 max-md:pl-4">
             <TabsList
               aria-label={`${spec.name} previews`}
@@ -30,7 +30,7 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
           <SchemeToggle />
         </div>
         {views.map(({ id, Component }) => (
-          // the closing panel stays mounted for one frame, stacked on the new one
+          // hide the exit panel so two previews do not take up space during a tab switch
           <TabsContent key={id} value={id} className="data-ending-style:hidden">
             <MockSurface
               spec={spec}

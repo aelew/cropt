@@ -28,7 +28,6 @@ function Profile() {
       <div className={`${card} mx-auto max-w-[792px] pb-6`}>
         <Picture className="aspect-[4/1] min-h-28" variant={3} />
         <div className="px-4 @xl:px-6">
-          {/* 96 px of picture and ring overlap banner */}
           <div className="bg-mock-surface relative -mt-24 w-fit rounded-full p-1">
             <Avatar size={avatars.profile.size} />
           </div>
@@ -183,7 +182,7 @@ function Comments() {
 }
 
 interface CommentProps {
-  /** Left out for the visitor. */
+  // omit the name to show the visitor's avatar
   name?: string;
   headline?: string;
   tone?: number;

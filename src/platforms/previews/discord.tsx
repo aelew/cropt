@@ -23,7 +23,7 @@ interface AvatarSlotProps {
   children: ReactNode;
 }
 
-/** Cut through to the actual row color, even on translucent selections. */
+// use a mask so the actual row color shows through translucent selections
 function Presence({ size, children }: AvatarSlotProps) {
   const badge = size >= avatars.popout.size ? size * 0.2 : 10;
   const inset =
@@ -195,12 +195,11 @@ function Member({ className = '', children }: RowProps) {
 }
 
 interface ChatMessageProps {
-  /** Left out for the visitor. */
+  // omit the name to show the visitor's avatar
   name?: string;
   tone?: number;
   color?: string;
   time: string;
-  /** Shows the message answers the visitor. */
   isReply?: boolean;
   children: ReactNode;
 }
@@ -219,7 +218,7 @@ function ChatMessage({
     <div className="px-4">
       {isReply && (
         <div className="mb-1 flex items-center gap-1 text-sm/4.5">
-          {/* starts at the center of the picture below */}
+          {/* align the reply connector with the avatar center below */}
           <span className="border-mock-dim/50 mt-2.5 ml-4.75 h-3 w-8.25 shrink-0 rounded-tl-md border-t-2 border-l-2" />
           <Avatar size={reply.size} />
           <span className="text-mock-dim min-w-0 truncate">
@@ -325,7 +324,6 @@ function Voice() {
       </Channel>
       <div className="flex flex-col pb-6 pl-8 text-sm font-medium">
         <span className="flex h-8 items-center gap-2 px-2">
-          {/* green ring shows who is speaking */}
           <span className="rounded-full shadow-[0_0_0_2px_var(--mock-page),0_0_0_4px_var(--mock-online)]">
             <Avatar size={voice.size} />
           </span>

@@ -13,13 +13,10 @@ import { usePhotoIntake } from './use-photo-intake';
 
 const MAX_ZOOM = 8;
 
-// caps per-frame drawing cost, while exports still read the original file
+// limit preview size to reduce per-frame canvas work
 const PREVIEW_EDGE = 2048;
 
-/**
- * Owns the photo and its crop. It stays mounted across platform routes, so
- * both survive navigation.
- */
+// keep the provider mounted across platform routes to preserve the photo and crop
 export function StudioProvider({ children }: PropsWithChildren) {
   const cropperRef = useRef<CropperApi>(null);
   const [painter] = useState(() => new CropPainter());
@@ -34,7 +31,7 @@ export function StudioProvider({ children }: PropsWithChildren) {
   );
 
   const openPhoto = useCallback((file: File) => {
-    // some systems leave type empty for formats such as HEIC, so zriz decides those
+    // let Zriz check files without a MIME type because some systems omit it for HEIC
     if (file.type && !file.type.startsWith('image/')) {
       setError(NOT_AN_IMAGE);
 
@@ -84,7 +81,7 @@ export function StudioProvider({ children }: PropsWithChildren) {
       onLoad={() => {
         const cropper = cropperRef.current;
 
-        // zriz carries crop over to next photo, but framing is specific to one photo
+        // reset the crop because Zriz would apply the last photo's crop to the new photo
         cropper?.reset({ emit: false });
 
         if (cropper) {
@@ -117,5 +114,6 @@ function PaintOnFrame({ painter, cropperRef }: PaintOnFrameProps) {
     }
   });
 
+  // null means this frame subscription has no UI
   return null;
 }

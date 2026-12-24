@@ -1,4 +1,3 @@
-/** Circle and corner marks of an empty crop, for use on the cutting mat. */
 export function CropMarks() {
   return (
     <svg

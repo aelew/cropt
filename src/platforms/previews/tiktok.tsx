@@ -28,7 +28,7 @@ function Profile() {
         <Avatar size={avatars.profile.size} />
         <div className="min-w-0 text-base/5.25">
           <p className="flex items-center">
-            {/* profile names use the tighter display cut */}
+            {/* use the display optical size to match TikTok profile names */}
             <Name className="text-2xl/[30px] font-bold [font-variation-settings:'opsz'_36]">
               Cole Venn
             </Name>
@@ -210,7 +210,7 @@ function VisitorThread() {
 }
 
 interface CommentProps {
-  /** Left out for the visitor. */
+  // omit the name to show the visitor's avatar
   name?: string;
   tone?: number;
   time: string;

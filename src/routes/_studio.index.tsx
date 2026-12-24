@@ -38,7 +38,7 @@ function Home() {
         <h2 className="headline text-lg text-balance">Platform previews</h2>
         <SchemeToggle />
       </div>
-      {/* flows down each column, so post mockups pair up and headings share a line */}
+      {/* fill by column so the post mockups and card headings line up in pairs */}
       <div
         className="grid gap-x-6 gap-y-6 md:gap-y-8 @2xl:grid-flow-col @2xl:grid-cols-2 @2xl:grid-rows-[repeat(var(--rows),auto)]"
         style={{ '--rows': Math.ceil(platforms.length / 2) } as CSSProperties}
@@ -83,7 +83,6 @@ function Home() {
   );
 }
 
-// Keep the profile, post and quote together even on a narrow phone.
 const examples = [
   { platform: instagram, avatar: instagram.avatars.profile },
   {

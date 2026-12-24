@@ -280,13 +280,12 @@ function Comments() {
 }
 
 interface CommentProps {
-  /** Left out for the visitor. */
+  // omit the name to show the visitor's avatar
   name?: string;
   tone?: number;
   time: string;
   likes: string;
   isReply?: boolean;
-  /** Label of the open thread below. */
   replies?: string;
   children: ReactNode;
 }
@@ -310,7 +309,6 @@ function Comment({
           {name ? (
             <span className="text-[13px] font-medium">{name}</span>
           ) : (
-            // channel owner's own comments get a filled label
             <span className="bg-mock-dim text-mock-surface rounded-full px-1.5 py-0.5 text-xs font-medium">
               @colevenn
             </span>

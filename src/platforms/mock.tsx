@@ -9,7 +9,6 @@ interface MockSurfaceProps extends PropsWithChildren {
   className?: string;
 }
 
-/** Applies platform's colors and font to everything inside, in the selected preview scheme. */
 export function MockSurface({ spec, className, children }: MockSurfaceProps) {
   const { previewScheme } = useStudio();
   const colors = spec.colors[previewScheme];
@@ -51,7 +50,6 @@ export function Name({ className, children = 'colevenn' }: TextProps) {
   return <span className={cn('font-semibold', className)}>{children}</span>;
 }
 
-/** Secondary text, such as times and counts. */
 export function Meta({ className, children }: TextProps) {
   return (
     <span className={cn('text-mock-dim text-xs', className)}>{children}</span>
@@ -100,11 +98,10 @@ const PEOPLE = [
 
 interface StrangerProps {
   size: number;
-  /** Picks a person, so neighbors differ. */
+  // vary the sample so adjacent avatars can represent different people
   tone?: number;
 }
 
-/** Everyone who is not the visitor. */
 export function Stranger({ size, tone = 0 }: StrangerProps) {
   const { ground, shirt, skin, hair, hairline } = PEOPLE[tone % PEOPLE.length];
 
@@ -125,9 +122,7 @@ export function Stranger({ size, tone = 0 }: StrangerProps) {
   );
 }
 
-/** Plain landscapes for posts, videos and banners. */
 const SCENES = [
-  // hills at dawn
   <>
     <rect width="120" height="120" fill="#f6d9b8" />
     <circle cx="82" cy="48" r="11" fill="#fff4dc" />
@@ -135,7 +130,6 @@ const SCENES = [
     <path d="M0 90c24-16 46-2 66-8s36-14 54-6v44H0z" fill="#6d7f74" />
     <path d="M0 106c30-12 60 4 120-10v24H0z" fill="#3f574e" />
   </>,
-  // sea
   <>
     <rect width="120" height="120" fill="#cfe3ea" />
     <rect y="62" width="120" height="58" fill="#5d93a8" />
@@ -144,7 +138,6 @@ const SCENES = [
     <path d="M54 62V36L42 62z" fill="#e7b36c" />
     <path d="M38 66h42l-6 9H46z" fill="#7c4a37" />
   </>,
-  // forest cabin
   <>
     <rect width="120" height="120" fill="#dbe5dc" />
     <path
@@ -156,7 +149,6 @@ const SCENES = [
     <path d="m39 68 22-18 22 18z" fill="#4a3329" />
     <path d="M56 76h10v18H56z" fill="#f4cf86" />
   </>,
-  // city at dusk
   <>
     <rect width="120" height="120" fill="#56597f" />
     <rect y="52" width="120" height="68" fill="#c58a86" />
@@ -169,7 +161,6 @@ const SCENES = [
       fill="#f6d28b"
     />
   </>,
-  // table with coffee
   <>
     <rect width="120" height="120" fill="#d9c3a7" />
     <path d="M0 0h54l-20 120H0z" fill="#cdb492" />
@@ -178,7 +169,6 @@ const SCENES = [
     <circle cx="70" cy="66" r="16" fill="#6b4430" />
     <path d="M14 30h26v36H14z" fill="#476a6f" transform="rotate(-12 27 48)" />
   </>,
-  // desert road
   <>
     <rect width="120" height="120" fill="#a9d0d6" />
     <path d="M0 68 24 48h28l10 12h26l12-16h20v76H0z" fill="#c9744f" />
@@ -190,7 +180,7 @@ const SCENES = [
 
 interface PictureProps {
   className?: string;
-  /** Picks a scene, so neighbors differ. */
+  // vary the scene so adjacent mock posts can show different images
   variant?: number;
 }
 

@@ -30,11 +30,10 @@ export default defineConfig(({ mode }) => {
           filter: (page) => page.path !== '/x',
           failOnError: true,
 
-          // Cloudflare adds a trailing slash when serving a nested index.html
+          // avoid nested index files so Cloudflare keeps route URLs free of trailing slashes
           autoSubfolderIndex: false
         },
 
-        // sitemap entries need absolute URLs
         sitemap: siteUrl ? { host: siteUrl } : undefined
       }),
       viteReact()

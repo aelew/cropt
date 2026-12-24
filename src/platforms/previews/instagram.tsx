@@ -147,7 +147,7 @@ function Post({ picture }: PostProps) {
   return (
     <article className="text-sm/4.5">
       <header className="flex items-center gap-3 py-3.25 pr-2.25 pl-3.25">
-        {/* story ring sits outside the 32 px picture */}
+        {/* place the story ring outside the image to preserve the 32 px crop */}
         <span className={`${storyRing} -m-1.25 p-0.5`}>
           <span className="bg-mock-surface block rounded-full p-0.75">
             <Avatar size={avatars.post.size} />
@@ -225,7 +225,7 @@ function Comments() {
 }
 
 interface CommentProps {
-  /** Left out for the visitor. */
+  // omit the name to show the visitor's avatar
   name?: string;
   tone?: number;
   time: string;

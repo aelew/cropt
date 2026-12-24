@@ -1,13 +1,10 @@
 import type { Cropper } from '@zriz/core';
 import { imageOf } from '@zriz/core/dom';
 
-// each layer halves the last, so small avatars avoid aliasing from one large downscale
+// halve each layer to reduce aliasing on small avatars
 const LAYER_SIZES = [512, 256, 128, 64];
 
-/**
- * Draws the current crop once per frame, then copies it to every attached
- * avatar canvas. It reads the same export plan that `exportCrop` uses.
- */
+// use one crop plan for both preview and export so the framing matches
 export class CropPainter {
   readonly #avatars = new Set<HTMLCanvasElement>();
   #layers: Array<HTMLCanvasElement> = [];
@@ -37,7 +34,7 @@ export class CropPainter {
     const [base, ...rest] = this.#layers;
     const context = prepare(base);
 
-    // the plan maps source pixels, while the preview bitmap can be smaller
+    // draw the preview bitmap in source coordinates because the crop plan uses source pixels
     const scale = base.width / plan.width;
     const [a, b, c, d, e, f] = plan.forward;
 

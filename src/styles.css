@@ -13,7 +13,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* for the few mockup colors that no token covers */
+/* scope theme overrides to the preview so they can differ from the site theme */
 @custom-variant mock-dark (&:is([data-mock-scheme='dark'] *));
 
 @theme inline {
@@ -99,7 +99,6 @@
   font-weight: 600;
 }
 
-/* craft cutting mat, with a heavier line every fifth square */
 @utility cutting-mat {
   --mat-square: 18px;
 
@@ -127,7 +126,7 @@
     --zriz-scrim: rgb(0 0 0 / 0.68);
   }
 
-  /* matches shadcn slider, while zriz keeps its logarithmic zoom scale */
+  /* match the shadcn slider without changing the Zriz logarithmic zoom scale */
   .zoom-track {
     background: linear-gradient(var(--input), var(--input)) center / 100% 4px
       no-repeat;

@@ -5,7 +5,7 @@ interface PlatformLogoProps {
   className: string;
 }
 
-// SVGL provides separate marks for X and TikTok on dark backgrounds.
+// platform marks come from SVGL
 export function PlatformLogo({ id, className }: PlatformLogoProps) {
   return (
     <picture className={className}>

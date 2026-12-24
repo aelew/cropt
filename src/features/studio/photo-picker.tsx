@@ -18,7 +18,7 @@ export function PhotoPicker(props: ComponentProps<typeof Button>) {
         onChange={(event) => {
           const file = event.target.files?.[0];
 
-          // cleared so picking same file again still fires change
+          // clear the input so the same file can trigger another change event
           event.target.value = '';
 
           if (file) {

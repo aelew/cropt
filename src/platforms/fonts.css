@@ -1,9 +1,3 @@
-/*
- * Fonts inside mockups. Browsers download each one only when a mockup uses it.
- * Discord and X use private fonts, so theirs are open fonts scaled to match
- * width of the original.
- */
-
 @font-face {
   font-family: 'Mock Roboto';
   font-style: normal;
@@ -22,7 +16,7 @@
     format('woff2');
 }
 
-/* stands in for gg sans */
+/* match gg sans text width because Discord's font is private */
 @font-face {
   font-family: 'Mock Schibsted Grotesk';
   font-style: normal;
@@ -33,7 +27,7 @@
     format('woff2');
 }
 
-/* stands in for Chirp */
+/* match Chirp text width because X's font is private */
 @font-face {
   font-family: 'Mock Libre Franklin';
   font-style: normal;

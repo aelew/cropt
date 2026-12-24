@@ -6,14 +6,14 @@ import { PlatformLogo } from '@/components/platform-logo';
 import { APP_NAME } from '@/lib/meta';
 import { platforms } from '@/platforms/specs';
 
-/** On phones only the platform row sticks, which `contents` allows by removing the header box. */
+// on phones, display: contents lets only the platform row stick
 export function Header() {
   const logoRef = useRef<HTMLAnchorElement>(null);
   const previousHighlight = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const pathname = useLocation({ select: (location) => location.pathname });
 
-  // phones scroll this row, so current platform could sit out of sight
+  // center the active platform in case it sits outside the visible phone nav
   useLayoutEffect(() => {
     const nav = navRef.current;
     const current = nav?.querySelector<HTMLElement>('[aria-current="page"]');
@@ -46,7 +46,7 @@ export function Header() {
     const to = highlight.getBoundingClientRect();
     const offsetY = from.top - to.top + (from.height - to.height) / 2;
 
-    // Let the highlight cross from the logo row when the phone nav fits.
+    // let the highlight cross from the logo row if the nav can show every item
     const unclippedNav =
       !previous && nav && nav.scrollWidth <= nav.clientWidth ? nav : null;
     if (unclippedNav) unclippedNav.style.overflow = 'visible';

@@ -18,7 +18,7 @@ export function SchemeToggle() {
       spacing={0}
       value={[previewScheme]}
       onValueChange={([next]) => {
-        // pressing active option clears group, which would leave no theme
+        // keep the current theme if a second press clears the selection
         const scheme = schemes.find(({ id }) => id === next);
 
         if (scheme) {

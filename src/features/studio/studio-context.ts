@@ -15,7 +15,7 @@ export interface StudioContextValue {
   previewScheme: PreviewScheme;
   setPreviewScheme: (scheme: PreviewScheme) => void;
 
-  /** Platform picked on homepage, where route names none. */
+  // the homepage needs a selection because its URL has no platform
   exportPlatformId: string;
   setExportPlatformId: (id: string) => void;
 }

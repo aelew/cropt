@@ -5,7 +5,6 @@ import type { PlatformSpec } from '@/platforms/types';
 
 const JPEG_QUALITY = 0.92;
 
-/** Cuts the crop from the original file and saves it as the square a platform expects. */
 export async function downloadForPlatform(
   cropper: Cropper,
   { id, upload }: PlatformSpec
@@ -15,7 +14,7 @@ export async function downloadForPlatform(
     quality: JPEG_QUALITY,
     maxSize: { width: upload.size, height: upload.size },
 
-    // platforms apply their own circle, so uploaded file must stay square
+    // export a square so each platform can apply its own mask
     shape: 'rect'
   });
 
@@ -26,6 +25,6 @@ export async function downloadForPlatform(
   link.download = `cropt-${id}-${width}x${height}.${extension}`;
   link.click();
 
-  // browser reads URL after click returns
+  // defer revocation because the browser reads the URL after click returns
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }

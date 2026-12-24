@@ -48,7 +48,7 @@ export function ExportPanel() {
         </Field>
       )}
 
-      {/* phones export from the dock bar */}
+      {/* the dock bar already has an export button on phones */}
       <ExportButton {...platformExport} className="h-11 w-full max-md:hidden" />
       <ExportSize spec={platformExport.platform} />
       {platformExport.hasFailed && (
@@ -103,12 +103,11 @@ interface ExportSizeProps {
   spec: PlatformSpec;
 }
 
-/** States the size the file will really have, since exports never scale up. */
 function ExportSize({ spec: { name, upload } }: ExportSizeProps) {
   const cropper = use(CropperContext);
   const zoom = useZoom();
 
-  // renders again after each finished edit
+  // subscribe to finished edits so the reported size follows the crop
   useCropperValue();
 
   const cropWidth = cropper?.getPixelCrop()?.width ?? upload.size;

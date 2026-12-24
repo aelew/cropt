@@ -20,7 +20,7 @@ interface RootRouteContext {
   queryClient: QueryClient;
 }
 
-// runs before first paint, since prerendered HTML cannot know system theme
+// apply the system theme before first paint because prerendered HTML cannot detect it
 const SYSTEM_THEME_SCRIPT = `(() => {
   const query = matchMedia('(prefers-color-scheme: dark)');
   const apply = () => {

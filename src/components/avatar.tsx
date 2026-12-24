@@ -9,7 +9,6 @@ interface AvatarProps {
   shape?: AvatarShape;
 }
 
-/** The visitor's picture at its real CSS pixel size, or sample until they add one. */
 export function Avatar({ size, shape = 'circle' }: AvatarProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { painter, hasPhoto } = useStudio();

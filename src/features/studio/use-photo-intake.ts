@@ -1,12 +1,11 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 
-/** Accepts photos dropped anywhere on page or pasted from clipboard. */
 export function usePhotoIntake(openPhoto: (file: File) => void) {
   const [isDraggingFile, setIsDraggingFile] = useState(false);
   const onPhoto = useEffectEvent(openPhoto);
 
   useEffect(() => {
-    // dragenter and dragleave also fire for every child element
+    // track nested events so a child dragleave cannot clear the drop hint
     let depth = 0;
 
     const hasFiles = (event: DragEvent) =>
@@ -26,7 +25,7 @@ export function usePhotoIntake(openPhoto: (file: File) => void) {
       }
     };
 
-    // browser opens dropped file in place of page unless dragover is canceled
+    // cancel dragover to prevent the browser from opening a dropped file
     const onDragOver = (event: DragEvent) => {
       if (hasFiles(event)) {
         event.preventDefault();

@@ -2,27 +2,23 @@ import type { ComponentType } from 'react';
 
 export interface AvatarSlot {
   label: string;
-  /** CSS pixels in platform's desktop web layout. */
+  // use desktop web measurements in CSS pixels
   size: number;
 }
 
 export interface PlatformColors {
-  /** Page color around content. Same as surface on most platforms. */
   page: string;
-  /** Color directly behind avatar. It decides whether edges stay visible. */
+  // use the color behind the avatar so the preview reflects edge contrast
   surface: string;
   ink: string;
   strong?: string;
   online?: string;
   dim: string;
   line: string;
-  /** Quiet buttons and chips. */
   fill: string;
-  /** Incoming messages, where they differ from fill. */
+  // use a separate incoming message color if it differs from fill
   bubble?: string;
-  /** Selected rows and floating cards. */
   raised: string;
-  /** Main buttons and outgoing messages. */
   accent: string;
   link: string;
 }
@@ -31,17 +27,14 @@ export interface PlatformSpec {
   id: string;
   name: string;
   path: string;
-  /** Used as page meta description. */
   description: string;
-  /** Visible introduction under page heading. */
   intro: string;
-  /** Platform's own font stack, so visitors who have the font see it. */
   font: string;
   displayFont?: string;
   colors: Record<'light' | 'dark', PlatformColors>;
   avatars: Record<string, AvatarSlot>;
   upload: {
-    /** Side of exported square in pixels. */
+    // recommended side length in pixels, which also caps exports
     size: number;
     type: 'image/jpeg' | 'image/png';
     guidance: string;
