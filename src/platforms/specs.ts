@@ -46,6 +46,7 @@ export const instagram = defineSpec({
   },
   upload: {
     size: 1080,
+    minimum: 320,
     type: 'image/jpeg',
     guidance: 'A square photo at least 320 × 320 px.'
   }
@@ -98,6 +99,7 @@ export const discord = defineSpec({
   },
   upload: {
     size: 1024,
+    minimum: 128,
     type: 'image/png',
     guidance: 'A square PNG at least 128 × 128 px.'
   }
@@ -243,6 +245,7 @@ export const tiktok = defineSpec({
   },
   upload: {
     size: 720,
+    minimum: 200,
     type: 'image/jpeg',
     guidance: 'A square photo at least 200 × 200 px.'
   }

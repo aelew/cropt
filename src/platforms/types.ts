@@ -39,6 +39,8 @@ export interface PlatformSpec {
   upload: {
     // recommended side length in pixels, which also caps exports
     size: number;
+    // omit when the platform does not state a minimum side length
+    minimum?: number;
     type: 'image/jpeg' | 'image/png';
     guidance: string;
   };

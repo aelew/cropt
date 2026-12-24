@@ -1,5 +1,5 @@
 import { CropperContext, useCropperValue, useZoom } from '@zriz/react';
-import { DownloadIcon } from 'lucide-react';
+import { DownloadIcon, TriangleAlertIcon } from 'lucide-react';
 import { use } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -100,7 +100,7 @@ interface ExportSizeProps {
   spec: PlatformSpec;
 }
 
-function ExportSize({ spec: { name, upload } }: ExportSizeProps) {
+function ExportSize({ spec: { avatars, upload } }: ExportSizeProps) {
   const cropper = use(CropperContext);
   const zoom = useZoom();
 
@@ -113,13 +113,38 @@ function ExportSize({ spec: { name, upload } }: ExportSizeProps) {
   const reachable = Math.min(widestCrop, upload.size);
   const format = upload.type === 'image/png' ? 'PNG' : 'JPG';
 
+  // high-density screens need two pixels for each CSS pixel
+  const largestAvatar = Math.max(
+    ...Object.values(avatars).map(({ size }) => size)
+  );
+  const isBelowMinimum = width < (upload.minimum ?? 0);
+  const hasWarning = isBelowMinimum || width < largestAvatar * 2;
+
+  const getNote = () => {
+    if (isBelowMinimum) return `below ${upload.minimum} minimum`;
+    if (hasWarning) return 'may look blurry';
+    if (reachable > width) return `max ${reachable}`;
+    if (width < upload.size) return `${upload.size} suggested`;
+
+    return null;
+  };
+
+  const note = getNote();
+
   return (
-    <p className="text-muted-foreground text-center text-xs text-balance tabular-nums md:text-sm">
-      {width} × {width} {format}
-      {reachable > width && `, zoom out for up to ${reachable}`}
-      {reachable === width &&
-        width < upload.size &&
-        `, below the ${upload.size} suggested for ${name}`}
+    <p
+      className={cn(
+        'text-muted-foreground flex items-center justify-center gap-1.5 text-xs',
+        hasWarning && 'font-medium text-amber-700 dark:text-amber-400'
+      )}
+    >
+      {hasWarning && (
+        <TriangleAlertIcon aria-hidden className="size-3.5 shrink-0" />
+      )}
+      <span>
+        <span className="font-mono">{width} px</span> {format}
+        {note && ` · ${note}`}
+      </span>
     </p>
   );
 }
