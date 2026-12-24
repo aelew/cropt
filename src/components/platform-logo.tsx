@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import type { PlatformId } from '@/platforms/specs';
 
 interface PlatformLogoProps {
@@ -7,19 +8,23 @@ interface PlatformLogoProps {
 
 // platform marks come from SVGL
 export function PlatformLogo({ id, className }: PlatformLogoProps) {
+  const hasDarkLogo = id === 'twitter' || id === 'tiktok';
+
   return (
-    <picture className={className}>
-      {(id === 'twitter' || id === 'tiktok') && (
-        <source
-          media="(prefers-color-scheme: dark)"
-          srcSet={`/logos/${id}-dark.svg`}
-        />
-      )}
+    <span className={className}>
       <img
         src={`/logos/${id}.svg`}
         alt=""
-        className="size-full object-contain"
+        className={cn('size-full object-contain', hasDarkLogo && 'dark:hidden')}
       />
-    </picture>
+      {/* follow the site theme class because a picture source can lag behind it */}
+      {hasDarkLogo && (
+        <img
+          src={`/logos/${id}-dark.svg`}
+          alt=""
+          className="hidden size-full object-contain dark:block"
+        />
+      )}
+    </span>
   );
 }
