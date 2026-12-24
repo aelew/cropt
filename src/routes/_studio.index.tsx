@@ -2,12 +2,22 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ChevronRightIcon } from 'lucide-react';
 import type { CSSProperties } from 'react';
 
+import { Avatar } from '@/components/avatar';
 import { pageHead } from '@/lib/meta';
+import { cn } from '@/lib/utils';
 import { DimensionLine } from '@/platforms/dimension-line';
 import { glances } from '@/platforms/glances';
 import { MockSurface } from '@/platforms/mock';
 import { SchemeToggle } from '@/platforms/scheme-toggle';
-import { platforms } from '@/platforms/specs';
+import {
+  discord,
+  instagram,
+  linkedin,
+  platforms,
+  tiktok,
+  x,
+  youtube
+} from '@/platforms/specs';
 
 export const Route = createFileRoute('/_studio/')({
   head: () =>
@@ -23,10 +33,9 @@ export const Route = createFileRoute('/_studio/')({
 function Home() {
   return (
     <div className="@container">
+      <SizeComparison />
       <div className="mb-3 flex items-center justify-between gap-4 md:mb-4">
-        <h2 className="headline text-xl text-balance md:text-2xl">
-          Platform previews
-        </h2>
+        <h2 className="headline text-xl text-balance md:text-2xl">Previews</h2>
         <SchemeToggle />
       </div>
       {/* flows down each column, so post mockups pair up and headings share a line */}
@@ -44,14 +53,13 @@ function Home() {
             <Link
               key={spec.id}
               to={spec.path}
-              aria-label={`Open ${spec.name} previews, ${smallest} to ${largest} px`}
+              aria-label={`View ${spec.name} previews, ${smallest} to ${largest} px`}
               className="group focus-visible:ring-ring min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
             >
               <div className="flex items-center justify-between pb-2">
                 <h3 className="font-semibold">{spec.name}</h3>
                 <span className="text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground flex items-center gap-2 text-sm tabular-nums transition-colors">
-                  <DimensionLine size={smallest} className="border-current" />
-                  {smallest}–{largest} px
+                  View {smallest}–{largest} px
                   <ChevronRightIcon
                     strokeWidth={1.5}
                     aria-hidden
@@ -70,5 +78,52 @@ function Home() {
         })}
       </div>
     </div>
+  );
+}
+
+// Keep the profile, post and quote together even on a narrow phone.
+const examples = [
+  { platform: instagram, avatar: instagram.avatars.profile },
+  {
+    platform: discord,
+    avatar: discord.avatars.popout,
+    visibility: '@max-md:hidden'
+  },
+  { platform: linkedin, avatar: linkedin.avatars.post },
+  {
+    platform: youtube,
+    avatar: youtube.avatars.home,
+    visibility: '@max-xl:hidden'
+  },
+  {
+    platform: tiktok,
+    avatar: tiktok.avatars.comment,
+    visibility: '@max-2xl:hidden'
+  },
+  { platform: x, avatar: x.avatars.quote }
+];
+
+function SizeComparison() {
+  return (
+    <ul
+      aria-label="Desktop avatar sizes"
+      className="mb-6 flex flex-wrap items-end justify-between gap-2 border-b pb-6 @md:px-4 @2xl:px-6"
+    >
+      {examples.map(({ platform, avatar, visibility }) => (
+        <li
+          key={platform.id}
+          className={cn('flex flex-col items-center text-center', visibility)}
+        >
+          <Avatar size={avatar.size} />
+          <DimensionLine
+            size={avatar.size}
+            className="border-muted-foreground my-2"
+          />
+          <span className="font-semibold tabular-nums">{avatar.size} px</span>
+          <span className="mt-1 text-sm font-medium">{platform.name}</span>
+          <span className="text-muted-foreground text-xs">{avatar.label}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

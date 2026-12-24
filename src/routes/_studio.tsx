@@ -25,7 +25,7 @@ function StudioLayout() {
         ) : (
           <PageIntro
             title="See your profile picture at actual size"
-            text="Crop once, compare all six platforms and export a square photo for each."
+            text="Compare one crop at desktop sizes across six platforms, then export a square photo for each."
           />
         )}
         <div className="mt-6 grid md:mt-8 md:grid-cols-[18rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-10">
