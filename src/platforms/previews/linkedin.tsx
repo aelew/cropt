@@ -164,7 +164,7 @@ function Comments() {
         >
           Can vouch for Cole. He replied to my email at 4am.
         </Comment>
-        <Comment time="2h">That was the AI, Amara. (It was me.)</Comment>
+        <Comment time="2h">That was the AI, Amara. (it was me)</Comment>
         <Comment
           name="Lukas Brandt"
           headline="CS student at Stanford"
