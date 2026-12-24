@@ -47,7 +47,7 @@ interface TextProps {
   children?: ReactNode;
 }
 
-export function Name({ className, children = 'yourname' }: TextProps) {
+export function Name({ className, children = 'colevenn' }: TextProps) {
   return <span className={cn('font-semibold', className)}>{children}</span>;
 }
 

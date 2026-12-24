@@ -21,7 +21,7 @@ import type { PreviewView } from '../types';
 
 const { avatars } = youtube;
 
-const VIDEO_TITLE = 'Building a cabin in a single weekend';
+const VIDEO_TITLE = 'i moved my ai startup to a tahoe cabin';
 
 function SubscribeButton({ className = '' }: { className?: string }) {
   return (
@@ -46,10 +46,10 @@ function Channel() {
         </div>
         <div className="min-w-0">
           <p className="font-mock-display text-2xl/7 font-semibold @xl:text-4xl/[50px]">
-            Your Channel
+            Cole Venn
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2">
-            <span className="font-medium">@yourchannel</span>
+            <span className="font-medium">@colevenn</span>
             <span className="flex items-center gap-1">
               <UsersRound size={12} aria-hidden /> 612
             </span>
@@ -60,12 +60,12 @@ function Channel() {
         </div>
         <div className="col-span-full @xl:col-start-2 @xl:col-end-3">
           <p className="text-mock-dim mt-3">
-            Small buildings, slowly made{' '}
+            building slopnet in sf{' '}
             <span className="text-mock-ink font-medium">...more</span>
           </p>
           <p className="mt-3 flex flex-wrap items-center gap-x-1">
             <span className="text-mock-link flex items-center gap-1">
-              <Link2 size={14} aria-hidden /> fieldnote.example
+              <Link2 size={14} aria-hidden /> slopnet.com
             </span>
             <span className="font-medium">and 2 more links</span>
           </p>
@@ -84,8 +84,8 @@ function Channel() {
       <div className="mt-6 grid gap-4 @xl:grid-cols-3">
         {[
           { title: VIDEO_TITLE, length: '18:35' },
-          { title: 'A stove for a very small room', length: '12:08' },
-          { title: 'What the first winter broke', length: '24:51' }
+          { title: 'a stove for a very small room', length: '12:08' },
+          { title: 'what the first winter broke', length: '24:51' }
         ].map(({ title, length }, index) => (
           <div key={title} className={index > 0 ? '@max-xl:hidden' : ''}>
             <Thumbnail variant={[2, 4, 0][index]} length={length} />
@@ -155,7 +155,7 @@ function VisitorVideo() {
       variant={2}
       length="18:35"
       title={VIDEO_TITLE}
-      channel="Your Channel"
+      channel="Cole Venn"
       views="1.2K"
       age="2h ago"
     />
@@ -214,7 +214,7 @@ function Watch() {
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <Avatar size={avatars.watch.size} />
         <div>
-          <Name className="block text-base/5.5 font-medium">Your Channel</Name>
+          <Name className="block text-base/5.5 font-medium">Cole Venn</Name>
           <Meta className="block leading-4.5">612 subscribers</Meta>
         </div>
         <SubscribeButton className="ml-3 @max-sm:ml-auto" />
@@ -238,7 +238,7 @@ function Watch() {
       <div className="bg-mock-fill mt-3 rounded-xl p-3 text-sm/5">
         <p className="font-medium">1.2K views&ensp;2h ago</p>
         <p>
-          Four walls, one roof and a very patient neighbor.{' '}
+          six founders, one cabin, zero cell service.{' '}
           <span className="font-medium">...more</span>
         </p>
       </div>
@@ -257,10 +257,10 @@ function Comments() {
       </p>
       <div className="flex flex-col gap-5">
         <Comment name="@oakandash" tone={2} time="5 hours ago" likes="41">
-          The joinery at 4:12 is worth rewatching.
+          Who’s taking a sales call in the sauna at 4:12?
         </Comment>
         <Comment time="4 hours ago" likes="63" replies="2 replies">
-          That corner took longer than the whole roof.
+          our CTO. only spot with wifi.
         </Comment>
         <Comment
           name="@lenabuilds"
@@ -269,10 +269,10 @@ function Comments() {
           likes="7"
           isReply
         >
-          Are the plans available anywhere?
+          Did he close?
         </Comment>
         <Comment time="2 hours ago" likes="12" isReply>
-          Yes, in the description.
+          they want a free trial.
         </Comment>
       </div>
     </div>
@@ -312,7 +312,7 @@ function Comment({
           ) : (
             // channel owner's own comments get a filled label
             <span className="bg-mock-dim text-mock-surface rounded-full px-1.5 py-0.5 text-xs font-medium">
-              @yourchannel
+              @colevenn
             </span>
           )}{' '}
           <Meta>{time}</Meta>
@@ -336,7 +336,7 @@ function Comment({
 
 const chat = [
   { name: '@oakandash', tone: 2, text: 'made it just in time' },
-  { name: '@lenabuilds', tone: 1, text: 'the roof looks so good' },
+  { name: '@lenabuilds', tone: 1, text: 'sauna cam when' },
   { name: '@slowatlas', tone: 3, text: 'hello from Porto' }
 ];
 
@@ -359,18 +359,15 @@ function LiveChat() {
               {text}
             </ChatLine>
           ))}
-          <ChatLine
-            avatar={<Avatar size={liveChat.size} />}
-            name="@yourchannel"
-          >
-            Hello from Lisbon! Starting with the floor today, then the windows
-            if the rain holds off.
+          <ChatLine avatar={<Avatar size={liveChat.size} />} name="@colevenn">
+            back in sf. shipping calendar sync live. please stop booking demos
+            for the next hour.
           </ChatLine>
           <ChatLine
             avatar={<Stranger size={liveChat.size} tone={4} />}
             name="@harborschool"
           >
-            windows!!
+            just booked one
           </ChatLine>
         </div>
         <p className="border-mock-line flex items-center gap-4 border-t px-6 py-3">

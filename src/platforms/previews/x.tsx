@@ -56,12 +56,15 @@ function Profile() {
         </div>
       </div>
       <div className="px-4 pt-4">
-        <Name className="mb-0.5 block text-xl/6 font-extrabold">Your Name</Name>
-        <span className="text-mock-dim">@yourname</span>
-        <p className="mt-3">Notes on type, maps and small tools.</p>
+        <Name className="mb-0.5 block text-xl/6 font-extrabold">Cole Venn</Name>
+        <span className="text-mock-dim">@colevenn</span>
+        <p className="mt-3">
+          building <span className="text-mock-link">@slopnet</span>. prev in
+          stealth for 11 days
+        </p>
         <p className="text-mock-dim mt-3 flex flex-wrap gap-x-3 gap-y-1">
           <span className="flex items-center gap-1">
-            <MapPin size={19} aria-hidden /> Lisbon
+            <MapPin size={19} aria-hidden /> san francisco
           </span>
           <span className="flex items-center gap-1">
             <CalendarDays size={19} aria-hidden /> Joined March 2016
@@ -120,8 +123,8 @@ interface PostProps {
 
 function Post({
   avatar,
-  name = 'Your Name',
-  handle = '@yourname',
+  name = 'Cole Venn',
+  handle = '@colevenn',
   time,
   counts,
   isThreaded,
@@ -190,7 +193,10 @@ function VisitorPost() {
       time="2h"
       counts={['14', '9', '128', '4.1K']}
     >
-      <p>Small update: new picture, same person.</p>
+      <p>
+        just hit $12k ARR. one $10 payment and a very strong feeling about next
+        week
+      </p>
     </Post>
   );
 }
@@ -204,14 +210,17 @@ function QuotePost() {
       time="1h"
       counts={['3', '1', '42', '1.8K']}
     >
-      <p>Finally, I can tell you apart from the default one</p>
+      <p>Cole that was me paying you back for matcha</p>
       <div className="mock-dark:border-[#2f3336] mt-3 rounded-2xl border border-[#cfd9de] p-3">
         <p className="flex items-center gap-1">
           <Avatar size={avatars.quote.size} />
-          <Name className="shrink-0 font-bold">Your Name</Name>
-          <span className="text-mock-dim truncate">@yourname · 2h</span>
+          <Name className="shrink-0 font-bold">Cole Venn</Name>
+          <span className="text-mock-dim truncate">@colevenn · 2h</span>
         </p>
-        <p className="mt-1">Small update: new picture, same person.</p>
+        <p className="mt-1">
+          just hit $12k ARR. one $10 payment and a very strong feeling about
+          next week
+        </p>
       </div>
     </Post>
   );
@@ -225,12 +234,14 @@ function Timeline() {
         <QuotePost />
         <Post
           avatar={<Stranger size={avatars.post.size} tone={4} />}
-          name="Harbor Notes"
-          handle="@harbornotes"
+          name="Fogline Capital"
+          handle="@foglinecap"
           time="3h"
           counts={['8', '21', '230', '12K']}
         >
-          <p>The morning ferry, five minutes late and worth it.</p>
+          <p>
+            taking pitches on the sausalito ferry today. you have until we dock.
+          </p>
           <Picture
             variant={1}
             className="mock-dark:border-[#2f3336] mt-3 aspect-video rounded-2xl border border-[#cfd9de]"
@@ -255,8 +266,8 @@ function Replies() {
         isThreaded
       >
         <p>
-          A map is a list of decisions about what to leave out. Most bad maps
-          are maps that could not decide.
+          if you’re an early stage founder you should be talking to your users
+          every single day
         </p>
       </Post>
       <Post
@@ -264,7 +275,7 @@ function Replies() {
         time="4h"
         counts={['2', '1', '37', '1.2K']}
       >
-        <p>This is the best explanation I have read.</p>
+        <p>i call my mom every morning</p>
       </Post>
       <div className="border-mock-line border-t">
         <Post
@@ -274,7 +285,7 @@ function Replies() {
           time="4h"
           counts={['1', '0', '12', '640']}
         >
-          <p>Saving this for my students</p>
+          <p>how’s retention</p>
         </Post>
       </div>
     </Column>
@@ -296,7 +307,7 @@ function Messages() {
         <p className="px-4 py-4 text-xl/6 font-bold">Chat</p>
         <div className="bg-mock-fill flex gap-2 px-4 py-3">
           <Avatar size={inbox.size} />
-          <Thread name="Your Name" text="Sent the file over" time="3m" />
+          <Thread name="Cole Venn" text="just sent the docsend" time="3m" />
         </div>
         {threads.map(({ tone, ...thread }) => (
           <div key={thread.name} className="flex gap-2 px-4 py-3">
@@ -308,18 +319,18 @@ function Messages() {
       <div className="border-mock-line flex flex-col px-4 py-5 @max-2xl:border-t">
         <div className="flex flex-col items-center pb-8 text-center">
           <Avatar size={chatIntro.size} />
-          <Name className="mt-2 font-bold">Your Name</Name>
-          <span className="text-mock-dim">@yourname</span>
+          <Name className="mt-2 font-bold">Cole Venn</Name>
+          <span className="text-mock-dim">@colevenn</span>
           <span className="text-mock-dim mt-2 text-[13px]/4">
             Joined March 2016 · 612 Followers
           </span>
         </div>
         <div className="mt-auto flex flex-col gap-1.5">
           <p className="bg-mock-accent ml-auto w-fit rounded-3xl rounded-br-sm px-4 py-3 text-white">
-            Can you send the map?
+            can you send the deck?
           </p>
           <p className="bg-mock-bubble w-fit rounded-3xl rounded-bl-sm px-4 py-3">
-            Sent the file over
+            just sent the docsend
           </p>
           <span className="text-mock-dim text-[13px]/4">9:41 AM</span>
         </div>

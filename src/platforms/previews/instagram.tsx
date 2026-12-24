@@ -43,17 +43,17 @@ function Profile() {
           </div>
           <div className="min-w-0 flex-1">
             <p className="flex h-8 items-center gap-2 font-semibold @xl:text-2xl/7.5 @xl:font-bold">
-              <span className="truncate">yourname</span>
+              <span className="truncate">colevenn</span>
               <Ellipsis size={16} aria-hidden className="shrink-0" />
             </p>
-            <p className="mt-1 @max-xl:hidden">Your Name</p>
+            <p className="mt-1 @max-xl:hidden">Cole Venn</p>
             <Stats className="mt-2 flex max-w-61 justify-between gap-2 @max-[340px]:text-xs/4 @max-xs:hidden @xl:hidden [&_b]:block" />
             <Stats className="mt-3 flex gap-4 @max-xl:hidden" />
             <Bio className="mt-5 @max-xl:hidden" />
           </div>
         </div>
         <Stats className="mt-3 grid grid-cols-3 @xs:hidden [&_b]:block" />
-        <p className="mt-6 font-semibold @xl:hidden">Your Name</p>
+        <p className="mt-6 font-semibold @xl:hidden">Cole Venn</p>
         <Bio className="mt-1 @xl:hidden" />
         <div className="mt-4 flex h-8 gap-1 text-center font-semibold @xl:mt-6 @xl:h-11 @xl:gap-2 [&>span]:grid [&>span]:place-items-center [&>span]:rounded-lg @xl:[&>span]:rounded-[12px]">
           <span className="bg-mock-accent flex-1 text-white">Follow</span>
@@ -64,7 +64,7 @@ function Profile() {
         </div>
 
         <div className="mt-5 flex [scrollbar-width:none] gap-1 overflow-x-auto py-2 @xl:mt-10 @xl:gap-3 @xl:px-3">
-          {['Hiking', 'Sailing', 'Cabin', 'Lisbon', 'Coffee', 'Road trip'].map(
+          {['run club', 'bay', 'offsite', 'sf', 'matcha', 'tahoe'].map(
             (label, index) => (
               <div
                 key={label}
@@ -133,8 +133,8 @@ function Stats({ className }: BlockProps) {
 function Bio({ className }: BlockProps) {
   return (
     <div className={`text-sm/4.5 ${className}`}>
-      <p>Potter, slow hiker, faster eater</p>
-      <p className="mt-1">New work every month</p>
+      <p>sf • founder @slopnet</p>
+      <p className="mt-1">training for a sub-3 marathon</p>
     </div>
   );
 }
@@ -154,7 +154,7 @@ function Post({ picture }: PostProps) {
           </span>
         </span>
         <p className="min-w-0 truncate">
-          <Name>yourname</Name> <span className="text-mock-dim">• 2h</span>
+          <Name>colevenn</Name> <span className="text-mock-dim">• 2h</span>
         </p>
         <Ellipsis size={24} aria-hidden className="ml-auto" />
       </header>
@@ -173,7 +173,7 @@ function Post({ picture }: PostProps) {
           </span>
         </p>
         <p className="mt-2">
-          <Name>yourname</Name> Back from the hills.
+          <Name>colevenn</Name> zone 2 with the cap table
         </p>
       </div>
     </article>
@@ -206,20 +206,19 @@ function Comments() {
   return (
     <div className="mx-auto flex max-w-[360px] flex-col gap-6 px-4 py-6 @xl:py-10">
       <Comment name="maren.clay" tone={1} time="4h" likes="8 likes">
-        The light in this one is unreal
+        did you pitch the whole way up
       </Comment>
       <Comment time="3h" likes="12 likes">
-        Thank you! It was gone two minutes later.
+        only on the flats
       </Comment>
       <Comment name="tobi.outside" tone={2} time="3h" likes="1 like">
-        Which trail is this? Adding it to my list for spring.
+        where does founder run club meet?
       </Comment>
       <Comment time="2h" likes="3 likes" isReply>
-        <span className="text-mock-link">@tobi.outside</span> The north ridge,
-        go early
+        <span className="text-mock-link">@tobi.outside</span> fort mason, 6am
       </Comment>
       <Comment name="joana_ferreira" tone={4} time="1h" likes="2 likes">
-        Print this please
+        post the splits
       </Comment>
     </div>
   );
@@ -243,7 +242,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1 text-sm/4.5">
         <p className="flex items-center gap-1">
-          <Name>{name ?? 'yourname'}</Name>
+          <Name>{name ?? 'colevenn'}</Name>
           <span className="text-mock-dim">{time}</span>
         </p>
         <p>{children}</p>
@@ -263,7 +262,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
 
 const threads = [
   { name: 'Maren Clay', text: 'Sent a photo', time: '2h', tone: 1 },
-  { name: 'Tobi', text: 'You: north ridge!', time: '5h', tone: 2 },
+  { name: 'Tobi', text: 'You: fort mason!', time: '5h', tone: 2 },
   { name: 'Joana Ferreira', text: 'Liked a message', time: '1d', tone: 4 }
 ];
 
@@ -277,8 +276,8 @@ function Messages() {
         <div className="bg-mock-raised flex items-center gap-3 rounded-[12px] px-6 py-2">
           <Avatar size={inbox.size} />
           <div className="min-w-0 flex-1 text-sm/4.5">
-            <Name className="mb-1 block">Your Name</Name>
-            <Name className="text-xs/4">See you there</Name>
+            <Name className="mb-1 block">Cole Venn</Name>
+            <Name className="text-xs/4">already here</Name>
             <Meta> · 1m</Meta>
           </div>
           <span className="bg-mock-accent size-2 rounded-full" />
@@ -299,7 +298,7 @@ function Messages() {
         <div className="border-mock-line flex items-center gap-3 border-b px-4 py-3.5">
           <Avatar size={chatHeader.size} />
           <div className="min-w-0 flex-1">
-            <Name className="block text-base/5">Your Name</Name>
+            <Name className="block text-base/5">Cole Venn</Name>
             <Meta>Active now</Meta>
           </div>
           <Phone size={24} aria-hidden className="shrink-0" />
@@ -309,12 +308,12 @@ function Messages() {
         <div className="flex flex-1 flex-col justify-end gap-2 p-4 pt-10 text-[15px]/5">
           <Meta className="mb-2 text-center">9:38 AM</Meta>
           <p className="bg-mock-accent ml-auto max-w-[70%] rounded-[18px] px-3 py-1.75 text-white">
-            Trailhead at nine?
+            equinox at six?
           </p>
           <div className="flex items-end gap-2">
             <Avatar size={message.size} />
             <p className="bg-mock-bubble max-w-[70%] rounded-[18px] px-3 py-1.75">
-              See you there
+              already here
             </p>
           </div>
           <p className="border-mock-line text-mock-dim mt-4 flex items-center gap-3 rounded-full border px-4 py-2.75">

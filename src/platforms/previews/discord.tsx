@@ -60,7 +60,7 @@ function Profile() {
     <div className="flex flex-wrap items-start justify-center gap-6 px-4 py-6 @2xl:py-10">
       <ProfileCard size={popout.size}>
         <p className="bg-mock-fill text-mock-dim mt-4 flex items-center rounded-lg px-3 py-2.5 text-sm">
-          Message @yourname
+          Message @colevenn
           <Smile size={20} aria-hidden className="ml-auto" />
         </p>
       </ProfileCard>
@@ -103,10 +103,10 @@ function ProfileCard({ size, children }: AvatarSlotProps) {
         <Name
           className={full ? 'mt-6 block text-2xl/8' : 'mt-2.75 block text-xl/6'}
         >
-          Your Name
+          Cole Venn
         </Name>
-        <span className="text-mock-strong block text-sm/4.5">yourname</span>
-        <p className="mt-3 text-sm/4.5">Mostly here for the co-op nights.</p>
+        <span className="text-mock-strong block text-sm/4.5">colevenn</span>
+        <p className="mt-3 text-sm/4.5">in sf. building an ai calendar.</p>
         {children}
       </div>
     </div>
@@ -126,10 +126,10 @@ function ServerChat() {
       <div className="grid @2xl:grid-cols-[1fr_15rem]">
         <div className="flex min-w-0 flex-col justify-end gap-4.25 pt-5">
           <ChatMessage name="mossy" tone={1} color="#c06a3d" time="9:38 PM">
-            who is in for tonight?
+            is the agent live?
           </ChatMessage>
           <ChatMessage time="9:41 PM">
-            Me! Raid starts at eight, bring snacks.
+            yeah i’m booking the calls manually
           </ChatMessage>
           <ChatMessage
             name="kestrel"
@@ -138,7 +138,7 @@ function ServerChat() {
             time="9:42 PM"
             isReply
           >
-            snacks are packed
+            go to bed Cole
           </ChatMessage>
           <ChatInput>Message #general</ChatInput>
         </div>
@@ -148,7 +148,7 @@ function ServerChat() {
             <Presence size={memberList.size}>
               <Avatar size={memberList.size} />
             </Presence>
-            <span className="truncate font-medium">Your Name</span>
+            <span className="truncate font-medium">Cole Venn</span>
           </Member>
           <Member>
             <Presence size={memberList.size}>
@@ -223,8 +223,8 @@ function ChatMessage({
           <span className="border-mock-dim/50 mt-2.5 ml-4.75 h-3 w-8.25 shrink-0 rounded-tl-md border-t-2 border-l-2" />
           <Avatar size={reply.size} />
           <span className="text-mock-dim min-w-0 truncate">
-            <span className="text-mock-ink font-medium">Your Name</span> Me!
-            Raid starts at eight, bring snacks.
+            <span className="text-mock-ink font-medium">Cole Venn</span> yeah
+            i’m booking the calls manually
           </span>
         </div>
       )}
@@ -237,7 +237,7 @@ function ChatMessage({
         <div className="min-w-0 flex-1 text-base/5.5">
           <p>
             <span className="mr-2 font-medium" style={{ color }}>
-              {name ?? 'Your Name'}
+              {name ?? 'Cole Venn'}
             </span>
             <Meta>{time}</Meta>
           </p>
@@ -278,7 +278,7 @@ function DirectMessages() {
           <Presence size={directMessage.size}>
             <Avatar size={directMessage.size} />
           </Presence>
-          <span className="truncate font-medium">Your Name</span>
+          <span className="truncate font-medium">Cole Venn</span>
         </div>
         {friends.map(({ name, tone }) => (
           <div
@@ -293,15 +293,15 @@ function DirectMessages() {
       <div className="bg-mock-surface border-mock-line flex min-w-0 flex-col justify-end gap-4.25 pt-8 @max-2xl:border-t @2xl:border-l">
         <div className="px-4">
           <Avatar size={popout.size} />
-          <p className="mt-2 text-[28px]/9 font-bold">Your Name</p>
-          <p className="text-xl/6 font-medium">yourname</p>
+          <p className="mt-2 text-[28px]/9 font-bold">Cole Venn</p>
+          <p className="text-xl/6 font-medium">colevenn</p>
           <p className="text-mock-dim mt-3">
             This is the beginning of your direct message history with{' '}
-            <b className="font-semibold">Your Name</b>.
+            <b className="font-semibold">Cole Venn</b>.
           </p>
         </div>
-        <ChatMessage time="9:41 PM">Are you on tonight?</ChatMessage>
-        <ChatInput>Message @Your Name</ChatInput>
+        <ChatMessage time="9:41 PM">can you take the 3am shift?</ChatMessage>
+        <ChatInput>Message @Cole Venn</ChatInput>
       </div>
     </div>
   );
@@ -321,7 +321,7 @@ function Voice() {
       <Channel icon={<Hash size={20} aria-hidden />}>general</Channel>
       <Channel icon={<Hash size={20} aria-hidden />}>screenshots</Channel>
       <Channel icon={<Volume2 size={20} aria-hidden />} isActive>
-        Game night
+        war room
       </Channel>
       <div className="flex flex-col pb-6 pl-8 text-sm font-medium">
         <span className="flex h-8 items-center gap-2 px-2">
@@ -329,7 +329,7 @@ function Voice() {
           <span className="rounded-full shadow-[0_0_0_2px_var(--mock-page),0_0_0_4px_var(--mock-online)]">
             <Avatar size={voice.size} />
           </span>
-          <span className="pl-0.5">Your Name</span>
+          <span className="pl-0.5">Cole Venn</span>
         </span>
         {callers.map(({ name, tone }) => (
           <span
@@ -346,7 +346,7 @@ function Voice() {
           <Avatar size={userPanel.size} />
         </Presence>
         <div className="min-w-0 flex-1 font-medium">
-          <p className="text-mock-strong truncate text-base/4.5">Your Name</p>
+          <p className="text-mock-strong truncate text-base/4.5">Cole Venn</p>
           <Meta className="mt-0.5 block leading-[13px]">Online</Meta>
         </div>
         <span className="text-mock-dim flex gap-3 pr-1">
@@ -380,10 +380,10 @@ export function DiscordGlance() {
   return (
     <div className="flex flex-col gap-4.25 py-5">
       <ChatMessage name="mossy" tone={1} color="#c06a3d" time="9:38 PM">
-        who is in for tonight?
+        is the agent live?
       </ChatMessage>
       <ChatMessage time="9:41 PM">
-        Me! Raid starts at eight, bring snacks.
+        yeah i’m booking the calls manually
       </ChatMessage>
       <ChatMessage
         name="kestrel"
@@ -392,7 +392,7 @@ export function DiscordGlance() {
         time="9:42 PM"
         isReply
       >
-        snacks are packed
+        go to bed Cole
       </ChatMessage>
     </div>
   );

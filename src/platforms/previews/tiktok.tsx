@@ -30,10 +30,10 @@ function Profile() {
           <p className="flex items-center">
             {/* profile names use the tighter display cut */}
             <Name className="text-2xl/[30px] font-bold [font-variation-settings:'opsz'_36]">
-              Your Name
+              Cole Venn
             </Name>
             <span className="bg-mock-line mx-3 h-4 w-px" />
-            <span className="text-mock-dim">yourname</span>
+            <span className="text-mock-dim">colevenn</span>
           </p>
           <p className="text-mock-strong mt-1.5 flex flex-wrap gap-x-5 @max-sm:justify-between @max-sm:gap-x-1 @max-sm:text-sm @max-xs:text-xs">
             <Stat count="305">Following</Stat>
@@ -57,7 +57,7 @@ function Profile() {
               <Ellipsis size={20} aria-hidden />
             </span>
           </div>
-          <p className="mt-3.5">Small walks, no filter</p>
+          <p className="mt-3.5">day 83 of building in sf</p>
         </div>
       </div>
       <div className="border-mock-line text-mock-dim mt-5 flex border-b text-base/6 font-semibold @max-[688px]:justify-around @xl:text-lg/6">
@@ -135,13 +135,14 @@ function Video() {
         <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent px-5 pt-36 pr-16 pb-20 @max-xs:pl-3">
           <div className="flex items-center gap-2 font-medium">
             <Avatar size={avatars.video.size} />
-            <span className="truncate text-[17px]/5.5">yourname</span>
+            <span className="truncate text-[17px]/5.5">colevenn</span>
             <span className="bg-mock-accent rounded-full px-2 text-[13px]/7 tracking-[0.126px]">
               Follow
             </span>
           </div>
           <p className="mt-3 text-sm/4.5 tracking-[0.094px]">
-            Morning walk, no filter
+            POV your seed round hit and you’re still splitting a 2 bed with 5
+            guys
           </p>
         </div>
         <div className="absolute right-6 bottom-18 flex flex-col items-center gap-2.5">
@@ -180,11 +181,11 @@ function Comments() {
         <p className="text-center text-sm/5.25 font-medium">38 comments</p>
         <div className="flex flex-col gap-6">
           <Comment name="wanda.walks" tone={1} time="4h" likes="52">
-            I could watch this for an hour
+            is that a bunk bed in the kitchen
           </Comment>
           <VisitorThread />
           <Comment name="petros_k" tone={2} time="1h" likes="6">
-            Where do you find these places
+            how much is rent
           </Comment>
         </div>
       </div>
@@ -196,13 +197,13 @@ function VisitorThread() {
   return (
     <div className="flex flex-col gap-4">
       <Comment time="3h" likes="118">
-        The ending got me
+        $2400 each
       </Comment>
       <Comment name="wanda.walks" tone={1} time="3h" likes="9" isReply>
-        Every single time
+        for the top bunk??
       </Comment>
       <Comment time="2h" likes="4" isReply>
-        Glad it is not just me
+        bottom is 2800
       </Comment>
     </div>
   );
@@ -226,7 +227,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1">
         <p className="text-mock-strong text-[13px]/5.25 font-medium tracking-[0.126px]">
-          {name ?? 'yourname'}
+          {name ?? 'colevenn'}
         </p>
         <p className="text-mock-strong mt-1.5 text-[15px]/[22.5px] font-[478]">
           {children}
@@ -247,7 +248,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
 
 const threads = [
   { name: 'Wanda', text: 'Shared a video', time: '10:20', tone: 1 },
-  { name: 'Petros K', text: 'Which bridge was it?', time: '12/21', tone: 2 },
+  { name: 'Petros K', text: 'Utilities included?', time: '12/21', tone: 2 },
   { name: 'Sun-hee', text: 'Haha yes', time: '12/19', tone: 0 }
 ];
 
@@ -260,11 +261,7 @@ function Messages() {
         <p className="px-5 pt-5 pb-3 text-2xl/8 font-bold">Messages</p>
         <div className="bg-mock-fill flex items-center gap-3 px-5 py-2.5">
           <Avatar size={inbox.size} />
-          <Thread
-            name="Your Name"
-            text="You have to see this one"
-            time="9:41"
-          />
+          <Thread name="Cole Venn" text="found our hacker house" time="9:41" />
         </div>
         {threads.map(({ tone, ...thread }) => (
           <div
@@ -280,8 +277,8 @@ function Messages() {
         <div className="border-mock-line flex items-center gap-3 border-b px-5 py-3">
           <Avatar size={inbox.size} />
           <div>
-            <Name className="block text-lg/6">Your Name</Name>
-            <Meta className="text-sm">@yourname</Meta>
+            <Name className="block text-lg/6">Cole Venn</Name>
+            <Meta className="text-sm">@colevenn</Meta>
           </div>
           <Ellipsis size={24} aria-hidden className="ml-auto" />
         </div>
@@ -290,12 +287,12 @@ function Messages() {
           <div className="flex items-start gap-3">
             <Avatar size={message.size} />
             <p className="bg-mock-fill rounded-xl rounded-tl-xs px-3 py-2">
-              You have to see this one
+              found our hacker house
             </p>
           </div>
           <div className="flex items-start justify-end gap-3">
             <p className="bg-mock-accent rounded-xl rounded-tr-xs px-3 py-2 text-white">
-              Watching now
+              dibs on the pantry
             </p>
             <Stranger size={message.size} tone={3} />
           </div>

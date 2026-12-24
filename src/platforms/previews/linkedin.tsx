@@ -15,7 +15,7 @@ import type { PreviewView } from '../types';
 
 const { avatars } = linkedin;
 
-const HEADLINE = 'Product designer at Fieldnote Studio';
+const HEADLINE = 'Co-Founder & CEO at Slopnet';
 
 const card =
   'bg-mock-surface border-mock-line overflow-hidden rounded-[8px] border';
@@ -34,10 +34,10 @@ function Profile() {
           </div>
           <div className="mt-4 flex items-start justify-between gap-6 @xl:mt-8">
             <div>
-              <p className="text-2xl/[30px] font-semibold">Your Name</p>
+              <p className="text-2xl/[30px] font-semibold">Cole Venn</p>
               <p className="mt-1 text-base/5">{HEADLINE}</p>
               <p className="text-mock-dim mt-1 text-sm/[17.5px]">
-                Lisbon, Portugal ·{' '}
+                San Francisco, CA ·{' '}
                 <span className="text-mock-link font-semibold">
                   Contact info
                 </span>
@@ -48,7 +48,7 @@ function Profile() {
             </div>
             <p className="mt-1 flex w-1/3 shrink-0 items-center gap-2 text-sm/[17.5px] font-semibold @max-xl:hidden">
               <Picture variant={4} className="size-8 w-8!" />
-              Fieldnote Studio
+              Slopnet
             </p>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -83,7 +83,7 @@ function Post({ picture }: PostProps) {
         <Avatar size={avatars.post.size} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-base/5">
-            <Name>Your Name</Name> <Meta>· 1st</Meta>
+            <Name>Cole Venn</Name> <Meta>· 1st</Meta>
           </p>
           <Meta className="block truncate leading-3.75">{HEADLINE}</Meta>
           <Meta className="flex items-center gap-1 leading-4">
@@ -93,8 +93,8 @@ function Post({ picture }: PostProps) {
         <Ellipsis size={20} aria-hidden className="text-mock-dim shrink-0" />
       </header>
       <p className="px-3 pt-2 pb-3">
-        We are hiring a second designer. Tell me about something small you are
-        proud of.
+        We’re hiring a founding engineer at Slopnet. Our AI books meetings while
+        you sleep. I love to sleep.
       </p>
       <Picture className={picture} variant={4} />
       <div className="text-mock-dim flex h-12 items-center gap-3 px-4 text-sm/[17.5px] font-semibold">
@@ -131,12 +131,12 @@ function Feed() {
           <div className="bg-mock-surface relative -mt-6 w-fit rounded-full p-0.5">
             <Avatar size={avatars.sidebar.size} />
           </div>
-          <Name className="mt-2 block text-xl/[25px]">Your Name</Name>
+          <Name className="mt-2 block text-xl/[25px]">Cole Venn</Name>
           <p className="mt-0.5 text-xs/3.75">{HEADLINE}</p>
-          <Meta className="mt-0.5 block leading-3.75">Lisbon, Portugal</Meta>
+          <Meta className="mt-0.5 block leading-3.75">San Francisco, CA</Meta>
           <p className="mt-2 flex items-center gap-2 text-xs/3.75 font-semibold">
             <Picture variant={4} className="size-6 w-6!" />
-            Fieldnote Studio
+            Slopnet
           </p>
         </div>
       </aside>
@@ -155,25 +155,23 @@ function Comments() {
       >
         <Comment
           name="Amara Osei"
-          headline="Head of Design at Northgate"
+          headline="Partner at Fogline Capital"
           tone={3}
           time="3h"
         >
-          Sharing this with two people who should apply today.
+          Can vouch for Cole. He replied to my email at 4am.
         </Comment>
-        <Comment time="2h">
-          Thank you, Amara! Send them my way, I read every note.
-        </Comment>
+        <Comment time="2h">That was the AI, Amara. (It was me.)</Comment>
         <Comment
           name="Lukas Brandt"
-          headline="Design student, looking for internships"
+          headline="CS student at Stanford"
           tone={4}
           time="1h"
         >
-          Is the role open to people who have just graduated?
+          Do I need a degree?
         </Comment>
         <Comment time="1h" isReply>
-          Yes, very much so.
+          I’m still on a leave of absence.
         </Comment>
       </div>
     </div>
@@ -206,7 +204,7 @@ function Comment({
       <div className="min-w-0 flex-1 text-sm/5">
         <div className="flex h-5 items-start gap-1">
           <Name className="truncate leading-[17.5px]">
-            {name ?? 'Your Name'}
+            {name ?? 'Cole Venn'}
           </Name>
           {name ? (
             <Meta>· 2nd</Meta>
@@ -234,7 +232,7 @@ const threads = [
   { name: 'Amara Osei', text: 'You: Thanks again!', time: '9:02 AM', tone: 3 },
   {
     name: 'Lukas Brandt',
-    text: 'I sent my portfolio',
+    text: 'Sent my GitHub',
     time: 'Dec 18',
     tone: 4
   },
@@ -254,8 +252,8 @@ function Messages() {
           <div className="bg-mock-raised border-mock-link flex items-center gap-2 border-l-4 py-3 pr-4 pl-3">
             <Avatar size={inbox.size} />
             <Thread
-              name="Your Name"
-              text="Happy to talk on Friday"
+              name="Cole Venn"
+              text="Let’s do a walking 1:1"
               time="9:41 AM"
             />
           </div>
@@ -272,7 +270,7 @@ function Messages() {
         </div>
         <div className="border-mock-line flex flex-col @max-2xl:border-t">
           <div className="border-mock-line border-b px-4 py-2.5">
-            <Name className="block">Your Name</Name>
+            <Name className="block">Cole Venn</Name>
             <Meta>{HEADLINE}</Meta>
           </div>
           <div className="mt-auto flex flex-col gap-4 px-4 pt-8 pb-5">
@@ -281,15 +279,14 @@ function Messages() {
               name="Daniel Roth"
               time="9:30 AM"
             >
-              Your post about the second designer role caught my eye. Do you
-              have time this week?
+              I saw the founding engineer post. How much runway do you have?
             </Message>
             <Message
               avatar={<Avatar size={message.size} />}
-              name="Your Name"
+              name="Cole Venn"
               time="9:41 AM"
             >
-              Happy to talk on Friday
+              Let’s do a walking 1:1
             </Message>
           </div>
         </div>
