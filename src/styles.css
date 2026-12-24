@@ -1,9 +1,15 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource-variable/archivo/standard.css';
 @import '@zriz/react/styles.css';
 @import './platforms/fonts.css';
+
+@font-face {
+  font-family: Intern;
+  src: url('./fonts/Intern-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -12,7 +18,7 @@
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: 'Archivo Variable', sans-serif;
+  --font-sans: Intern, ui-sans-serif, system-ui, sans-serif;
 
   --color-mat: var(--mat);
   --color-mat-foreground: var(--mat-foreground);
@@ -67,7 +73,14 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+
+    --page-grid: color-mix(in srgb, var(--foreground) 5%, transparent);
+    background-image:
+      linear-gradient(var(--page-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--page-grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center top;
   }
 
   button:not(:disabled),
@@ -82,7 +95,7 @@
 }
 
 @utility headline {
-  font-stretch: 112%;
+  letter-spacing: -0.045em;
   font-weight: 600;
 }
 
@@ -110,8 +123,8 @@
     --zriz-accent: var(--ring);
     --zriz-line: var(--foreground);
     --zriz-tick: var(--muted-foreground);
-    --zriz-frame: var(--blade);
-    --zriz-scrim: rgb(6 44 35 / 0.72);
+    --zriz-frame: white;
+    --zriz-scrim: rgb(0 0 0 / 0.68);
   }
 
   /* matches shadcn slider, while zriz keeps its logarithmic zoom scale */
@@ -149,50 +162,48 @@
 }
 
 :root {
-  --mat: #0f5f4c;
-  --mat-foreground: #f2faf6;
-  --mat-line: rgb(255 255 255 / 0.07);
-  --mat-line-strong: rgb(255 255 255 / 0.13);
-  --blade: #ffd02e;
+  --mat: var(--muted);
+  --mat-foreground: var(--foreground);
+  --mat-line: color-mix(in srgb, var(--foreground) 4%, transparent);
+  --mat-line-strong: color-mix(in srgb, var(--foreground) 7%, transparent);
+  --ring: var(--color-blue-500);
 
-  --background: #f5f8f6;
-  --foreground: #10211b;
-  --card: #ffffff;
-  --card-foreground: #10211b;
-  --popover: #ffffff;
-  --popover-foreground: #10211b;
-  --primary: #ffd02e;
-  --primary-foreground: #1c1a08;
-  --secondary: #e6eeea;
-  --secondary-foreground: #10211b;
-  --muted: #e9f0ec;
-  --muted-foreground: #54665e;
-  --accent: #dcebe4;
-  --accent-foreground: #0b4a3b;
-  --destructive: #c4281c;
-  --border: #d9e2dd;
-  --input: #c6d2cc;
-  --ring: #0f7a60;
   --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
 }
 
 .dark {
-  --mat: #0c4b3c;
-
-  --background: #0c1411;
-  --foreground: #ecf3ef;
-  --card: #141e1a;
-  --card-foreground: #ecf3ef;
-  --popover: #1a2621;
-  --popover-foreground: #ecf3ef;
-  --secondary: #21302a;
-  --secondary-foreground: #ecf3ef;
-  --muted: #1d2a25;
-  --muted-foreground: #9db0a7;
-  --accent: #1f3a31;
-  --accent-foreground: #b7ecd8;
-  --destructive: #ff8375;
-  --border: #25332d;
-  --input: #35463f;
-  --ring: #3fbf9a;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
 }

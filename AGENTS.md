@@ -44,7 +44,7 @@ There are no automated tests yet.
 - TanStack Start with React 19, TypeScript 6 (strict) and Vite 8
 - TanStack Router file routes, and TanStack Query for the export mutation
 - Tailwind CSS 4 and shadcn/ui on Base UI, scaffolded from preset `bIpUA2U`. The theme in `src/styles.css` is custom, so do not apply a preset again
-- Archivo Variable, with its width axis used by the `headline` utility
+- Intern Variable for the studio and system monospace for pixel measurements
 - Zriz (`@zriz/react`, `@zriz/core`) for cropping and export
 - Cloudflare Workers through `@cloudflare/vite-plugin`
 
@@ -100,7 +100,7 @@ Decisions to keep:
 - **Mockups have their own theme.** The preview toggle sets `data-mock-scheme`, and `MockSurface` turns the matching spec colors into the `mock-*` Tailwind colors. Use `mock-dark:` for a dark-only difference. The site follows the system theme through the `dark` class, which an inline script in `__root.tsx` sets before first paint.
 - **Mockups use container queries.** Use `@xl:` and `@max-xl:` in previews, not `sm:` or `md:`, because the editor column takes part of the screen.
 - **The editor docks on phones.** Below `md`, once there is a photo, the editor becomes a panel fixed to the bottom that folds down to an export bar. The mockup stays visible above it while the crop changes.
-- **The cutting mat is the identity.** The green grid belongs to the crop area and the yellow to the main action. Keep everything else quiet.
+- **Keep the studio neutral.** Use a subtle grid in the crop area, high-contrast monochrome actions and blue for focus, selection and crop details.
 - **Dimension lines mark real sizes.** `DimensionLine` is always drawn at the length it names, in the size strip and beside each homepage card. Do not use it as decoration.
 
 ### Add a platform

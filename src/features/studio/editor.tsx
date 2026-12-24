@@ -208,14 +208,14 @@ function EmptyMat() {
     <div className="absolute inset-0 grid place-items-center">
       <CropMarks />
       <div className="relative flex flex-col items-center gap-1 px-6 text-center">
-        <p className="headline text-xl md:text-2xl">Add your photo</p>
-        <p className="text-mat-foreground/80 mb-3 text-sm max-md:hidden">
-          Drop or paste a photo anywhere
+        <p className="headline text-lg">Add your photo</p>
+        <p className="text-muted-foreground mb-3 text-[13px] max-md:hidden">
+          Drag and drop or paste anywhere
         </p>
         <PhotoPicker
           size="lg"
           disabled={isLoading}
-          className="h-11 px-5 has-data-[icon=inline-start]:pl-4 max-md:mt-3"
+          className="h-11 px-5 shadow-xs has-data-[icon=inline-start]:pl-4 max-md:mt-3 md:h-10"
         >
           {isLoading ? (
             <Spinner data-icon="inline-start" />
@@ -228,9 +228,14 @@ function EmptyMat() {
           variant="link"
           disabled={isLoading}
           onClick={() => void openSample()}
-          className="text-mat-foreground decoration-mat-foreground/50 h-11 underline hover:decoration-current"
+          className="text-mat-foreground h-11 text-[13px] font-normal"
         >
-          Try the sample photo
+          <img
+            src={SAMPLE_PHOTO}
+            alt=""
+            className="size-5 rounded-full object-cover"
+          />{' '}
+          Try a sample photo
         </Button>
       </div>
     </div>

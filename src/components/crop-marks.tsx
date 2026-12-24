@@ -12,14 +12,15 @@ export function CropMarks() {
         cy="50"
         r="49"
         stroke="currentColor"
-        strokeOpacity="0.55"
+        strokeOpacity="0.25"
         strokeDasharray="4 4"
         vectorEffect="non-scaling-stroke"
       />
       <path
         d="M1 9V1h8M91 1h8v8M99 91v8h-8M9 99H1v-8"
-        stroke="var(--blade)"
-        strokeWidth="3"
+        stroke="currentColor"
+        strokeOpacity="0.6"
+        strokeWidth="2"
         vectorEffect="non-scaling-stroke"
       />
     </svg>
