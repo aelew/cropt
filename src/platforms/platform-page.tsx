@@ -1,4 +1,6 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
+
+import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { MockSurface } from './mock';
 import { SchemeToggle } from './scheme-toggle';
 import { SizeStrip } from './size-strip';
@@ -14,16 +16,22 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
     <div className="flex flex-col gap-8 md:gap-12">
       <Tabs defaultValue={views[0].id} className="gap-3">
         <div className="flex items-center gap-3">
-          <div className="scroll-fade-x scroll-fade-8 min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto max-md:-ml-4 max-md:pl-4">
-            <TabsList
+          <div className="scroll-fade-x scroll-fade-8 -ml-0.5 min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto max-md:-ml-4 max-md:pl-3.5">
+            <TabsPrimitive.List
               aria-label={`${spec.name} previews`}
-              className="group-data-horizontal/tabs:max-md:h-11"
+              className="relative isolate flex w-fit"
             >
+              <TabsPrimitive.Indicator
+                renderBeforeHydration
+                className="pointer-events-none absolute inset-y-0 left-0 -z-10 my-auto h-10 w-(--active-tab-width) translate-x-(--active-tab-left) transition-[translate,width] duration-250 ease-[cubic-bezier(0.2,0,0,1)] md:h-8"
+              >
+                <span className="bg-muted absolute inset-x-0.5 inset-y-0 rounded-lg md:rounded-md" />
+              </TabsPrimitive.Indicator>
               {views.map(({ id, label }) => (
-                <TabsTrigger
+                <TabsPrimitive.Tab
                   key={id}
                   value={id}
-                  className="px-3 max-md:px-2"
+                  className="text-muted-foreground hover:text-foreground data-active:text-foreground focus-visible:ring-ring flex h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium tracking-tight whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:px-2 md:h-9"
                   onClick={({ currentTarget }) =>
                     currentTarget.scrollIntoView({
                       block: 'nearest',
@@ -32,9 +40,9 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
                   }
                 >
                   {label}
-                </TabsTrigger>
+                </TabsPrimitive.Tab>
               ))}
-            </TabsList>
+            </TabsPrimitive.List>
           </div>
           <SchemeToggle />
         </div>
