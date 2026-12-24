@@ -237,7 +237,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
           <span className={isReply ? 'text-[13px] font-medium' : 'font-medium'}>
             Reply
           </span>
-          <span className="ml-auto flex items-center">
+          <span className="ml-auto flex items-center gap-1">
             <Heart size={20} aria-hidden /> {likes}
           </span>
         </p>
