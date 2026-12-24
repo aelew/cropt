@@ -48,7 +48,7 @@ export const instagram = defineSpec({
     size: 1080,
     minimum: 320,
     type: 'image/jpeg',
-    guidance: 'A square photo at least 320 × 320 px.'
+    guidance: 'square, at least 320 × 320 px'
   }
 });
 
@@ -101,7 +101,7 @@ export const discord = defineSpec({
     size: 1024,
     minimum: 128,
     type: 'image/png',
-    guidance: 'A square PNG at least 128 × 128 px.'
+    guidance: 'square PNG, at least 128 × 128 px'
   }
 });
 
@@ -151,7 +151,7 @@ export const x = defineSpec({
   upload: {
     size: 400,
     type: 'image/jpeg',
-    guidance: '400 × 400 JPG or PNG under 2 MB.'
+    guidance: '400 × 400 JPG/PNG, under 2 MB'
   }
 });
 
@@ -198,7 +198,7 @@ export const linkedin = defineSpec({
   upload: {
     size: 800,
     type: 'image/jpeg',
-    guidance: '800 × 800 JPG or PNG up to 8 MB.'
+    guidance: '800 × 800 JPG/PNG, up to 8 MB'
   }
 });
 
@@ -247,7 +247,7 @@ export const tiktok = defineSpec({
     size: 720,
     minimum: 200,
     type: 'image/jpeg',
-    guidance: 'A square photo at least 200 × 200 px.'
+    guidance: 'square, at least 200 × 200 px'
   }
 });
 
@@ -295,7 +295,7 @@ export const youtube = defineSpec({
   upload: {
     size: 800,
     type: 'image/jpeg',
-    guidance: '800 × 800 JPG or PNG up to 15 MB.'
+    guidance: '800 × 800 JPG/PNG, up to 15 MB'
   }
 });
 

@@ -24,11 +24,13 @@ import { Spinner } from '@/components/ui/spinner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { PHONE_QUERY } from '@/lib/media';
 import { cn } from '@/lib/utils';
+import { useRoutePlatform } from '@/platforms/use-route-platform';
 import { CropControls } from './crop-controls';
 import { ErrorAlert } from './error-alert';
 import { ExportButton, ExportError, ExportPanel } from './export-panel';
 import { PhotoPicker } from './photo-picker';
 import { useStudio } from './studio-context';
+import { UploadGuide } from './upload-guide';
 import { usePlatformExport } from './use-platform-export';
 import type { PlatformExport } from './use-platform-export';
 import { WithTooltip } from './with-tooltip';
@@ -100,6 +102,7 @@ function MobileEditor() {
 
 function EditorPanel() {
   const { hasPhoto, isLoading, error } = useStudio();
+  const routePlatform = useRoutePlatform();
 
   return (
     <TooltipProvider delay={400}>
@@ -137,6 +140,12 @@ function EditorPanel() {
       {error && (
         <div className="p-3 md:p-4">
           <ErrorAlert>{error}</ErrorAlert>
+        </div>
+      )}
+
+      {!hasPhoto && routePlatform && (
+        <div className="border-t px-4 py-3">
+          <UploadGuide spec={routePlatform} />
         </div>
       )}
 

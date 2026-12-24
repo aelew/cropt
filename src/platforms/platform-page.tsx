@@ -51,13 +51,6 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
         </p>
         <SizeStrip spec={spec} />
       </section>
-
-      <section>
-        <h2 className="headline text-xl md:text-2xl">What to upload</h2>
-        <p className="text-muted-foreground mt-2 max-w-[62ch] text-pretty">
-          {spec.upload.guidance}
-        </p>
-      </section>
     </div>
   );
 }

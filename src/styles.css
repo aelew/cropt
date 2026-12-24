@@ -124,7 +124,7 @@
 
     /* shrink the crop area in short windows so the export button stays in view */
     @variant md {
-      --mat-height: max(10rem, 100svh - 25rem);
+      --mat-height: max(10rem, 100svh - 28rem);
     }
 
     --zriz-accent: var(--ring);

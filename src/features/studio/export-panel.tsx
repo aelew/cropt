@@ -13,6 +13,7 @@ import { platforms } from '@/platforms/specs';
 import type { PlatformSpec } from '@/platforms/types';
 import { ErrorAlert } from './error-alert';
 import { useStudio } from './studio-context';
+import { UploadGuide } from './upload-guide';
 import { usePlatformExport } from './use-platform-export';
 import type { PlatformExport } from './use-platform-export';
 
@@ -45,7 +46,12 @@ export function ExportPanel() {
           className="h-11 min-w-0 flex-1 max-md:hidden"
         />
       </div>
-      <ExportSize spec={platformExport.platform} />
+      <div className="flex flex-col gap-1">
+        <ExportSize spec={platformExport.platform} />
+        <div className="max-md:hidden">
+          <UploadGuide spec={platformExport.platform} />
+        </div>
+      </div>
       {platformExport.hasFailed && (
         <div className="max-md:hidden">
           <ExportError />
