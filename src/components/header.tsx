@@ -194,7 +194,7 @@ function DeviceNote({ className }: DeviceNoteProps) {
   return (
     <p
       className={cn(
-        'text-muted-foreground flex items-center gap-1 text-xs',
+        'flex items-center gap-1 text-xs text-green-700 dark:text-green-500',
         className
       )}
     >
