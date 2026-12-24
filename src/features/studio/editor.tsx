@@ -221,7 +221,7 @@ function EmptyMat() {
     <div className="absolute inset-0 grid place-items-center">
       <CropMarks />
       <div className="relative flex flex-col items-center gap-1 px-6 text-center">
-        <p className="headline text-lg">Add your photo</p>
+        <p className="headline-sm text-lg">Add your photo</p>
         <p className="text-muted-foreground mb-3 text-[13px] max-md:hidden">
           Drag and drop or paste anywhere
         </p>

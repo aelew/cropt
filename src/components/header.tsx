@@ -75,7 +75,7 @@ export function Header() {
               />
               <circle cx="22" cy="22" r="9" fill="#3b82f6" />
             </svg>
-            <span className="headline text-lg">{APP_NAME}</span>
+            <span className="headline-sm text-lg">{APP_NAME}</span>
           </Link>
           <DeviceNote className="md:hidden" />
         </div>

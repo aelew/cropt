@@ -37,7 +37,7 @@ function Home() {
     <div className="@container">
       <SizeComparison />
       <div className="mb-3 flex items-center justify-between gap-4 md:mb-4">
-        <h2 className="headline text-lg text-balance">Platform previews</h2>
+        <h2 className="headline-sm text-lg text-balance">Platform previews</h2>
         <SchemeToggle />
       </div>
       {/* fill by column so the post mockups and card headings line up in pairs */}

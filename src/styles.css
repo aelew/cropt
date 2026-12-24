@@ -99,6 +99,11 @@
   font-weight: 600;
 }
 
+@utility headline-sm {
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
 @utility cutting-mat {
   --mat-square: 18px;
 
