@@ -43,7 +43,7 @@ export function Avatar({ size, shape = 'circle' }: AvatarProps) {
         <canvas ref={canvasRef} className="block size-full" />
       ) : (
         <img
-          src="/sample-avatar.webp"
+          src="/sample-avatar.svg"
           alt=""
           width={size}
           height={size}

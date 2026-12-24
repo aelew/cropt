@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#92c5cb"/>
+      <stop offset="1" stop-color="#51909b"/>
+    </linearGradient>
+    <linearGradient id="face">
+      <stop stop-color="#f9d7b9"/>
+      <stop offset=".58" stop-color="#f2c3a1"/>
+      <stop offset="1" stop-color="#df9e7c"/>
+    </linearGradient>
+    <linearGradient id="shirt" x2=".7" y2="1">
+      <stop stop-color="#e15a47"/>
+      <stop offset="1" stop-color="#b23632"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0-55h440v550H0z"/>
+  <path fill="#fff" opacity=".14" d="M0-55h192L58 495H0z"/>
+  <path fill="#214853" opacity=".15" d="M315-55h125v332z"/>
+  <path fill="url(#shirt)" d="M32 495v-35q0-153 188-153t188 153v35z"/>
+  <path fill="#eab18c" d="M178 254h84v72c-6 34-78 34-84 0z"/>
+  <path fill="#b66c55" opacity=".43" d="M178 265h84v33q-38 40-84 5z"/>
+  <path fill="none" stroke="#942f2b" stroke-width="8" d="M162 312c9 63 107 63 116 0"/>
+  <path fill="#e5a080" d="M147 163c-41-31-39 61 4 58zm146 0c41-31 39 61-4 58z"/>
+  <path fill="url(#face)" d="M134 147q0-94 86-94t86 94l-9 79c-4 32-47 76-77 76s-73-44-77-76z"/>
+  <path fill="#302328" d="M134 173c-8-32-22-64-7-91l-19 4q7-26 42-39l-11-9q37-22 75-11 29-17 68 1l-12 8q30 1 48 26l-17 1q32 30 5 110h-8l-5-47q-11-8-21-34-40 33-98 28l14-13-36 12-10 54z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#302328" stroke-width="8" d="M168 160q14-9 36-2m32 0q22-7 36 2"/>
+    <path stroke="#b87558" stroke-width="4" d="M222 185q-2 16-8 31 5 7 16 2"/>
+  </g>
+  <g fill="#302328">
+    <ellipse cx="188" cy="181" rx="6.5" ry="7.5"/>
+    <ellipse cx="252" cy="181" rx="6.5" ry="7.5"/>
+  </g>
+  <path fill="#402b29" opacity=".72" d="M139 192q12 46 34 57 8-22 47-19 39-3 47 19 22-11 34-57l-4 34c-4 32-47 76-77 76s-73-44-77-76z"/>
+  <path fill="#fff" d="M187 243q33 13 66-2-9 28-33 28t-33-26"/>
+  <path fill="none" stroke="#783d31" stroke-linecap="round" stroke-width="5" d="M187 243q33 13 66-2"/>
+</svg>
