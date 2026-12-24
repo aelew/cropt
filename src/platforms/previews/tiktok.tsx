@@ -1,16 +1,16 @@
 import {
-  Bookmark,
-  Ellipsis,
-  Forward,
-  Heart,
-  HeartOff,
-  MessageCircleMore,
-  Pause,
-  Play,
-  Repeat2,
-  Rows3,
-  UserPlus,
-  Volume2
+  BookmarkIcon,
+  EllipsisIcon,
+  ForwardIcon,
+  HeartIcon,
+  HeartOffIcon,
+  MessageCircleMoreIcon,
+  PauseIcon,
+  PlayIcon,
+  Repeat2Icon,
+  Rows3Icon,
+  UserPlusIcon,
+  Volume2Icon
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -48,13 +48,13 @@ function Profile() {
               Message
             </span>
             <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-xs:hidden">
-              <UserPlus size={20} aria-hidden />
+              <UserPlusIcon size={20} aria-hidden />
             </span>
             <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-[580px]:hidden">
-              <Forward size={20} aria-hidden />
+              <ForwardIcon size={20} aria-hidden />
             </span>
             <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-[680px]:hidden">
-              <Ellipsis size={20} aria-hidden />
+              <EllipsisIcon size={20} aria-hidden />
             </span>
           </div>
           <p className="mt-3.5">day 83 of building in sf</p>
@@ -62,16 +62,16 @@ function Profile() {
       </div>
       <div className="border-mock-line text-mock-dim mt-5 flex border-b text-base/6 font-semibold @max-[688px]:justify-around @xl:text-lg/6">
         <Tab
-          icon={<Rows3 size={20} aria-hidden className="rotate-90" />}
+          icon={<Rows3Icon size={20} aria-hidden className="rotate-90" />}
           isActive
         >
           Videos
         </Tab>
-        <Tab icon={<Repeat2 size={20} aria-hidden />}>Reposts</Tab>
+        <Tab icon={<Repeat2Icon size={20} aria-hidden />}>Reposts</Tab>
         <span className="@max-[688px]:hidden">
-          <Tab icon={<Bookmark size={20} aria-hidden />}>Favorites</Tab>
+          <Tab icon={<BookmarkIcon size={20} aria-hidden />}>Favorites</Tab>
         </span>
-        <Tab icon={<HeartOff size={20} aria-hidden />}>Liked</Tab>
+        <Tab icon={<HeartOffIcon size={20} aria-hidden />}>Liked</Tab>
       </div>
       <div className="mt-5 grid grid-cols-3 gap-2 @xl:gap-4 @2xl:grid-cols-4">
         {['1.2K', '860', '4,031', '612'].map((plays, index) => (
@@ -81,7 +81,7 @@ function Profile() {
           >
             <Picture variant={index + 1} className="aspect-[3/4]" />
             <span className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-linear-to-t from-black/55 px-2.5 pt-6 pb-2 text-sm font-semibold text-white">
-              <Play size={15} aria-hidden /> {plays}
+              <PlayIcon size={15} aria-hidden /> {plays}
             </span>
           </div>
         ))}
@@ -121,10 +121,10 @@ function Tab({ icon, isActive, children }: TabProps) {
 }
 
 const actions = [
-  { Icon: Heart, count: '1,204' },
-  { Icon: MessageCircleMore, count: '38' },
-  { Icon: Bookmark, count: '96' },
-  { Icon: Forward, count: '17' }
+  { Icon: HeartIcon, count: '1,204' },
+  { Icon: MessageCircleMoreIcon, count: '38' },
+  { Icon: BookmarkIcon, count: '96' },
+  { Icon: ForwardIcon, count: '17' }
 ];
 
 function Video() {
@@ -162,8 +162,8 @@ function Video() {
           ))}
         </div>
         <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 border-t border-white/40 pt-2.5 text-sm/4.5">
-          <Pause size={20} fill="currentColor" aria-hidden /> 00:06 / 00:24
-          <Volume2 size={20} aria-hidden className="ml-auto" />
+          <PauseIcon size={20} fill="currentColor" aria-hidden /> 00:06 / 00:24
+          <Volume2Icon size={20} aria-hidden className="ml-auto" />
         </div>
       </div>
     </div>
@@ -238,7 +238,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
             Reply
           </span>
           <span className="ml-auto flex items-center gap-1">
-            <Heart size={20} aria-hidden /> {likes}
+            <HeartIcon size={20} aria-hidden /> {likes}
           </span>
         </p>
       </div>
@@ -280,7 +280,7 @@ function Messages() {
             <Name className="block text-lg/6">Cole Venn</Name>
             <Meta className="text-sm">@colevenn</Meta>
           </div>
-          <Ellipsis size={24} aria-hidden className="ml-auto" />
+          <EllipsisIcon size={24} aria-hidden className="ml-auto" />
         </div>
         <div className="mt-auto flex flex-col gap-4 px-5 pt-8 pb-6">
           <Meta className="text-center">Today 9:38</Meta>

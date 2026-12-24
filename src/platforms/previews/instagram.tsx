@@ -1,18 +1,18 @@
 import {
-  Bookmark,
-  Clapperboard,
-  Ellipsis,
-  Grid3x3,
-  Heart,
-  Images,
-  Info,
-  MessageCircle,
-  Phone,
-  Repeat2,
-  Smile,
-  SquareUser,
-  UserPlus,
-  Video
+  BookmarkIcon,
+  ClapperboardIcon,
+  EllipsisIcon,
+  Grid3x3Icon,
+  HeartIcon,
+  ImagesIcon,
+  InfoIcon,
+  MessageCircleIcon,
+  PhoneIcon,
+  Repeat2Icon,
+  SmileIcon,
+  SquareUserIcon,
+  UserPlusIcon,
+  VideoIcon
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -44,7 +44,7 @@ function Profile() {
           <div className="min-w-0 flex-1">
             <p className="flex h-8 items-center gap-2 font-semibold @xl:text-2xl/7.5 @xl:font-bold">
               <span className="truncate">colevenn</span>
-              <Ellipsis size={16} aria-hidden className="shrink-0" />
+              <EllipsisIcon size={16} aria-hidden className="shrink-0" />
             </p>
             <p className="mt-1 @max-xl:hidden">Cole Venn</p>
             <Stats className="mt-2 flex max-w-61 justify-between gap-2 @max-[340px]:text-xs/4 @max-xs:hidden @xl:hidden [&_b]:block" />
@@ -59,7 +59,7 @@ function Profile() {
           <span className="bg-mock-accent flex-1 text-white">Follow</span>
           <span className="bg-mock-fill flex-1">Message</span>
           <span className="bg-mock-fill w-8 @xl:w-11">
-            <UserPlus size={16} aria-hidden />
+            <UserPlusIcon size={16} aria-hidden />
           </span>
         </div>
 
@@ -86,18 +86,18 @@ function Profile() {
       </div>
       <div className="text-mock-dim mx-auto mt-1 flex h-12 max-w-[788px] items-center justify-around @xl:mt-5 [&>svg]:mx-5">
         <span className="border-mock-ink text-mock-ink grid h-full place-items-center border-b-2 px-5">
-          <Grid3x3 size={24} aria-hidden />
+          <Grid3x3Icon size={24} aria-hidden />
         </span>
-        <Clapperboard size={24} aria-hidden />
-        <Repeat2 size={24} aria-hidden />
-        <SquareUser size={24} aria-hidden />
+        <ClapperboardIcon size={24} aria-hidden />
+        <Repeat2Icon size={24} aria-hidden />
+        <SquareUserIcon size={24} aria-hidden />
       </div>
       <div className="grid grid-cols-3 gap-px">
         {[0, 2, 1].map((variant) => (
           <div key={variant} className="relative">
             <Picture variant={variant} className="aspect-[3/4]" />
             {variant === 2 && (
-              <Images
+              <ImagesIcon
                 size={20}
                 aria-hidden
                 className="absolute top-2 right-2 text-white"
@@ -156,15 +156,15 @@ function Post({ picture }: PostProps) {
         <p className="min-w-0 truncate">
           <Name>colevenn</Name> <span className="text-mock-dim">• 2h</span>
         </p>
-        <Ellipsis size={24} aria-hidden className="ml-auto" />
+        <EllipsisIcon size={24} aria-hidden className="ml-auto" />
       </header>
       <Picture className={picture} />
       <div className="px-2.75 pt-3.25 pb-4">
         <div className="flex items-center gap-3 font-semibold">
-          <Count icon={<Heart size={24} aria-hidden />}>128</Count>
-          <Count icon={<MessageCircle size={24} aria-hidden />}>14</Count>
-          <Count icon={<Repeat2 size={24} aria-hidden />}>7</Count>
-          <Bookmark size={24} aria-hidden className="ml-auto" />
+          <Count icon={<HeartIcon size={24} aria-hidden />}>128</Count>
+          <Count icon={<MessageCircleIcon size={24} aria-hidden />}>14</Count>
+          <Count icon={<Repeat2Icon size={24} aria-hidden />}>7</Count>
+          <BookmarkIcon size={24} aria-hidden className="ml-auto" />
         </div>
         <p className="mt-3 flex items-center gap-1">
           <Stranger size={18} tone={1} />
@@ -251,7 +251,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
           <span>Reply</span>
         </p>
       </div>
-      <Heart
+      <HeartIcon
         size={16}
         aria-hidden
         className="text-mock-dim shrink-0 self-center"
@@ -301,9 +301,9 @@ function Messages() {
             <Name className="block text-base/5">Cole Venn</Name>
             <Meta>Active now</Meta>
           </div>
-          <Phone size={24} aria-hidden className="shrink-0" />
-          <Video size={24} aria-hidden className="shrink-0" />
-          <Info size={24} aria-hidden className="shrink-0 @max-sm:hidden" />
+          <PhoneIcon size={24} aria-hidden className="shrink-0" />
+          <VideoIcon size={24} aria-hidden className="shrink-0" />
+          <InfoIcon size={24} aria-hidden className="shrink-0 @max-sm:hidden" />
         </div>
         <div className="flex flex-1 flex-col justify-end gap-2 p-4 pt-10 text-[15px]/5">
           <Meta className="mb-2 text-center">9:38 AM</Meta>
@@ -317,7 +317,7 @@ function Messages() {
             </p>
           </div>
           <p className="border-mock-line text-mock-dim mt-4 flex items-center gap-3 rounded-full border px-4 py-2.75">
-            <Smile size={24} aria-hidden className="text-mock-ink" />
+            <SmileIcon size={24} aria-hidden className="text-mock-ink" />
             Message...
           </p>
         </div>

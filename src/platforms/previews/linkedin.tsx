@@ -1,10 +1,10 @@
 import {
-  Earth,
-  Ellipsis,
-  MessageSquareText,
-  Repeat2,
-  Send,
-  ThumbsUp
+  EarthIcon,
+  EllipsisIcon,
+  MessageSquareTextIcon,
+  Repeat2Icon,
+  SendIcon,
+  ThumbsUpIcon
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -87,10 +87,14 @@ function Post({ picture }: PostProps) {
           </p>
           <Meta className="block truncate leading-3.75">{HEADLINE}</Meta>
           <Meta className="flex items-center gap-1 leading-4">
-            2h · <Earth size={16} aria-hidden />
+            2h · <EarthIcon size={16} aria-hidden />
           </Meta>
         </div>
-        <Ellipsis size={20} aria-hidden className="text-mock-dim shrink-0" />
+        <EllipsisIcon
+          size={20}
+          aria-hidden
+          className="text-mock-dim shrink-0"
+        />
       </header>
       <p className="px-3 pt-2 pb-3">
         We’re hiring a founding engineer at Slopnet. Our AI books meetings while
@@ -99,17 +103,17 @@ function Post({ picture }: PostProps) {
       <Picture className={picture} variant={4} />
       <div className="text-mock-dim flex h-12 items-center gap-3 px-4 text-sm/[17.5px] font-semibold">
         <Stranger size={24} tone={2} />
-        <Count Icon={ThumbsUp}>86</Count>
-        <Count Icon={MessageSquareText}>12</Count>
-        <Count Icon={Repeat2}>4</Count>
-        <Send size={20} aria-hidden />
+        <Count Icon={ThumbsUpIcon}>86</Count>
+        <Count Icon={MessageSquareTextIcon}>12</Count>
+        <Count Icon={Repeat2Icon}>4</Count>
+        <SendIcon size={20} aria-hidden />
       </div>
     </article>
   );
 }
 
 interface CountProps {
-  Icon: typeof ThumbsUp;
+  Icon: typeof ThumbsUpIcon;
   children: ReactNode;
 }
 
@@ -214,14 +218,18 @@ function Comment({
             </span>
           )}
           <Meta className="ml-auto shrink-0">{time}</Meta>
-          <Ellipsis size={16} className="text-mock-dim shrink-0" aria-hidden />
+          <EllipsisIcon
+            size={16}
+            className="text-mock-dim shrink-0"
+            aria-hidden
+          />
         </div>
         <Meta className="block truncate leading-3.75">{headline}</Meta>
         <p className="mt-2">{children}</p>
         <div className="text-mock-dim mt-3.5 flex items-center gap-4 text-sm/[17.5px]">
-          <Count Icon={ThumbsUp}>8</Count>
-          <Count Icon={MessageSquareText}>1</Count>
-          <Send size={20} aria-hidden />
+          <Count Icon={ThumbsUpIcon}>8</Count>
+          <Count Icon={MessageSquareTextIcon}>1</Count>
+          <SendIcon size={20} aria-hidden />
         </div>
       </div>
     </div>

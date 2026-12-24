@@ -1,13 +1,13 @@
 import {
-  CirclePlus,
-  Gift,
-  Hash,
-  Headphones,
-  Mic,
-  Settings,
-  Smile,
-  Users,
-  Volume2
+  CirclePlusIcon,
+  GiftIcon,
+  HashIcon,
+  HeadphonesIcon,
+  MicIcon,
+  SettingsIcon,
+  SmileIcon,
+  UsersIcon,
+  Volume2Icon
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -61,7 +61,7 @@ function Profile() {
       <ProfileCard size={popout.size}>
         <p className="bg-mock-fill text-mock-dim mt-4 flex items-center rounded-lg px-3 py-2.5 text-sm">
           Message @colevenn
-          <Smile size={20} aria-hidden className="ml-auto" />
+          <SmileIcon size={20} aria-hidden className="ml-auto" />
         </p>
       </ProfileCard>
       <ProfileCard size={fullProfile.size}>
@@ -119,9 +119,9 @@ function ServerChat() {
   return (
     <div className="bg-mock-surface text-base/5">
       <div className="border-mock-line flex h-12 items-center gap-2 border-b px-4 font-medium">
-        <Hash size={22} aria-hidden className="text-mock-dim" />
+        <HashIcon size={22} aria-hidden className="text-mock-dim" />
         general
-        <Users size={22} aria-hidden className="text-mock-dim ml-auto" />
+        <UsersIcon size={22} aria-hidden className="text-mock-dim ml-auto" />
       </div>
       <div className="grid @2xl:grid-cols-[1fr_15rem]">
         <div className="flex min-w-0 flex-col justify-end gap-4.25 pt-5">
@@ -251,10 +251,10 @@ function ChatMessage({
 function ChatInput({ children }: RowProps) {
   return (
     <p className="border-mock-line text-mock-dim mock-dark:bg-[#222327] mx-2 mb-2 flex h-14 items-center gap-3 rounded-lg border bg-white px-4">
-      <CirclePlus size={22} aria-hidden className="shrink-0" />
+      <CirclePlusIcon size={22} aria-hidden className="shrink-0" />
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      <Gift size={22} aria-hidden className="shrink-0" />
-      <Smile size={22} aria-hidden className="shrink-0" />
+      <GiftIcon size={22} aria-hidden className="shrink-0" />
+      <SmileIcon size={22} aria-hidden className="shrink-0" />
     </p>
   );
 }
@@ -318,9 +318,9 @@ function Voice() {
 
   return (
     <div className="mx-auto max-w-[375px] px-2 py-6 text-base/5 @xl:py-10">
-      <Channel icon={<Hash size={20} aria-hidden />}>general</Channel>
-      <Channel icon={<Hash size={20} aria-hidden />}>screenshots</Channel>
-      <Channel icon={<Volume2 size={20} aria-hidden />} isActive>
+      <Channel icon={<HashIcon size={20} aria-hidden />}>general</Channel>
+      <Channel icon={<HashIcon size={20} aria-hidden />}>screenshots</Channel>
+      <Channel icon={<Volume2Icon size={20} aria-hidden />} isActive>
         war room
       </Channel>
       <div className="flex flex-col pb-6 pl-8 text-sm font-medium">
@@ -350,9 +350,9 @@ function Voice() {
           <Meta className="mt-0.5 block leading-[13px]">Online</Meta>
         </div>
         <span className="text-mock-dim flex gap-3 pr-1">
-          <Mic size={20} aria-hidden />
-          <Headphones size={20} aria-hidden />
-          <Settings size={20} aria-hidden />
+          <MicIcon size={20} aria-hidden />
+          <HeadphonesIcon size={20} aria-hidden />
+          <SettingsIcon size={20} aria-hidden />
         </span>
       </div>
     </div>

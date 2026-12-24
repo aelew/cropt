@@ -2,8 +2,8 @@ import { useZoom } from '@zriz/react';
 import type { CommitDetails, CropValue } from '@zriz/react';
 import * as Cropper from '@zriz/react/cropper';
 import {
-  CaretsToAxisDashedHorizontal,
-  CaretsToAxisDashedVertical,
+  CaretsToAxisDashedHorizontalIcon,
+  CaretsToAxisDashedVerticalIcon,
   MinusIcon,
   PlusIcon,
   RotateCcwIcon,
@@ -50,12 +50,12 @@ export function CropControls() {
           </WithTooltip>
           <WithTooltip label="Flip horizontally">
             <Cropper.Flip className={iconButton}>
-              <CaretsToAxisDashedVertical />
+              <CaretsToAxisDashedVerticalIcon />
             </Cropper.Flip>
           </WithTooltip>
           <WithTooltip label="Flip vertically">
             <Cropper.Flip axis="y" className={iconButton}>
-              <CaretsToAxisDashedHorizontal />
+              <CaretsToAxisDashedHorizontalIcon />
             </Cropper.Flip>
           </WithTooltip>
           <Cropper.Reset

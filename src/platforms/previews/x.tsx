@@ -1,15 +1,15 @@
 import {
-  Bookmark,
-  CalendarDays,
-  ChartNoAxesColumn,
-  ChevronDown,
-  Ellipsis,
-  Heart,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Repeat2,
-  Upload
+  BookmarkIcon,
+  CalendarDaysIcon,
+  ChartNoAxesColumnIcon,
+  ChevronDownIcon,
+  EllipsisIcon,
+  HeartIcon,
+  MailIcon,
+  MapPinIcon,
+  MessageCircleIcon,
+  Repeat2Icon,
+  UploadIcon
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -45,10 +45,10 @@ function Profile() {
         </div>
         <div className="flex gap-2 pt-3">
           <RoundButton className="@max-[350px]:hidden">
-            <Ellipsis size={20} aria-hidden />
+            <EllipsisIcon size={20} aria-hidden />
           </RoundButton>
           <RoundButton className="@max-[306px]:hidden">
-            <Mail size={20} aria-hidden />
+            <MailIcon size={20} aria-hidden />
           </RoundButton>
           <span className="bg-mock-strong text-mock-surface flex h-9 items-center rounded-full px-4.25 font-bold">
             Follow
@@ -64,10 +64,10 @@ function Profile() {
         </p>
         <p className="text-mock-dim mt-3 flex flex-wrap gap-x-3 gap-y-1">
           <span className="flex items-center gap-1">
-            <MapPin size={19} aria-hidden /> san francisco
+            <MapPinIcon size={19} aria-hidden /> san francisco
           </span>
           <span className="flex items-center gap-1">
-            <CalendarDays size={19} aria-hidden /> Joined March 2016
+            <CalendarDaysIcon size={19} aria-hidden /> Joined March 2016
           </span>
         </p>
         <p className="text-mock-dim mt-3 flex gap-5 text-sm/4">
@@ -81,7 +81,7 @@ function Profile() {
       </div>
       <div className="border-mock-line text-mock-dim mt-4 flex h-13.5 items-center justify-around border-b font-medium">
         <span className="text-mock-ink relative flex h-full items-center gap-1">
-          Posts <ChevronDown size={18} aria-hidden />
+          Posts <ChevronDownIcon size={18} aria-hidden />
           <span className="bg-mock-accent absolute inset-x-0 bottom-0 h-1 rounded-full" />
         </span>
         <span>Replies</span>
@@ -148,7 +148,7 @@ function Post({
               {handle} · {time}
             </span>
           </p>
-          <Ellipsis
+          <EllipsisIcon
             size={19}
             aria-hidden
             className="text-mock-dim ml-auto shrink-0"
@@ -156,15 +156,15 @@ function Post({
         </div>
         {children}
         <div className="text-mock-dim mt-3 flex items-center justify-between text-[13px]/4">
-          <Action Icon={MessageCircle}>{replies}</Action>
-          <Action Icon={Repeat2}>{reposts}</Action>
-          <Action Icon={Heart}>{likes}</Action>
+          <Action Icon={MessageCircleIcon}>{replies}</Action>
+          <Action Icon={Repeat2Icon}>{reposts}</Action>
+          <Action Icon={HeartIcon}>{likes}</Action>
           <span className="@max-xs:hidden">
-            <Action Icon={ChartNoAxesColumn}>{views}</Action>
+            <Action Icon={ChartNoAxesColumnIcon}>{views}</Action>
           </span>
           <span className="flex gap-3">
-            <Bookmark size={19} aria-hidden className="@max-sm:hidden" />
-            <Upload size={19} aria-hidden />
+            <BookmarkIcon size={19} aria-hidden className="@max-sm:hidden" />
+            <UploadIcon size={19} aria-hidden />
           </span>
         </div>
       </div>
@@ -173,7 +173,7 @@ function Post({
 }
 
 interface ActionProps {
-  Icon: typeof Heart;
+  Icon: typeof HeartIcon;
   children: ReactNode;
 }
 
