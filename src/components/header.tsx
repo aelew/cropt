@@ -112,7 +112,7 @@ export function Header() {
               <Link
                 key={id}
                 to={path}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-[359px]:size-10 max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9"
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg max-md:max-[359px]:size-10 md:h-9"
               >
                 <PlatformLogo
                   id={id}
