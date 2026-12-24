@@ -36,11 +36,16 @@ function SubscribeButton({ className = '' }: { className?: string }) {
 function Channel() {
   return (
     <div className="px-4 py-4 @2xl:px-8 @2xl:py-6">
-      <Picture className="aspect-[1284/207] rounded-[16px]" />
-      <div className="mt-4 flex gap-4 @max-xl:flex-col @xl:items-center">
-        <Avatar size={avatars.channel.size} />
-        <div className="min-w-0 pb-2 text-sm/5">
-          <p className="font-mock-display text-3xl/10 font-semibold @xl:text-4xl/[50px]">
+      <Picture className="aspect-[1284/207] rounded-lg @xl:rounded-[16px]" />
+      <div className="mt-4 grid grid-cols-[auto_1fr] items-center gap-x-3 pb-2 text-sm/5 @xl:gap-x-4">
+        <div className="@xl:hidden">
+          <Avatar size={avatars.channel.mobileSize} />
+        </div>
+        <div className="row-span-2 @max-xl:hidden">
+          <Avatar size={avatars.channel.size} />
+        </div>
+        <div className="min-w-0">
+          <p className="font-mock-display text-2xl/7 font-semibold @xl:text-4xl/[50px]">
             Your Channel
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2">
@@ -52,6 +57,8 @@ function Channel() {
               <SquarePlay size={12} aria-hidden /> 48
             </span>
           </p>
+        </div>
+        <div className="col-span-full @xl:col-start-2 @xl:col-end-3">
           <p className="text-mock-dim mt-3">
             Small buildings, slowly made{' '}
             <span className="text-mock-ink font-medium">...more</span>
@@ -62,7 +69,7 @@ function Channel() {
             </span>
             <span className="font-medium">and 2 more links</span>
           </p>
-          <SubscribeButton className="mt-3.5" />
+          <SubscribeButton className="mt-3.5 @max-xl:w-full @max-xl:justify-center" />
         </div>
       </div>
       <div className="border-mock-line text-mock-dim mt-1 flex h-12 gap-6 overflow-hidden border-b text-base/5.5 font-medium">

@@ -293,7 +293,7 @@ export const youtube = defineSpec({
     }
   },
   avatars: {
-    channel: { label: 'Channel', size: 160 },
+    channel: { label: 'Channel', size: 160, mobileSize: 72 },
     watch: { label: 'Watch page', size: 40 },
     home: { label: 'Home feed', size: 36 },
     comment: { label: 'Comment', size: 36 },

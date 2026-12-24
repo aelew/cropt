@@ -116,14 +116,14 @@ Navigation, homepage, export and prerendering pick it up from there.
 
 Sizes are CSS pixels on desktop web. Measurements come from live pages on 2026-12-22 and a signed-in Helium check on 2026-12-23. Unverified sizes are estimates.
 
-| Platform  | Measured                                                               | Not verified                                   |
-| --------- | ---------------------------------------------------------------------- | ---------------------------------------------- |
-| Instagram | Profile 150, inbox 56, post 32, comment 32                             | Mobile profile 77, chat header 44, message 28  |
-| Discord   | Full profile 120, popout 80, direct messages 32, your panel 32         | Message 40, member list 32, voice 24, reply 16 |
-| X         | Profile 134 (inside a 4 px ring), post 40, reply 40, quoted post 24    | Chat header 64, inbox 40                       |
-| LinkedIn  | Profile 152 (inside a 4 px ring), feed sidebar 76, post 48, comment 32 | Inbox 56, message 40                           |
-| TikTok    | Profile 172, comment 32, video 24, reply 24                            | Inbox 48, message 32                           |
-| YouTube   | Channel 160, watch page 40, home 36, comment 36, 24 px thumbnails      | Reply 24, live chat 24                         |
+| Platform  | Measured                                                                             | Not verified                                   |
+| --------- | ------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| Instagram | Profile 150, inbox 56, post 32, comment 32                                           | Mobile profile 77, chat header 44, message 28  |
+| Discord   | Full profile 120, popout 80, direct messages 32, your panel 32                       | Message 40, member list 32, voice 24, reply 16 |
+| X         | Profile 134 (inside a 4 px ring), post 40, reply 40, quoted post 24                  | Chat header 64, inbox 40                       |
+| LinkedIn  | Profile 152 (inside a 4 px ring), feed sidebar 76, post 48, comment 32               | Inbox 56, message 40                           |
+| TikTok    | Profile 172, comment 32, video 24, reply 24                                          | Inbox 48, message 32                           |
+| YouTube   | Channel 160 (72 on mobile web), watch page 40, home 36, comment 36, 24 px thumbnails | Reply 24, live chat 24                         |
 
 ## Where the mockup fonts and colors come from
 
