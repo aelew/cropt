@@ -104,6 +104,7 @@ function EditorPanel() {
       <div className="relative">
         <Cropper.Viewport
           wheel="zoom"
+          rotateGesture={false}
           className={cn(
             'cutting-mat relative w-full p-4 md:aspect-square',
             hasPhoto ? 'max-md:h-(--mat-height)' : 'max-md:h-60'

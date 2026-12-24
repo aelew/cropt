@@ -77,7 +77,7 @@ export function CropControls() {
           </div>
           <Cropper.Dial
             aria-label="Straighten"
-            className="mt-4 max-md:mt-0 max-md:h-11! max-md:min-w-0 max-md:flex-1"
+            className="mt-4 max-md:mt-0 max-md:h-8! max-md:min-w-0 max-md:flex-1"
           >
             <Cropper.DialTicks />
           </Cropper.Dial>
