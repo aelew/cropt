@@ -15,6 +15,7 @@ import { Route as StudioDiscordRouteImport } from './routes/_studio.discord'
 import { Route as StudioInstagramRouteImport } from './routes/_studio.instagram'
 import { Route as StudioLinkedinRouteImport } from './routes/_studio.linkedin'
 import { Route as StudioTiktokRouteImport } from './routes/_studio.tiktok'
+import { Route as StudioTwitterRouteImport } from './routes/_studio.twitter'
 import { Route as StudioXRouteImport } from './routes/_studio.x'
 import { Route as StudioYoutubeRouteImport } from './routes/_studio.youtube'
 
@@ -47,6 +48,11 @@ const StudioTiktokRoute = StudioTiktokRouteImport.update({
   path: '/tiktok',
   getParentRoute: () => StudioRoute,
 } as any)
+const StudioTwitterRoute = StudioTwitterRouteImport.update({
+  id: '/twitter',
+  path: '/twitter',
+  getParentRoute: () => StudioRoute,
+} as any)
 const StudioXRoute = StudioXRouteImport.update({
   id: '/x',
   path: '/x',
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/instagram': typeof StudioInstagramRoute
   '/linkedin': typeof StudioLinkedinRoute
   '/tiktok': typeof StudioTiktokRoute
+  '/twitter': typeof StudioTwitterRoute
   '/x': typeof StudioXRoute
   '/youtube': typeof StudioYoutubeRoute
 }
@@ -72,6 +79,7 @@ export interface FileRoutesByTo {
   '/instagram': typeof StudioInstagramRoute
   '/linkedin': typeof StudioLinkedinRoute
   '/tiktok': typeof StudioTiktokRoute
+  '/twitter': typeof StudioTwitterRoute
   '/x': typeof StudioXRoute
   '/youtube': typeof StudioYoutubeRoute
   '/': typeof StudioIndexRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   '/_studio/instagram': typeof StudioInstagramRoute
   '/_studio/linkedin': typeof StudioLinkedinRoute
   '/_studio/tiktok': typeof StudioTiktokRoute
+  '/_studio/twitter': typeof StudioTwitterRoute
   '/_studio/x': typeof StudioXRoute
   '/_studio/youtube': typeof StudioYoutubeRoute
   '/_studio/': typeof StudioIndexRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
     | '/instagram'
     | '/linkedin'
     | '/tiktok'
+    | '/twitter'
     | '/x'
     | '/youtube'
   fileRoutesByTo: FileRoutesByTo
@@ -103,6 +113,7 @@ export interface FileRouteTypes {
     | '/instagram'
     | '/linkedin'
     | '/tiktok'
+    | '/twitter'
     | '/x'
     | '/youtube'
     | '/'
@@ -113,6 +124,7 @@ export interface FileRouteTypes {
     | '/_studio/instagram'
     | '/_studio/linkedin'
     | '/_studio/tiktok'
+    | '/_studio/twitter'
     | '/_studio/x'
     | '/_studio/youtube'
     | '/_studio/'
@@ -166,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioTiktokRouteImport
       parentRoute: typeof StudioRoute
     }
+    '/_studio/twitter': {
+      id: '/_studio/twitter'
+      path: '/twitter'
+      fullPath: '/twitter'
+      preLoaderRoute: typeof StudioTwitterRouteImport
+      parentRoute: typeof StudioRoute
+    }
     '/_studio/x': {
       id: '/_studio/x'
       path: '/x'
@@ -188,6 +207,7 @@ interface StudioRouteChildren {
   StudioInstagramRoute: typeof StudioInstagramRoute
   StudioLinkedinRoute: typeof StudioLinkedinRoute
   StudioTiktokRoute: typeof StudioTiktokRoute
+  StudioTwitterRoute: typeof StudioTwitterRoute
   StudioXRoute: typeof StudioXRoute
   StudioYoutubeRoute: typeof StudioYoutubeRoute
   StudioIndexRoute: typeof StudioIndexRoute
@@ -198,6 +218,7 @@ const StudioRouteChildren: StudioRouteChildren = {
   StudioInstagramRoute: StudioInstagramRoute,
   StudioLinkedinRoute: StudioLinkedinRoute,
   StudioTiktokRoute: StudioTiktokRoute,
+  StudioTwitterRoute: StudioTwitterRoute,
   StudioXRoute: StudioXRoute,
   StudioYoutubeRoute: StudioYoutubeRoute,
   StudioIndexRoute: StudioIndexRoute,

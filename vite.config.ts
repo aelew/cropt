@@ -27,9 +27,10 @@ export default defineConfig(({ mode }) => {
         prerender: {
           enabled: true,
           crawlLinks: true,
+          filter: (page) => page.path !== '/x',
           failOnError: true,
 
-          // Cloudflare redirects /x to /x/ when page is x/index.html
+          // Cloudflare adds a trailing slash when serving a nested index.html
           autoSubfolderIndex: false
         },
 

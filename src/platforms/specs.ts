@@ -108,13 +108,13 @@ export const discord = defineSpec({
 });
 
 export const x = defineSpec({
-  id: 'x',
-  name: 'X',
-  path: '/x',
+  id: 'twitter',
+  name: 'X (Twitter)',
+  path: '/twitter',
   description:
-    'Preview your X profile picture on your profile, timeline, replies and messages at real size. Crop it here and export a 400 × 400 JPG.',
+    'Preview your X (Twitter) profile picture on your profile, timeline, replies and messages at real size. Crop it here and export a 400 × 400 JPG.',
   intro:
-    'On X your picture sits beside every post at 40 px. Quoted posts shrink it to 24 px, where only strong shapes survive.',
+    'On X (Twitter), your picture sits beside every post at 40 px. Quoted posts shrink it to 24 px, where only strong shapes survive.',
   font: "TwitterChirp, 'Mock Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
     light: {
@@ -155,7 +155,7 @@ export const x = defineSpec({
     size: 400,
     type: 'image/jpeg',
     guidance:
-      'X recommends 400 × 400 px and accepts JPG, PNG or GIF files under 2 MB. Personal accounts show the picture as a circle.'
+      'X (Twitter) recommends 400 × 400 px and accepts JPG, PNG or GIF files under 2 MB. Personal accounts show the picture as a circle.'
   }
 });
 

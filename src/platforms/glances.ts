@@ -14,7 +14,7 @@ type PlatformId = (typeof platforms)[number]['id'];
 export const glances: Record<PlatformId, ComponentType> = {
   instagram: InstagramGlance,
   discord: DiscordGlance,
-  x: XGlance,
+  twitter: XGlance,
   linkedin: LinkedinGlance,
   tiktok: TiktokGlance,
   youtube: YoutubeGlance

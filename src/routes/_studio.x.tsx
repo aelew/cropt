@@ -1,11 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router';
-
-import { platformHead } from '@/lib/meta';
-import { PlatformPage } from '@/platforms/platform-page';
-import { xViews } from '@/platforms/previews/x';
-import { x } from '@/platforms/specs';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_studio/x')({
-  head: () => platformHead(x),
-  component: () => <PlatformPage spec={x} views={xViews} />
+  beforeLoad: () => {
+    throw redirect({ to: '/twitter', statusCode: 301, replace: true });
+  }
 });
