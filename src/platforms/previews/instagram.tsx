@@ -1,6 +1,5 @@
 import {
   BookmarkIcon,
-  ClapperboardIcon,
   EllipsisIcon,
   Grid3x3Icon,
   HeartIcon,
@@ -93,7 +92,6 @@ function Profile() {
         <span className="border-mock-ink text-mock-ink grid h-full place-items-center border-b-2 px-5">
           <Grid3x3Icon size={24} aria-hidden />
         </span>
-        <ClapperboardIcon size={24} aria-hidden />
         <Repeat2Icon size={24} aria-hidden />
         <SquareUserIcon size={24} aria-hidden />
       </div>
