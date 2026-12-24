@@ -8,8 +8,7 @@ export const instagram = defineSpec({
   path: '/instagram',
   description:
     'Preview your Instagram profile picture on your profile, posts, comments and messages at real size. Crop it here and export a 1080 × 1080 JPG.',
-  intro:
-    'Instagram shows your picture at 150 px on your desktop profile, 32 px beside posts and comments, and 28 px in messages.',
+  intro: 'See your photo in posts and comments.',
   font: "-apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
     light: {
@@ -48,8 +47,7 @@ export const instagram = defineSpec({
   upload: {
     size: 1080,
     type: 'image/jpeg',
-    guidance:
-      'Upload a square of at least 320 × 320 px. A 1080 × 1080 px file leaves room for sharp screens. Instagram masks it to a circle, so keep anything important out of the corners.'
+    guidance: 'A square photo at least 320 × 320 px.'
   }
 });
 
@@ -59,8 +57,7 @@ export const discord = defineSpec({
   path: '/discord',
   description:
     'Preview your Discord avatar in profiles, server chat, direct messages and voice channels at real size. Crop it here and export a 1024 × 1024 PNG.',
-  intro:
-    'Discord places a status badge over the lower right of your avatar, and shrinks it to 16 px when someone replies to you.',
+  intro: 'See your photo in chat and calls.',
   font: "'gg sans', 'Mock Schibsted Grotesk', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
   colors: {
     light: {
@@ -102,8 +99,7 @@ export const discord = defineSpec({
   upload: {
     size: 1024,
     type: 'image/png',
-    guidance:
-      'Upload a square of at least 128 × 128 px. PNG keeps a transparent background, which then shows the page color behind it. Discord masks the square to a circle.'
+    guidance: 'A square PNG at least 128 × 128 px.'
   }
 });
 
@@ -113,8 +109,7 @@ export const x = defineSpec({
   path: '/twitter',
   description:
     'Preview your X (Twitter) profile picture on your profile, timeline, replies and messages at real size. Crop it here and export a 400 × 400 JPG.',
-  intro:
-    'On X (Twitter), your picture sits beside every post at 40 px. Quoted posts shrink it to 24 px, where only strong shapes survive.',
+  intro: 'See your photo in posts and replies.',
   font: "TwitterChirp, 'Mock Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
     light: {
@@ -154,8 +149,7 @@ export const x = defineSpec({
   upload: {
     size: 400,
     type: 'image/jpeg',
-    guidance:
-      'X (Twitter) recommends 400 × 400 px and accepts JPG, PNG or GIF files under 2 MB. Personal accounts show the picture as a circle.'
+    guidance: '400 × 400 JPG or PNG under 2 MB.'
   }
 });
 
@@ -165,8 +159,7 @@ export const linkedin = defineSpec({
   path: '/linkedin',
   description:
     'Preview your LinkedIn profile photo on your profile, feed posts, comments and messages at real size. Crop it here and export an 800 × 800 JPG.',
-  intro:
-    'LinkedIn shows your photo at 152 px on your profile, 48 px in the feed and 56 px in messages.',
+  intro: 'See your photo in the feed and inbox.',
   font: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
     light: {
@@ -203,8 +196,7 @@ export const linkedin = defineSpec({
   upload: {
     size: 800,
     type: 'image/jpeg',
-    guidance:
-      'LinkedIn accepts JPG or PNG files up to 8 MB, from 400 × 400 px to 7680 × 4320 px. It shows the photo as a circle.'
+    guidance: '800 × 800 JPG or PNG up to 8 MB.'
   }
 });
 
@@ -214,8 +206,7 @@ export const tiktok = defineSpec({
   path: '/tiktok',
   description:
     'Preview your TikTok profile picture on your profile, on videos, in comments and in messages at real size. Crop it here and export a 720 × 720 JPG.',
-  intro:
-    'TikTok shows your picture at 172 px on your profile, 32 px in comments and 24 px on videos and in replies.',
+  intro: 'See your photo on videos and in replies.',
   font: "'Mock TikTok Sans', Arial, Tahoma, sans-serif",
   colors: {
     light: {
@@ -253,8 +244,7 @@ export const tiktok = defineSpec({
   upload: {
     size: 720,
     type: 'image/jpeg',
-    guidance:
-      'Upload a square of at least 200 × 200 px. A 720 × 720 px file stays sharp on the profile page. TikTok masks it to a circle.'
+    guidance: 'A square photo at least 200 × 200 px.'
   }
 });
 
@@ -264,8 +254,7 @@ export const youtube = defineSpec({
   path: '/youtube',
   description:
     'Preview your YouTube channel picture on your channel, home feed, watch page, comments and live chat at real size. Crop it here and export an 800 × 800 JPG.',
-  intro:
-    'Viewers see your channel picture at 36 px under every thumbnail, and at 24 px in replies and live chat.',
+  intro: 'See your photo in comments and live chat.',
   font: "'Mock Roboto', Arial, sans-serif",
   displayFont: "'YouTube Marquee', 'Mock Roboto', Arial, sans-serif",
   colors: {
@@ -303,8 +292,7 @@ export const youtube = defineSpec({
   upload: {
     size: 800,
     type: 'image/jpeg',
-    guidance:
-      'YouTube accepts JPG, PNG, BMP or still GIF files up to 15 MB. An 800 × 800 px square stays sharp at every size, and YouTube masks it to a circle.'
+    guidance: '800 × 800 JPG or PNG up to 15 MB.'
   }
 });
 
