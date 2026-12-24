@@ -1,3 +1,4 @@
+import { useMediaQuery } from '@base-ui/react/unstable-use-media-query';
 import { useRouter } from '@tanstack/react-router';
 import * as Cropper from '@zriz/react/cropper';
 import {
@@ -7,13 +8,20 @@ import {
   ImageIcon,
   ImageUpIcon
 } from 'lucide-react';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Avatar } from '@/components/avatar';
 import { CropMarks } from '@/components/crop-marks';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger
+} from '@/components/ui/drawer';
 import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/lib/utils';
@@ -26,128 +34,138 @@ import { usePlatformExport } from './use-platform-export';
 const SAMPLE_PHOTO = '/sample-portrait.jpg';
 
 export function Editor() {
-  const panelId = useId();
+  const isMobile = useMediaQuery('(width < 48rem)', {});
+  const { hasPhoto } = useStudio();
+
+  if (hasPhoto && isMobile) {
+    return <MobileEditor />;
+  }
+
+  return (
+    <section
+      aria-label="Photo editor"
+      className="bg-card overflow-hidden rounded-xl border max-md:mb-8"
+    >
+      <EditorPanel />
+    </section>
+  );
+}
+
+function MobileEditor() {
   const router = useRouter();
-  const { hasPhoto, isLoading, isDraggingFile, error } = useStudio();
   const [isOpen, setIsOpen] = useState(true);
+  const platformExport = usePlatformExport();
 
   // scroll past the intro so the preview fits above the dock
   useEffect(() => {
-    if (!hasPhoto) {
-      return;
-    }
-
     function showPreview() {
-      if (window.matchMedia('(width < 48rem)').matches) {
-        document.getElementById('previews')?.scrollIntoView();
-      }
+      document.getElementById('previews')?.scrollIntoView();
     }
 
     showPreview();
 
     return router.subscribe('onRendered', showPreview);
-  }, [hasPhoto, router]);
+  }, [router]);
 
   return (
-    <section
-      aria-label="Photo editor"
-      data-dock-open={(hasPhoto && isOpen) || undefined}
-      className={cn(
-        'bg-card overflow-hidden rounded-xl border',
-        !hasPhoto && 'max-md:mb-8',
-        hasPhoto &&
-          'max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:rounded-b-none max-md:border-x-0 max-md:border-b-0 max-md:shadow-[0_-4px_16px_rgb(0_0_0/0.08)] dark:max-md:shadow-none'
-      )}
+    <Drawer
+      open={isOpen}
+      onOpenChange={setIsOpen}
+      modal={false}
+      disablePointerDismissal
+      showSwipeHandle
     >
-      {/* clip the closed panel to preserve the crop area dimensions */}
       <div
-        id={panelId}
-        className={cn(
-          'grid grid-rows-[1fr]',
-          hasPhoto && !isOpen && 'max-md:invisible max-md:grid-rows-[0fr]'
-        )}
+        data-dock-open={isOpen || undefined}
+        hidden={isOpen}
+        className="bg-card fixed inset-x-0 bottom-0 z-30 rounded-t-xl border-t"
       >
-        <div className="min-h-0 overflow-hidden">
-          <div className="relative">
-            <Cropper.Viewport
-              wheel="zoom"
-              className={cn(
-                'cutting-mat relative w-full p-4 md:aspect-square',
-                hasPhoto ? 'max-md:h-(--mat-height)' : 'max-md:h-60'
-              )}
-            >
-              <Cropper.Image alt="" />
-              <Cropper.Mask className={cn(!hasPhoto && 'invisible')} />
-              <Cropper.Area aria-label="Crop area">
-                <Cropper.Grid />
-              </Cropper.Area>
-              {!hasPhoto && <EmptyMat />}
-            </Cropper.Viewport>
-            {hasPhoto && (
-              <PhotoPicker
-                variant="secondary"
-                size="sm"
-                className="absolute top-3 right-3 max-md:h-11"
-              >
-                <ImageIcon
-                  aria-hidden
-                  strokeWidth={1.5}
-                  className="md:hidden"
-                />
-                <span className="max-md:sr-only">Replace photo</span>
-              </PhotoPicker>
-            )}
-            {isDraggingFile && (
-              <div className="border-primary pointer-events-none absolute inset-0 grid place-items-center border-4">
-                <Badge>Drop to use this photo</Badge>
-              </div>
-            )}
-          </div>
-
-          {error && (
-            <div className="p-3 md:p-4">
-              <Alert variant="destructive">
-                <CircleAlertIcon />
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            </div>
-          )}
-
-          {hasPhoto && (
-            <div
-              inert={isLoading}
-              className="flex flex-col gap-4 px-4 pt-2 transition-opacity inert:opacity-40 max-md:gap-2 md:pt-3 md:pb-4"
-            >
-              <CropControls />
-              <Separator className="max-md:hidden" />
-              <ExportPanel />
-            </div>
-          )}
+        <DockBar platformExport={platformExport} isOpen={false} />
+      </div>
+      <DrawerContent className="photo-editor" initialFocus={false}>
+        <DrawerTitle className="sr-only">Photo editor</DrawerTitle>
+        <div
+          data-base-ui-swipe-ignore=""
+          className="overflow-y-auto overscroll-contain"
+        >
+          <EditorPanel />
         </div>
+        <DockBar platformExport={platformExport} isOpen />
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+function EditorPanel() {
+  const { hasPhoto, isLoading, isDraggingFile, error } = useStudio();
+
+  return (
+    <>
+      <div className="relative">
+        <Cropper.Viewport
+          wheel="zoom"
+          className={cn(
+            'cutting-mat relative w-full p-4 md:aspect-square',
+            hasPhoto ? 'max-md:h-(--mat-height)' : 'max-md:h-60'
+          )}
+        >
+          <Cropper.Image alt="" />
+          <Cropper.Mask className={cn(!hasPhoto && 'invisible')} />
+          <Cropper.Area aria-label="Crop area">
+            <Cropper.Grid />
+          </Cropper.Area>
+          {!hasPhoto && <EmptyMat />}
+        </Cropper.Viewport>
+        {hasPhoto && (
+          <PhotoPicker
+            variant="secondary"
+            size="sm"
+            className="absolute top-3 right-3 max-md:h-11"
+          >
+            <ImageIcon aria-hidden strokeWidth={1.5} className="md:hidden" />
+            <span className="max-md:sr-only">Replace photo</span>
+          </PhotoPicker>
+        )}
+        {isDraggingFile && (
+          <div className="border-primary pointer-events-none absolute inset-0 grid place-items-center border-4">
+            <Badge>Drop to use this photo</Badge>
+          </div>
+        )}
       </div>
 
-      {hasPhoto && (
-        <DockBar
-          panelId={panelId}
-          isOpen={isOpen}
-          onToggle={() => setIsOpen((open) => !open)}
-        />
+      {error && (
+        <div className="p-3 md:p-4">
+          <Alert variant="destructive">
+            <CircleAlertIcon />
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        </div>
       )}
-    </section>
+
+      {hasPhoto && (
+        <div
+          inert={isLoading}
+          className="flex flex-col gap-4 px-4 pt-2 transition-opacity inert:opacity-40 max-md:gap-2 md:pt-3 md:pb-4"
+        >
+          <CropControls />
+          <Separator className="max-md:hidden" />
+          <ExportPanel />
+        </div>
+      )}
+    </>
   );
 }
 
 interface DockBarProps {
-  panelId: string;
+  platformExport: ReturnType<typeof usePlatformExport>;
   isOpen: boolean;
-  onToggle: () => void;
 }
 
-function DockBar({ panelId, isOpen, onToggle }: DockBarProps) {
-  const platformExport = usePlatformExport();
+function DockBar({ platformExport, isOpen }: DockBarProps) {
+  const Toggle = isOpen ? DrawerClose : DrawerTrigger;
 
   return (
-    <div className="px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+    <div className="shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       {platformExport.hasFailed && (
         <div className="pb-3">
           <ExportError />
@@ -157,20 +175,14 @@ function DockBar({ panelId, isOpen, onToggle }: DockBarProps) {
         <div className="max-[359px]:hidden">
           <Avatar size={44} />
         </div>
-        <Button
-          variant="outline"
-          aria-expanded={isOpen}
-          aria-controls={panelId}
-          onClick={onToggle}
-          className="h-11 px-3"
-        >
+        <Toggle render={<Button variant="outline" className="h-11 px-3" />}>
           {isOpen ? (
             <ChevronDownIcon data-icon="inline-start" />
           ) : (
             <CropIcon data-icon="inline-start" />
           )}
           {isOpen ? 'Hide' : 'Crop'}
-        </Button>
+        </Toggle>
         <ExportButton {...platformExport} className="h-11 min-w-0 flex-1" />
       </div>
     </div>

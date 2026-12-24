@@ -18,7 +18,7 @@ function StudioLayout() {
     <StudioProvider>
       <div className="mx-auto max-w-6xl">
         <Header />
-        <main className="px-4 pb-24 [--mat-height:27svh] max-md:has-[[data-dock-open]]:pb-[calc(var(--mat-height)+18rem+env(safe-area-inset-bottom))] md:px-7 md:pb-20">
+        <main className="px-4 pb-24 max-md:has-[[data-dock-open]]:pb-[calc(var(--mat-height)+18rem+env(safe-area-inset-bottom))] md:px-7 md:pb-20">
           {platform ? (
             <PageIntro
               platformId={platform.id}

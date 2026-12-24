@@ -118,7 +118,9 @@
 }
 
 @layer components {
-  [data-zriz-item='root'] {
+  [data-zriz-item='root'],
+  .photo-editor {
+    --mat-height: 27svh;
     --zriz-accent: var(--ring);
     --zriz-line: var(--foreground);
     --zriz-tick: var(--muted-foreground);
