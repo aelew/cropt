@@ -1,6 +1,6 @@
 import { Link, useLocation } from '@tanstack/react-router';
 import { ShieldCheckIcon } from 'lucide-react';
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { PlatformLogo } from '@/components/platform-logo';
 import { PHONE_QUERY } from '@/lib/media';
@@ -12,7 +12,20 @@ export function Header() {
   const highlightRef = useRef<HTMLSpanElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  const [isLogoVisible, setIsLogoVisible] = useState(true);
   const pathname = useLocation({ select: (location) => location.pathname });
+
+  useEffect(() => {
+    if (!logoRef.current) return;
+
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsLogoVisible(entry.isIntersecting)
+    );
+
+    observer.observe(logoRef.current);
+
+    return () => observer.disconnect();
+  }, []);
 
   useLayoutEffect(() => {
     const highlight = highlightRef.current;
@@ -68,18 +81,21 @@ export function Header() {
             activeOptions={{ exact: true }}
             className="focus-visible:ring-ring flex h-full items-center gap-2 rounded-md transition-opacity duration-200 outline-none hover:opacity-85 focus-visible:ring-2 md:h-9"
           >
-            <svg aria-hidden width={28} height={28} viewBox="0 0 32 32">
-              <path
-                fill="currentColor"
-                d="M5 3h13a4 4 0 0 1 4 4v2a13 13 0 0 0-13 13H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"
-              />
-              <circle cx="22" cy="22" r="9" fill="#3b82f6" />
-            </svg>
+            <LogoMark size={28} />
             <span className="headline-sm text-lg">{APP_NAME}</span>
           </Link>
           <DeviceNote className="md:hidden" />
         </div>
         <div className="max-md:header-fade max-md:sticky max-md:top-0 max-md:z-20 max-md:[--fade-overhang:1.25rem] md:contents">
+          {/* replace the logo once it scrolls out of view on phones */}
+          <Link
+            to="/"
+            aria-label={`${APP_NAME} home`}
+            inert={isLogoVisible}
+            className="focus-visible:ring-ring absolute inset-y-0 left-0 z-10 flex items-center rounded-md px-2 transition-opacity duration-200 outline-none focus-visible:ring-2 focus-visible:ring-inset inert:opacity-0 md:hidden"
+          >
+            <LogoMark size={24} />
+          </Link>
           <nav
             ref={navRef}
             aria-label="Platforms"
@@ -96,7 +112,7 @@ export function Header() {
               <Link
                 key={id}
                 to={path}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9"
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-[359px]:size-10 max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9"
               >
                 <PlatformLogo
                   id={id}
@@ -110,6 +126,22 @@ export function Header() {
         <DeviceNote className="max-lg:hidden" />
       </div>
     </header>
+  );
+}
+
+interface LogoMarkProps {
+  size: number;
+}
+
+function LogoMark({ size }: LogoMarkProps) {
+  return (
+    <svg aria-hidden width={size} height={size} viewBox="0 0 32 32">
+      <path
+        fill="currentColor"
+        d="M5 3h13a4 4 0 0 1 4 4v2a13 13 0 0 0-13 13H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"
+      />
+      <circle cx="22" cy="22" r="9" fill="#3b82f6" />
+    </svg>
   );
 }
 
