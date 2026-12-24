@@ -8,6 +8,7 @@ import { platforms } from '@/platforms/specs';
 
 /** On phones only the platform row sticks, which `contents` allows by removing the header box. */
 export function Header() {
+  const logoRef = useRef<HTMLAnchorElement>(null);
   const previousHighlight = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const pathname = useLocation({ select: (location) => location.pathname });
@@ -38,29 +39,37 @@ export function Header() {
       return;
     }
 
-    if (!previous) {
-      const fade = highlight.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 200,
-        easing: 'ease-out'
-      });
+    const origin = previous ?? logoRef.current;
+    if (!origin) return;
 
-      return () => fade.cancel();
-    }
-
-    const from = previous.getBoundingClientRect();
+    const from = origin.getBoundingClientRect();
     const to = highlight.getBoundingClientRect();
+    const offsetY = from.top - to.top + (from.height - to.height) / 2;
+
+    // Let the highlight cross from the logo row when the phone nav fits.
+    const unclippedNav =
+      !previous && nav && nav.scrollWidth <= nav.clientWidth ? nav : null;
+    if (unclippedNav) unclippedNav.style.overflow = 'visible';
 
     const animation = highlight.animate(
       [
         {
-          transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scaleX(${from.width / to.width})`
+          opacity: previous ? 1 : 0,
+          transform: `translate(${from.left - to.left}px, ${offsetY}px) scaleX(${from.width / to.width})`
         },
-        { transform: 'none' }
+        { opacity: 1, transform: 'none' }
       ],
       { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
     );
 
-    return () => animation.cancel();
+    const restoreOverflow = () =>
+      unclippedNav?.style.removeProperty('overflow');
+    animation.onfinish = restoreOverflow;
+
+    return () => {
+      animation.cancel();
+      restoreOverflow();
+    };
   }, [pathname]);
 
   return (
@@ -68,6 +77,7 @@ export function Header() {
       <div className="mx-auto flex items-center max-md:contents md:h-16 md:gap-6 md:px-7 lg:gap-8">
         <div className="flex h-14 items-center justify-between px-4 md:h-full md:px-0">
           <Link
+            ref={logoRef}
             to="/"
             activeOptions={{ exact: true }}
             className="focus-visible:ring-ring flex h-full items-center gap-2 rounded-md transition-opacity duration-200 outline-none hover:opacity-85 focus-visible:ring-2 md:h-9"
