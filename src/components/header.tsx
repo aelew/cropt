@@ -39,37 +39,23 @@ export function Header() {
       return;
     }
 
-    const origin = previous ?? logoRef.current;
-    if (!origin) return;
-
-    const from = origin.getBoundingClientRect();
     const to = highlight.getBoundingClientRect();
-    const offsetY = from.top - to.top + (from.height - to.height) / 2;
-
-    // let the highlight cross from the logo row if the nav can show every item
-    const unclippedNav =
-      !previous && nav && nav.scrollWidth <= nav.clientWidth ? nav : null;
-    if (unclippedNav) unclippedNav.style.overflow = 'visible';
+    const mobile = window.matchMedia('(width < 48rem)').matches;
+    const origin = previous ?? (mobile ? null : logoRef.current);
+    const from = origin?.getBoundingClientRect();
+    const start = from
+      ? `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`
+      : `translateX(${-to.right}px)`;
 
     const animation = highlight.animate(
       [
-        {
-          opacity: previous ? 1 : 0,
-          transform: `translate(${from.left - to.left}px, ${offsetY}px) scaleX(${from.width / to.width})`
-        },
+        { opacity: previous ? 1 : 0, transform: start },
         { opacity: 1, transform: 'none' }
       ],
       { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
     );
 
-    const restoreOverflow = () =>
-      unclippedNav?.style.removeProperty('overflow');
-    animation.onfinish = restoreOverflow;
-
-    return () => {
-      animation.cancel();
-      restoreOverflow();
-    };
+    return () => animation.cancel();
   }, [pathname]);
 
   return (
