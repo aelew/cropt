@@ -2,6 +2,7 @@ import { Link, useLocation } from '@tanstack/react-router';
 import { LockIcon } from 'lucide-react';
 import { useLayoutEffect, useRef } from 'react';
 
+import { PlatformLogo } from '@/components/platform-logo';
 import { APP_NAME } from '@/lib/meta';
 import { platforms } from '@/platforms/specs';
 
@@ -80,15 +81,19 @@ export function Header() {
           <nav
             ref={navRef}
             aria-label="Platforms"
-            className="flex min-w-0 [scrollbar-width:none] max-md:justify-between max-md:overflow-x-auto max-md:px-2 md:h-full md:flex-1 md:items-center"
+            className="flex min-w-0 [scrollbar-width:none] max-md:justify-center-safe max-md:overflow-x-auto max-md:px-2 md:h-full md:flex-1 md:items-center"
           >
             {platforms.map(({ id, name, path }) => (
               <Link
                 key={id}
                 to={path}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted relative isolate flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:h-12 max-md:justify-center max-md:rounded-lg md:h-9"
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted relative isolate flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9"
               >
-                {name}
+                <PlatformLogo
+                  id={id}
+                  className="size-6 shrink-0 transition-transform max-md:group-active:scale-90 md:size-4"
+                />
+                <span className="max-md:sr-only">{name}</span>
                 <span
                   aria-hidden
                   data-highlight

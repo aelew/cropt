@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, useLocation } from '@tanstack/react-router';
 
 import { Header } from '@/components/header';
+import { PlatformLogo } from '@/components/platform-logo';
 import { Editor } from '@/features/studio/editor';
 import { StudioProvider } from '@/features/studio/studio-provider';
 import { platforms } from '@/platforms/specs';
@@ -20,6 +21,7 @@ function StudioLayout() {
         <main className="px-4 pb-24 [--mat-height:27svh] max-md:has-[[data-dock-open]]:pb-[calc(var(--mat-height)+18rem+env(safe-area-inset-bottom))] md:px-7 md:pb-20">
           {platform ? (
             <PageIntro
+              platformId={platform.id}
               title={`${platform.name} profile picture preview`}
               text={platform.intro}
             />
@@ -45,15 +47,22 @@ function StudioLayout() {
 }
 
 interface PageIntroProps {
+  platformId?: (typeof platforms)[number]['id'];
   title: string;
   text: string;
 }
 
-function PageIntro({ title, text }: PageIntroProps) {
+function PageIntro({ platformId, title, text }: PageIntroProps) {
   return (
     <div className="flex items-center justify-between gap-8 pt-8 pb-5 md:pt-16 md:pb-7">
       <div>
         <h1 className="headline text-2xl leading-tight text-balance md:text-[1.875rem]">
+          {platformId && (
+            <PlatformLogo
+              id={platformId}
+              className="mr-2 inline-block size-[0.95em] align-[-0.1em] md:mr-2.5"
+            />
+          )}
           {title}
         </h1>
         <p className="text-muted-foreground mt-1.5 max-w-3xl text-sm text-pretty">
