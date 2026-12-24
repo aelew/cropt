@@ -3,6 +3,7 @@ import { ChevronRightIcon } from 'lucide-react';
 import type { CSSProperties } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { PlatformLogo } from '@/components/platform-logo';
 import { pageHead } from '@/lib/meta';
 import { cn } from '@/lib/utils';
 import { DimensionLine } from '@/platforms/dimension-line';
@@ -57,7 +58,8 @@ function Home() {
               className="group focus-visible:ring-ring min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
             >
               <div className="flex items-center justify-between pb-2">
-                <h3 className="text-sm font-medium tracking-tight">
+                <h3 className="flex items-center gap-2 text-sm font-medium tracking-tight">
+                  <PlatformLogo id={spec.id} className="size-4 shrink-0" />
                   {spec.name}
                 </h3>
                 <span className="text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground flex items-center gap-1 font-mono text-xs tabular-nums transition-colors">
