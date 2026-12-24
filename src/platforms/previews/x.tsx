@@ -155,7 +155,7 @@ function Post({
           />
         </div>
         {children}
-        <div className="text-mock-dim mt-3 flex justify-between text-[13px]/4">
+        <div className="text-mock-dim mt-3 flex items-center justify-between text-[13px]/4">
           <Action Icon={MessageCircle}>{replies}</Action>
           <Action Icon={Repeat2}>{reposts}</Action>
           <Action Icon={Heart}>{likes}</Action>
@@ -181,7 +181,7 @@ function Action({ Icon, children }: ActionProps) {
   return (
     <span className="flex items-center gap-1">
       <Icon size={19} aria-hidden />
-      {children}
+      <span className="[text-box:trim-both_cap_alphabetic]">{children}</span>
     </span>
   );
 }
