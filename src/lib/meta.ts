@@ -1,6 +1,7 @@
 import type { PlatformSpec } from '@/platforms/types';
 
 export const APP_NAME = 'cropt';
+export const REPO_URL = 'https://github.com/aelew/cropt';
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/$/, '');
 

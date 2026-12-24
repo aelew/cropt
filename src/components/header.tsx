@@ -2,8 +2,10 @@ import { Link, useLocation } from '@tanstack/react-router';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { PlatformLogo } from '@/components/platform-logo';
+import { buttonVariants } from '@/components/ui/button';
 import { PHONE_QUERY } from '@/lib/media';
-import { APP_NAME } from '@/lib/meta';
+import { APP_NAME, REPO_URL } from '@/lib/meta';
+import { cn } from '@/lib/utils';
 import { platforms } from '@/platforms/specs';
 
 // on phones, display: contents lets only the platform row stick
@@ -70,7 +72,7 @@ export function Header() {
 
   return (
     <header className="md:header-fade max-md:contents md:sticky md:top-0 md:z-20">
-      <div className="mx-auto flex items-center max-md:contents md:h-16 md:gap-6 md:px-7 lg:gap-8">
+      <div className="mx-auto flex items-center max-md:contents md:h-16 md:gap-4 md:px-7 lg:gap-6">
         <div className="flex h-14 items-center justify-between px-4 md:h-full md:px-0">
           <Link
             ref={logoRef}
@@ -81,6 +83,7 @@ export function Header() {
             <LogoMark size={28} />
             <span className="headline-sm text-lg">{APP_NAME}</span>
           </Link>
+          <GitHubLink className="md:hidden" />
         </div>
         <div className="max-md:header-fade max-md:sticky max-md:top-0 max-md:z-20 max-md:[--fade-overhang:1.25rem] md:contents">
           <Link
@@ -107,7 +110,7 @@ export function Header() {
               <Link
                 key={id}
                 to={path}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg max-md:max-[359px]:size-10 md:h-9"
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg max-md:max-[359px]:size-10 md:h-9 md:max-lg:gap-1 md:max-lg:px-1.5"
               >
                 <PlatformLogo
                   id={id}
@@ -118,6 +121,7 @@ export function Header() {
             ))}
           </nav>
         </div>
+        <GitHubLink className="max-md:hidden" />
       </div>
     </header>
   );
@@ -180,4 +184,40 @@ function moveInstantly(highlight: HTMLElement, position: HighlightPosition) {
   // force a reflow so the browser commits this position before transitions return
   highlight.getBoundingClientRect();
   highlight.style.transition = '';
+}
+
+interface GitHubLinkProps {
+  className: string;
+}
+
+function GitHubLink({ className }: GitHubLinkProps) {
+  return (
+    // new tab keeps photo and crop, which live only in memory
+    <a
+      href={REPO_URL}
+      target="_blank"
+      rel="noreferrer"
+      className={buttonVariants({
+        variant: 'outline',
+        size: 'sm',
+        className: cn(
+          'relative gap-1.5 max-md:after:absolute max-md:after:-inset-2',
+          className
+        )
+      })}
+    >
+      <GitHubMark />
+      <span className="md:max-lg:sr-only">
+        Star<span className="sr-only"> on GitHub</span>
+      </span>
+    </a>
+  );
+}
+
+function GitHubMark() {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" fill="currentColor">
+      <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+    </svg>
+  );
 }
