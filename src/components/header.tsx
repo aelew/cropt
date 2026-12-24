@@ -126,7 +126,7 @@ interface DeviceNoteProps {
 function DeviceNote({ className }: DeviceNoteProps) {
   return (
     <p
-      className={`text-muted-foreground flex items-center gap-2 text-xs ${className}`}
+      className={`text-muted-foreground flex items-center gap-1 text-xs ${className}`}
     >
       <ShieldCheckIcon strokeWidth={1.5} aria-hidden className="size-4" />
       Photos processed on-device
