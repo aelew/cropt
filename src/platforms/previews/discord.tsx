@@ -63,7 +63,7 @@ function getPresenceInset(size: number) {
 
 function Profile() {
   return (
-    <div className="flex flex-wrap items-start justify-center gap-6 px-4 py-6 @2xl:py-10">
+    <div className="flex flex-wrap items-start justify-center gap-x-4 gap-y-6 px-4 py-6 @2xl:py-10">
       <ProfileCard>
         <p className="bg-mock-fill text-mock-dim mt-4 flex items-center rounded-lg px-3 py-2.5 text-sm">
           Message @colevenn
