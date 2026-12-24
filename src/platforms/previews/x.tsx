@@ -15,6 +15,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { DisplayName, FirstName, Username } from '../identity';
 import { Name, Picture, Stranger } from '../mock';
 import { x } from '../specs';
 import type { PreviewView } from '../types';
@@ -61,8 +62,12 @@ function Profile() {
         </div>
       </div>
       <div className="px-4 pt-4">
-        <Name className="mb-0.5 block text-xl/6 font-extrabold">Cole Venn</Name>
-        <span className="text-mock-dim">@colevenn</span>
+        <Name className="mb-0.5 block text-xl/6 font-extrabold">
+          <DisplayName />
+        </Name>
+        <span className="text-mock-dim">
+          @<Username />
+        </span>
         <p className="mt-3">
           building <span className="text-mock-link">@slopnet</span>. prev in
           stealth for 11 days
@@ -115,8 +120,8 @@ function RoundButton({ className, children }: RoundButtonProps) {
 
 interface PostProps {
   avatar: ReactNode;
-  name?: string;
-  handle?: string;
+  name?: ReactNode;
+  handle?: ReactNode;
   time: string;
   // order matches the action row: replies, reposts, likes, views
   counts: [string, string, string, string];
@@ -126,8 +131,12 @@ interface PostProps {
 
 function Post({
   avatar,
-  name = 'Cole Venn',
-  handle = '@colevenn',
+  name = <DisplayName />,
+  handle = (
+    <>
+      @<Username />
+    </>
+  ),
   time,
   counts,
   isThreaded,
@@ -210,12 +219,18 @@ function QuotePost() {
       time="1h"
       counts={['3', '1', '42', '1.8K']}
     >
-      <p>Cole that was me paying you back for matcha</p>
+      <p>
+        <FirstName /> that was me paying you back for matcha
+      </p>
       <div className={`${embedBorder} mt-3 p-3`}>
         <p className="flex items-center gap-1">
           <Avatar size={avatars.quote.size} />
-          <Name className="shrink-0 font-bold">Cole Venn</Name>
-          <span className="text-mock-dim truncate">@colevenn · 2h</span>
+          <Name className="truncate font-bold">
+            <DisplayName />
+          </Name>
+          <span className="text-mock-dim truncate">
+            @<Username /> · 2h
+          </span>
         </p>
         <p className="mt-1">{POST_TEXT}</p>
       </div>
@@ -296,12 +311,16 @@ function Messages() {
   const { inbox, chatIntro } = avatars;
 
   return (
-    <div className="grid text-[15px]/5 @2xl:grid-cols-[19rem_1fr]">
+    <div className="grid grid-cols-1 text-[15px]/5 @2xl:grid-cols-[19rem_1fr]">
       <div className="border-mock-line @2xl:border-r">
         <p className="px-4 py-4 text-xl/6 font-bold">Chat</p>
         <div className="bg-mock-fill flex gap-2 px-4 py-3">
           <Avatar size={inbox.size} />
-          <Thread name="Cole Venn" text="just sent the docsend" time="3m" />
+          <Thread
+            name={<DisplayName />}
+            text="just sent the docsend"
+            time="3m"
+          />
         </div>
         {threads.map(({ tone, ...thread }) => (
           <div key={thread.name} className="flex gap-2 px-4 py-3">
@@ -313,8 +332,12 @@ function Messages() {
       <div className="border-mock-line flex flex-col px-4 py-5 @max-2xl:border-t">
         <div className="flex flex-col items-center pb-8 text-center">
           <Avatar size={chatIntro.size} />
-          <Name className="mt-2 font-bold">Cole Venn</Name>
-          <span className="text-mock-dim">@colevenn</span>
+          <Name className="mt-2 font-bold">
+            <DisplayName />
+          </Name>
+          <span className="text-mock-dim">
+            @<Username />
+          </span>
           <span className="text-mock-dim mt-2 text-[13px]/4">
             Joined March 2016 · 612 Followers
           </span>
@@ -334,7 +357,7 @@ function Messages() {
 }
 
 interface ThreadProps {
-  name: string;
+  name: ReactNode;
   text: string;
   time: string;
 }

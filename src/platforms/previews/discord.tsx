@@ -13,11 +13,21 @@ import type { LucideIcon } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import {
+  DisplayName,
+  FirstName,
+  SAMPLE_FIRST_NAME,
+  Username
+} from '../identity';
 import { Meta, Name, Stranger } from '../mock';
 import { discord } from '../specs';
 import type { PreviewView } from '../types';
 
 const { avatars } = discord;
+
+function Nickname() {
+  return <DisplayName sample={SAMPLE_FIRST_NAME.toLowerCase()} />;
+}
 
 interface PresenceProps {
   size: number;
@@ -66,8 +76,10 @@ function Profile() {
     <div className="flex flex-wrap items-start justify-center gap-x-4 gap-y-6 px-4 py-6 @2xl:py-10">
       <ProfileCard>
         <p className="bg-mock-fill text-mock-dim mt-4 flex items-center rounded-lg px-3 py-2.5 text-sm">
-          Message @colevenn
-          <SmileIcon size={20} aria-hidden className="ml-auto" />
+          <span className="min-w-0 truncate">
+            Message @<Username />
+          </span>
+          <SmileIcon size={20} aria-hidden className="ml-auto shrink-0" />
         </p>
       </ProfileCard>
       <ProfileCard isFull>
@@ -120,9 +132,11 @@ function ProfileCard({ isFull, children }: ProfileCardProps) {
               isFull ? 'mt-6 block text-2xl/8' : 'mt-2.75 block text-xl/6'
             }
           >
-            cole
+            <Nickname />
           </Name>
-          <span className="text-mock-strong block text-sm/4.5">colevenn</span>
+          <span className="text-mock-strong block text-sm/4.5">
+            <Username />
+          </span>
           <p className="mt-3 text-sm/4.5">in sf. building an ai calendar.</p>
           {children}
         </div>
@@ -141,7 +155,7 @@ function ServerChat() {
         general
         <UsersIcon size={22} aria-hidden className="text-mock-dim ml-auto" />
       </div>
-      <div className="grid @2xl:grid-cols-[1fr_15rem]">
+      <div className="grid grid-cols-1 @2xl:grid-cols-[1fr_15rem]">
         <div className="flex min-w-0 flex-col justify-end gap-4.25 pt-5">
           <ServerMessages />
           <ChatInput>Message #general</ChatInput>
@@ -152,7 +166,9 @@ function ServerChat() {
             <Presence size={memberList.size}>
               <Avatar size={memberList.size} />
             </Presence>
-            <span className="truncate font-medium">cole</span>
+            <span className="truncate font-medium">
+              <Nickname />
+            </span>
           </Member>
           <Member>
             <Presence size={memberList.size}>
@@ -193,7 +209,7 @@ function ServerMessages() {
         time="9:42 PM"
         isReply
       >
-        go to bed cole
+        go to bed <FirstName sample={SAMPLE_FIRST_NAME.toLowerCase()} />
       </ChatMessage>
     </>
   );
@@ -246,8 +262,10 @@ function ChatMessage({
           <span className="border-mock-dim/50 mt-2.5 ml-4.75 h-3 w-8.25 shrink-0 rounded-tl-md border-t-2 border-l-2" />
           <Avatar size={reply.size} />
           <span className="text-mock-dim min-w-0 truncate">
-            <span className="text-mock-ink font-medium">cole</span> yeah i’m
-            booking the calls manually
+            <span className="text-mock-ink font-medium">
+              <Nickname />
+            </span>{' '}
+            yeah i’m booking the calls manually
           </span>
         </div>
       )}
@@ -260,7 +278,7 @@ function ChatMessage({
         <div className="min-w-0 flex-1 text-base/5.5">
           <p>
             <span className="mr-2 font-medium" style={{ color }}>
-              {name ?? 'cole'}
+              {name ?? <Nickname />}
             </span>
             <Meta>{time}</Meta>
           </p>
@@ -292,7 +310,7 @@ function DirectMessages() {
   const { directMessage, popout } = avatars;
 
   return (
-    <div className="grid text-base/5 @2xl:grid-cols-[17rem_1fr]">
+    <div className="grid grid-cols-1 text-base/5 @2xl:grid-cols-[17rem_1fr]">
       <div className="px-2 pt-3 pb-4">
         <p className="text-mock-dim px-2 py-2 text-sm/4.5 font-medium">
           Direct Messages
@@ -301,7 +319,9 @@ function DirectMessages() {
           <Presence size={directMessage.size}>
             <Avatar size={directMessage.size} />
           </Presence>
-          <span className="truncate font-medium">cole</span>
+          <span className="truncate font-medium">
+            <Nickname />
+          </span>
         </div>
         {friends.map(({ name, tone }) => (
           <div
@@ -316,15 +336,24 @@ function DirectMessages() {
       <div className="bg-mock-surface border-mock-line flex min-w-0 flex-col justify-end gap-4.25 pt-8 @max-2xl:border-t @2xl:border-l">
         <div className="px-4">
           <Avatar size={popout.size} />
-          <p className="mt-2 text-[28px]/9 font-bold">cole</p>
-          <p className="text-xl/6 font-medium">colevenn</p>
+          <p className="mt-2 text-[28px]/9 font-bold">
+            <Nickname />
+          </p>
+          <p className="text-xl/6 font-medium">
+            <Username />
+          </p>
           <p className="text-mock-dim mt-3">
             This is the beginning of your direct message history with{' '}
-            <b className="font-semibold">cole</b>.
+            <b className="font-semibold">
+              <Nickname />
+            </b>
+            .
           </p>
         </div>
         <ChatMessage time="9:41 PM">can you take the 3am shift?</ChatMessage>
-        <ChatInput>Message @cole</ChatInput>
+        <ChatInput>
+          Message @<Nickname />
+        </ChatInput>
       </div>
     </div>
   );
@@ -345,7 +374,9 @@ function Voice() {
           <span className="rounded-full shadow-[0_0_0_2px_var(--mock-page),0_0_0_4px_var(--mock-online)]">
             <Avatar size={voice.size} />
           </span>
-          <span className="pl-0.5">cole</span>
+          <span className="pl-0.5">
+            <Nickname />
+          </span>
         </span>
         {friends.map(({ name, tone }) => (
           <span
@@ -362,7 +393,9 @@ function Voice() {
           <Avatar size={userPanel.size} />
         </Presence>
         <div className="min-w-0 flex-1 font-medium">
-          <p className="text-mock-strong truncate text-base/4.5">cole</p>
+          <p className="text-mock-strong truncate text-base/4.5">
+            <Nickname />
+          </p>
           <Meta className="mt-0.5 block leading-[13px]">Online</Meta>
         </div>
         <span className="text-mock-dim flex gap-3 pr-1">

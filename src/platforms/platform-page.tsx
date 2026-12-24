@@ -1,6 +1,7 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 
 import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { NamesEditableContext } from './identity-context';
 import { MockSurface } from './mock';
 import { SchemeToggle } from './scheme-toggle';
 import { SizeStrip } from './size-strip';
@@ -53,7 +54,9 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
               spec={spec}
               className="bg-mock-page overflow-hidden rounded-xl border"
             >
-              <Component />
+              <NamesEditableContext value>
+                <Component />
+              </NamesEditableContext>
             </MockSurface>
           </TabsContent>
         ))}

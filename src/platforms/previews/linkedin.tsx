@@ -10,6 +10,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { DisplayName, FirstName } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { linkedin } from '../specs';
 import type { PreviewView } from '../types';
@@ -34,7 +35,9 @@ function Profile() {
           </div>
           <div className="mt-4 flex items-start justify-between gap-6 @xl:mt-8">
             <div>
-              <p className="text-2xl/[30px] font-semibold">Cole Venn</p>
+              <p className="text-2xl/[30px] font-semibold">
+                <DisplayName />
+              </p>
               <p className="mt-1 text-base/5">{HEADLINE}</p>
               <p className="text-mock-dim mt-1 text-sm/[17.5px]">
                 San Francisco, CA ·{' '}
@@ -83,7 +86,10 @@ function Post({ picture }: PostProps) {
         <Avatar size={avatars.post.size} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-base/5">
-            <Name>Cole Venn</Name> <Meta>· 1st</Meta>
+            <Name>
+              <DisplayName />
+            </Name>{' '}
+            <Meta>· 1st</Meta>
           </p>
           <Meta className="block truncate leading-3.75">{HEADLINE}</Meta>
           <Meta className="flex items-center gap-1 leading-4">
@@ -135,7 +141,9 @@ function Feed() {
           <div className="bg-mock-surface relative -mt-6 w-fit rounded-full p-0.5">
             <Avatar size={avatars.sidebar.size} />
           </div>
-          <Name className="mt-2 block text-xl/[25px]">Cole Venn</Name>
+          <Name className="mt-2 block text-xl/[25px]">
+            <DisplayName />
+          </Name>
           <p className="mt-0.5 text-xs/3.75">{HEADLINE}</p>
           <Meta className="mt-0.5 block leading-3.75">San Francisco, CA</Meta>
           <p className="mt-2 flex items-center gap-2 text-xs/3.75 font-semibold">
@@ -163,7 +171,7 @@ function Comments() {
           tone={3}
           time="3h"
         >
-          Can vouch for Cole. He replied to my email at 4am.
+          Can vouch for <FirstName />, who replied to my email at 4am.
         </Comment>
         <Comment time="2h">That was the AI, Amara. (it was me)</Comment>
         <Comment
@@ -207,7 +215,7 @@ function Comment({
       <div className="min-w-0 flex-1 text-sm/5">
         <div className="flex h-5 items-start gap-1">
           <Name className="truncate leading-[17.5px]">
-            {name ?? 'Cole Venn'}
+            {name ?? <DisplayName />}
           </Name>
           {name ? (
             <Meta>· 2nd</Meta>
@@ -251,7 +259,9 @@ function Messages() {
 
   return (
     <div className="p-3 @xl:p-6">
-      <div className={`${card} grid text-sm/5 @2xl:grid-cols-[18rem_1fr]`}>
+      <div
+        className={`${card} grid grid-cols-1 text-sm/5 @2xl:grid-cols-[18rem_1fr]`}
+      >
         <div className="border-mock-line @2xl:border-r">
           <p className="border-mock-line border-b px-4 py-3 font-semibold">
             Messaging
@@ -259,7 +269,7 @@ function Messages() {
           <div className="bg-mock-raised border-mock-link flex items-center gap-2 border-l-4 py-3 pr-4 pl-3">
             <Avatar size={inbox.size} />
             <Thread
-              name="Cole Venn"
+              name={<DisplayName />}
               text="Let’s do a walking 1:1"
               time="9:41 AM"
             />
@@ -277,7 +287,9 @@ function Messages() {
         </div>
         <div className="border-mock-line flex flex-col @max-2xl:border-t">
           <div className="border-mock-line border-b px-4 py-2.5">
-            <Name className="block">Cole Venn</Name>
+            <Name className="block">
+              <DisplayName />
+            </Name>
             <Meta>{HEADLINE}</Meta>
           </div>
           <div className="mt-auto flex flex-col gap-4 px-4 pt-8 pb-5">
@@ -290,7 +302,7 @@ function Messages() {
             </Message>
             <Message
               avatar={<Avatar size={message.size} />}
-              name="Cole Venn"
+              name={<DisplayName />}
               time="9:41 AM"
             >
               Let’s do a walking 1:1
@@ -303,7 +315,7 @@ function Messages() {
 }
 
 interface ThreadProps {
-  name: string;
+  name: ReactNode;
   text: string;
   time: string;
 }
@@ -322,7 +334,7 @@ function Thread({ name, text, time }: ThreadProps) {
 
 interface MessageProps {
   avatar: ReactNode;
-  name: string;
+  name: ReactNode;
   time: string;
   children: ReactNode;
 }

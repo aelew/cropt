@@ -15,6 +15,7 @@ import {
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { DisplayName, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { youtube } from '../specs';
 import type { PreviewView } from '../types';
@@ -56,10 +57,12 @@ function Channel() {
         </div>
         <div className="min-w-0">
           <p className="font-mock-display text-2xl/7 font-semibold @xl:text-4xl/[50px]">
-            Cole Venn
+            <DisplayName />
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2">
-            <span className="font-medium">@colevenn</span>
+            <span className="font-medium">
+              @<Username />
+            </span>
             <span className="flex items-center gap-1">
               <UsersRoundIcon size={12} aria-hidden /> 612
             </span>
@@ -122,7 +125,7 @@ function Thumbnail({ variant, length }: ThumbnailProps) {
 interface VideoCardProps extends ThumbnailProps {
   avatar: ReactNode;
   title: string;
-  channel: string;
+  channel: ReactNode;
   views: string;
   age: string;
 }
@@ -161,7 +164,7 @@ function VisitorVideo() {
       variant={2}
       length="18:35"
       title={VIDEO_TITLE}
-      channel="Cole Venn"
+      channel={<DisplayName />}
       views="1.2K"
       age="2h ago"
     />
@@ -220,7 +223,9 @@ function Watch() {
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <Avatar size={avatars.watch.size} />
         <div>
-          <Name className="block text-base/5.5 font-medium">Cole Venn</Name>
+          <Name className="block text-base/5.5 font-medium">
+            <DisplayName />
+          </Name>
           <Meta className="block leading-4.5">612 subscribers</Meta>
         </div>
         <SubscribeButton className="ml-3 @max-sm:ml-auto" />
@@ -315,7 +320,7 @@ function Comment({
             <span className="text-[13px] font-medium">{name}</span>
           ) : (
             <span className="bg-mock-dim text-mock-surface rounded-full px-1.5 py-0.5 text-xs font-medium">
-              @colevenn
+              @<Username />
             </span>
           )}{' '}
           <Meta>{time}</Meta>
@@ -362,7 +367,14 @@ function LiveChat() {
               {text}
             </ChatLine>
           ))}
-          <ChatLine avatar={<Avatar size={liveChat.size} />} name="@colevenn">
+          <ChatLine
+            avatar={<Avatar size={liveChat.size} />}
+            name={
+              <>
+                @<Username />
+              </>
+            }
+          >
             back in sf. shipping calendar sync live. please stop booking demos
             for the next hour.
           </ChatLine>
@@ -386,7 +398,7 @@ function LiveChat() {
 
 interface ChatLineProps {
   avatar: ReactNode;
-  name: string;
+  name: ReactNode;
   children: ReactNode;
 }
 

@@ -101,6 +101,7 @@ Decisions to keep:
 - **Mockups have their own theme.** The preview toggle sets `data-mock-scheme`, which is `system` until someone uses it, so previews start in the site theme. `MockSurface` puts the light and dark spec colors into the `mock-*` Tailwind colors, and `styles.css` picks one. Use `mock-dark:` for a dark-only difference. The site follows the system theme through the `dark` class, which an inline script in `__root.tsx` sets before first paint.
 - **The editor fits short windows.** On desktop, `--mat-height` shrinks the crop area so the export button stays in view. If you add a row to the panel, update the height it subtracts.
 - **The export size line warns about quality.** It turns amber below `upload.minimum`, or below twice the largest avatar size.
+- **Names are shared and editable.** Previews get the visitor's names from `DisplayName`, `Username` and `FirstName` in `src/platforms/identity.tsx`, never as plain text. Edits stay in memory until reload. Homepage mockups are links, so names there are read-only.
 - **Mockups use container queries.** Use `@xl:` and `@max-xl:` in previews, not `sm:` or `md:`, because the editor column takes part of the screen.
 - **The editor docks on phones.** Below `md`, once there is a photo, the editor becomes a panel fixed to the bottom that folds down to an export bar. The mockup stays visible above it while the crop changes.
 - **Keep the studio neutral.** Use a subtle grid in the crop area, high-contrast monochrome actions and blue for focus, selection and crop details.

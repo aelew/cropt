@@ -17,6 +17,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { DisplayName, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { instagram } from '../specs';
 import type { PreviewView } from '../types';
@@ -52,17 +53,23 @@ function Profile() {
           </div>
           <div className="min-w-0 flex-1">
             <p className="flex h-8 items-center gap-2 font-semibold @xl:text-2xl/7.5 @xl:font-bold">
-              <span className="truncate">colevenn</span>
+              <span className="truncate">
+                <Username />
+              </span>
               <EllipsisIcon size={16} aria-hidden className="shrink-0" />
             </p>
-            <p className="mt-1 @max-xl:hidden">Cole Venn</p>
+            <p className="mt-1 @max-xl:hidden">
+              <DisplayName />
+            </p>
             <Stats className="mt-2 flex max-w-61 justify-between gap-2 @max-[340px]:text-xs/4 @max-xs:hidden @xl:hidden [&_b]:block" />
             <Stats className="mt-3 flex gap-4 @max-xl:hidden" />
             <Bio className="mt-5 @max-xl:hidden" />
           </div>
         </div>
         <Stats className="mt-3 grid grid-cols-3 @xs:hidden [&_b]:block" />
-        <p className="mt-6 font-semibold @xl:hidden">Cole Venn</p>
+        <p className="mt-6 font-semibold @xl:hidden">
+          <DisplayName />
+        </p>
         <Bio className="mt-1 @xl:hidden" />
         <div className="mt-4 flex h-8 gap-1 text-center font-semibold @xl:mt-6 @xl:h-11 @xl:gap-2 [&>span]:grid [&>span]:place-items-center [&>span]:rounded-lg @xl:[&>span]:rounded-[12px]">
           <span className="bg-mock-accent flex-1 text-white">Follow</span>
@@ -158,7 +165,10 @@ function Post({ picture }: PostProps) {
           </span>
         </span>
         <p className="min-w-0 truncate">
-          <Name>colevenn</Name> <span className="text-mock-dim">• 2h</span>
+          <Name>
+            <Username />
+          </Name>{' '}
+          <span className="text-mock-dim">• 2h</span>
         </p>
         <EllipsisIcon size={24} aria-hidden className="ml-auto" />
       </header>
@@ -177,7 +187,10 @@ function Post({ picture }: PostProps) {
           </span>
         </p>
         <p className="mt-2">
-          <Name>colevenn</Name> zone 2 with the cap table
+          <Name>
+            <Username />
+          </Name>{' '}
+          zone 2 with the cap table
         </p>
       </div>
     </article>
@@ -245,7 +258,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1 text-sm/4.5">
         <p className="flex items-center gap-1">
-          <Name>{name ?? 'colevenn'}</Name>
+          <Name>{name ?? <Username />}</Name>
           <span className="text-mock-dim">{time}</span>
         </p>
         <p>{children}</p>
@@ -279,7 +292,9 @@ function Messages() {
         <div className="bg-mock-raised flex items-center gap-3 rounded-[12px] px-6 py-2">
           <Avatar size={inbox.size} />
           <div className="min-w-0 flex-1 text-sm/4.5">
-            <Name className="mb-1 block">Cole Venn</Name>
+            <Name className="mb-1 block">
+              <DisplayName />
+            </Name>
             <Name className="text-xs/4">already here</Name>
             <Meta> · 1m</Meta>
           </div>
@@ -301,7 +316,9 @@ function Messages() {
         <div className="border-mock-line flex items-center gap-3 border-b px-4 py-3.5">
           <Avatar size={chatHeader.size} />
           <div className="min-w-0 flex-1">
-            <Name className="block text-base/5">Cole Venn</Name>
+            <Name className="block text-base/5">
+              <DisplayName />
+            </Name>
             <Meta>Active now</Meta>
           </div>
           <PhoneIcon size={24} aria-hidden className="shrink-0" />

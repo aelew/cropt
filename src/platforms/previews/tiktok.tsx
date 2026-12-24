@@ -16,6 +16,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { DisplayName, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { tiktok } from '../specs';
 import type { PreviewView } from '../types';
@@ -31,10 +32,12 @@ function Profile() {
           <p className="flex items-center">
             {/* use the display optical size to match TikTok profile names */}
             <Name className="text-2xl/[30px] font-bold [font-variation-settings:'opsz'_36]">
-              Cole Venn
+              <DisplayName />
             </Name>
             <span className="bg-mock-line mx-3 h-4 w-px" />
-            <span className="text-mock-dim">colevenn</span>
+            <span className="text-mock-dim">
+              <Username />
+            </span>
           </p>
           <p className="text-mock-strong mt-1.5 flex flex-wrap gap-x-5 @max-sm:justify-between @max-sm:gap-x-1 @max-sm:text-sm @max-xs:text-xs">
             <Stat count="305">Following</Stat>
@@ -145,7 +148,9 @@ function Video() {
         <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent px-5 pt-36 pr-16 pb-20 @max-xs:pl-3">
           <div className="flex items-center gap-2 font-medium">
             <Avatar size={avatars.video.size} />
-            <span className="truncate text-[17px]/5.5">colevenn</span>
+            <span className="truncate text-[17px]/5.5">
+              <Username />
+            </span>
             <span className="bg-mock-accent rounded-full px-2 text-[13px]/7 tracking-[0.126px]">
               Follow
             </span>
@@ -236,7 +241,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1">
         <p className="text-mock-strong text-[13px]/5.25 font-medium tracking-[0.126px]">
-          {name ?? 'colevenn'}
+          {name ?? <Username />}
         </p>
         <p className="text-mock-strong mt-1.5 text-[15px]/[22.5px] font-[478]">
           {children}
@@ -270,7 +275,11 @@ function Messages() {
         <p className="px-5 pt-5 pb-3 text-2xl/8 font-bold">Messages</p>
         <div className="bg-mock-fill flex items-center gap-3 px-5 py-2.5">
           <Avatar size={inbox.size} />
-          <Thread name="Cole Venn" text="found our hacker house" time="9:41" />
+          <Thread
+            name={<DisplayName />}
+            text="found our hacker house"
+            time="9:41"
+          />
         </div>
         {threads.map(({ tone, ...thread }) => (
           <div
@@ -286,8 +295,12 @@ function Messages() {
         <div className="border-mock-line flex items-center gap-3 border-b px-5 py-3">
           <Avatar size={inbox.size} />
           <div>
-            <Name className="block text-lg/6">Cole Venn</Name>
-            <Meta className="text-sm">@colevenn</Meta>
+            <Name className="block text-lg/6">
+              <DisplayName />
+            </Name>
+            <Meta className="text-sm">
+              @<Username />
+            </Meta>
           </div>
           <EllipsisIcon size={24} aria-hidden className="ml-auto" />
         </div>
@@ -312,7 +325,7 @@ function Messages() {
 }
 
 interface ThreadProps {
-  name: string;
+  name: ReactNode;
   text: string;
   time: string;
 }

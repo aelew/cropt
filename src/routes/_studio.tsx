@@ -5,6 +5,7 @@ import { PlatformLogo } from '@/components/platform-logo';
 import { DropOverlay } from '@/features/studio/drop-overlay';
 import { Editor } from '@/features/studio/editor';
 import { StudioProvider } from '@/features/studio/studio-provider';
+import { IdentityProvider } from '@/platforms/identity';
 import type { PlatformId } from '@/platforms/specs';
 import { useRoutePlatform } from '@/platforms/use-route-platform';
 
@@ -38,7 +39,9 @@ function StudioLayout() {
               <Editor />
             </div>
             <div id="previews" className="min-w-0 scroll-mt-20">
-              <Outlet />
+              <IdentityProvider>
+                <Outlet />
+              </IdentityProvider>
             </div>
           </div>
         </main>
