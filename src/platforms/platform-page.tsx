@@ -16,8 +16,9 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
   return (
     <div className="flex flex-col gap-8 md:gap-12">
       <Tabs defaultValue={views[0].id} className="gap-3">
-        <div className="flex items-center gap-3">
-          <div className="scroll-fade-x scroll-fade-8 -ml-0.5 min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto max-md:-ml-4 max-md:pl-3.5">
+        <div className="flex items-center gap-x-3 max-md:flex-wrap">
+          <h2 className="headline-sm flex-1 text-lg md:hidden">Previews</h2>
+          <div className="scroll-fade-x scroll-fade-8 -ml-0.5 min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto max-md:order-last max-md:-mx-4 max-md:basis-[calc(100%+2rem)] max-md:px-3.5">
             <TabsPrimitive.List
               aria-label={`${spec.name} previews`}
               className="relative isolate flex w-fit"
