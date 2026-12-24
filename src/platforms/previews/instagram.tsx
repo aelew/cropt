@@ -203,7 +203,7 @@ function Count({ Icon, children }: CountProps) {
 function Feed() {
   return (
     <div className="mx-auto max-w-[468px] @xl:py-6">
-      <Post picture="aspect-square rounded-[6px]" />
+      <Post picture="aspect-[1.91] rounded-[6px]" />
     </div>
   );
 }
