@@ -61,7 +61,7 @@ function Home() {
               </div>
               <MockSurface
                 spec={spec}
-                className="group-hover:border-ring group-focus-visible:border-ring overflow-hidden rounded-xl border transition-colors"
+                className="group-hover:border-ring group-focus-visible:border-ring relative overflow-hidden rounded-xl border transition-colors after:pointer-events-none after:absolute after:inset-0 after:bg-black after:opacity-0 after:transition-opacity group-hover:after:opacity-10"
               >
                 <Glance />
               </MockSurface>
