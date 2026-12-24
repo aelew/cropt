@@ -35,7 +35,7 @@ function Home() {
     <div className="@container">
       <SizeComparison />
       <div className="mb-3 flex items-center justify-between gap-4 md:mb-4">
-        <h2 className="headline text-xl text-balance md:text-2xl">Previews</h2>
+        <h2 className="headline text-lg text-balance">Platform previews</h2>
         <SchemeToggle />
       </div>
       {/* flows down each column, so post mockups pair up and headings share a line */}
@@ -57,9 +57,11 @@ function Home() {
               className="group focus-visible:ring-ring min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
             >
               <div className="flex items-center justify-between pb-2">
-                <h3 className="font-semibold">{spec.name}</h3>
-                <span className="text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground flex items-center gap-2 text-sm tabular-nums transition-colors">
-                  View {smallest}–{largest} px
+                <h3 className="text-sm font-medium tracking-tight">
+                  {spec.name}
+                </h3>
+                <span className="text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground flex items-center gap-1 font-mono text-xs tabular-nums transition-colors">
+                  {smallest}–{largest} px
                   <ChevronRightIcon
                     strokeWidth={1.5}
                     aria-hidden
@@ -69,7 +71,7 @@ function Home() {
               </div>
               <MockSurface
                 spec={spec}
-                className="group-hover:border-ring group-focus-visible:border-ring relative overflow-hidden rounded-xl border transition-colors after:pointer-events-none after:absolute after:inset-0 after:bg-black after:opacity-0 after:transition-opacity group-hover:after:opacity-10"
+                className="group-hover:border-foreground/40 group-focus-visible:border-ring overflow-hidden rounded-xl border transition-colors"
               >
                 <Glance />
               </MockSurface>
@@ -107,7 +109,7 @@ function SizeComparison() {
   return (
     <ul
       aria-label="Desktop avatar sizes"
-      className="mb-6 flex flex-wrap items-end justify-between gap-2 border-b pb-6 @md:px-4 @2xl:px-6"
+      className="mb-6 flex flex-wrap items-end justify-between gap-2 border-b pb-6 @max-[300px]:gap-1 @md:px-4 @2xl:px-6"
     >
       {examples.map(({ platform, avatar, visibility }) => (
         <li
@@ -117,11 +119,17 @@ function SizeComparison() {
           <Avatar size={avatar.size} />
           <DimensionLine
             size={avatar.size}
-            className="border-muted-foreground my-2"
+            className="border-muted-foreground/50 my-2"
           />
-          <span className="font-semibold tabular-nums">{avatar.size} px</span>
-          <span className="mt-1 text-sm font-medium">{platform.name}</span>
-          <span className="text-muted-foreground text-xs">{avatar.label}</span>
+          <span className="font-mono text-xs tabular-nums">
+            {avatar.size} px
+          </span>
+          <span className="mt-2 text-[13px] font-medium tracking-tight">
+            {platform.name}
+          </span>
+          <span className="text-muted-foreground text-xs @max-[300px]:sr-only">
+            {avatar.label}
+          </span>
         </li>
       ))}
     </ul>
