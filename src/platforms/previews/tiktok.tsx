@@ -69,7 +69,7 @@ function Profile() {
         <Tab icon={<HeartOffIcon size={20} aria-hidden />}>Liked</Tab>
       </div>
       <div className="mt-5 grid grid-cols-3 gap-2 @xl:gap-4 @2xl:grid-cols-4">
-        {['1.2K', '860', '4,031', '612'].map((plays, index) => (
+        {['1.2K', '860', '4.1K', '612'].map((plays, index) => (
           <div
             key={plays}
             className="relative overflow-hidden rounded last:@max-2xl:hidden"
@@ -131,7 +131,7 @@ function Tab({ icon, isActive, children }: TabProps) {
 }
 
 const actions = [
-  { Icon: HeartIcon, count: '1,204' },
+  { Icon: HeartIcon, count: '1.2K' },
   { Icon: MessageCircleMoreIcon, count: '38' },
   { Icon: BookmarkIcon, count: '96' },
   { Icon: ForwardIcon, count: '17' }
