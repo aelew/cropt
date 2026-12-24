@@ -15,13 +15,23 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
       <Tabs defaultValue={views[0].id} className="gap-3">
         <div className="flex items-center gap-3">
           {/* let tabs scroll to the screen edge without shifting the first tab off the page gutter */}
-          <div className="min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto max-md:-ml-4 max-md:pl-4">
+          <div className="scroll-fade-x scroll-fade-8 min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto max-md:-ml-4 max-md:pl-4">
             <TabsList
               aria-label={`${spec.name} previews`}
               className="group-data-horizontal/tabs:max-md:h-11"
             >
               {views.map(({ id, label }) => (
-                <TabsTrigger key={id} value={id} className="px-3 max-md:px-2">
+                <TabsTrigger
+                  key={id}
+                  value={id}
+                  className="px-3 max-md:px-2"
+                  onClick={({ currentTarget }) =>
+                    currentTarget.scrollIntoView({
+                      block: 'nearest',
+                      inline: 'center'
+                    })
+                  }
+                >
                   {label}
                 </TabsTrigger>
               ))}
