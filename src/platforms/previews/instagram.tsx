@@ -133,7 +133,9 @@ function Stats({ className }: BlockProps) {
 function Bio({ className }: BlockProps) {
   return (
     <div className={`text-sm/4.5 ${className}`}>
-      <p>sf • founder @slopnet</p>
+      <p>
+        sf • founder <span className="text-mock-link">@slopnet</span>
+      </p>
       <p className="mt-1">training for a sub-3 marathon</p>
     </div>
   );
