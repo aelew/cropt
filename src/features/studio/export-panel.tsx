@@ -89,8 +89,7 @@ export function ExportButton({
 export function ExportError() {
   return (
     <ErrorAlert>
-      The export did not finish. Reload the page and try again, or use a smaller
-      photo.
+      The export did not finish. Try again, or use a smaller photo.
     </ErrorAlert>
   );
 }
