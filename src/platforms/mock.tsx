@@ -2,7 +2,7 @@ import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 
 import { useStudio } from '@/features/studio/studio-context';
 import { cn } from '@/lib/utils';
-import type { PlatformSpec } from './types';
+import type { PlatformColors, PlatformSpec } from './types';
 
 interface MockSurfaceProps extends PropsWithChildren {
   spec: PlatformSpec;
@@ -11,27 +11,31 @@ interface MockSurfaceProps extends PropsWithChildren {
 
 export function MockSurface({ spec, className, children }: MockSurfaceProps) {
   const { previewScheme } = useStudio();
-  const colors = spec.colors[previewScheme];
+  const { light, dark } = spec.colors;
+
+  // CSS picks the color so prerendered mockups match the site theme before hydration
+  const pick = (getColor: (colors: PlatformColors) => string) =>
+    `var(--mock-hide-light, ${getColor(light)}) var(--mock-hide-dark, ${getColor(dark)})`;
 
   return (
     <div
-      data-mock-scheme={previewScheme}
+      data-mock-scheme={previewScheme ?? 'system'}
       className={cn('text-mock-ink bg-mock-surface @container', className)}
       style={
         {
-          '--mock-page': colors.page,
-          '--mock-surface': colors.surface,
-          '--mock-ink': colors.ink,
-          '--mock-strong': colors.strong ?? colors.ink,
-          '--mock-online': colors.online,
+          '--mock-page': pick(({ page }) => page),
+          '--mock-surface': pick(({ surface }) => surface),
+          '--mock-ink': pick(({ ink }) => ink),
+          '--mock-strong': pick(({ strong, ink }) => strong ?? ink),
+          '--mock-online': pick(({ online, accent }) => online ?? accent),
           '--mock-display': spec.displayFont ?? spec.font,
-          '--mock-dim': colors.dim,
-          '--mock-line': colors.line,
-          '--mock-fill': colors.fill,
-          '--mock-bubble': colors.bubble ?? colors.fill,
-          '--mock-raised': colors.raised,
-          '--mock-accent': colors.accent,
-          '--mock-link': colors.link,
+          '--mock-dim': pick(({ dim }) => dim),
+          '--mock-line': pick(({ line }) => line),
+          '--mock-fill': pick(({ fill }) => fill),
+          '--mock-bubble': pick(({ bubble, fill }) => bubble ?? fill),
+          '--mock-raised': pick(({ raised }) => raised),
+          '--mock-accent': pick(({ accent }) => accent),
+          '--mock-link': pick(({ link }) => link),
           fontFamily: spec.font
         } as CSSProperties
       }

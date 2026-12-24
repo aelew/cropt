@@ -11,7 +11,8 @@ export interface StudioContextValue {
   error: string | null;
   openPhoto: (file: File) => void;
   reportError: (message: string) => void;
-  previewScheme: PreviewScheme;
+  // null means the previews follow the site theme
+  previewScheme: PreviewScheme | null;
   setPreviewScheme: (scheme: PreviewScheme) => void;
 
   // the homepage needs a selection because its URL has no platform

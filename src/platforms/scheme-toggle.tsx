@@ -1,3 +1,4 @@
+import { useMediaQuery } from '@base-ui/react/unstable-use-media-query';
 import { MoonIcon, SunIcon } from 'lucide-react';
 
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
@@ -10,13 +11,15 @@ const schemes = [
 
 export function SchemeToggle() {
   const { previewScheme, setPreviewScheme } = useStudio();
+  const isSiteDark = useMediaQuery('(prefers-color-scheme: dark)', {});
+  const activeScheme = previewScheme ?? (isSiteDark ? 'dark' : 'light');
 
   return (
     <ToggleGroup
       aria-label="Preview theme"
       variant="outline"
       spacing={0}
-      value={[previewScheme]}
+      value={[activeScheme]}
       onValueChange={([next]) => {
         // keep the current theme if a second press clears the selection
         const scheme = schemes.find(({ id }) => id === next);

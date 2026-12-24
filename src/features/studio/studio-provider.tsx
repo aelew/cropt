@@ -26,7 +26,9 @@ export function StudioProvider({ children }: PropsWithChildren) {
   const [hasPhoto, setHasPhoto] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [previewScheme, setPreviewScheme] = useState<PreviewScheme>('light');
+  const [previewScheme, setPreviewScheme] = useState<PreviewScheme | null>(
+    null
+  );
   const [exportPlatformId, setExportPlatformId] = useState<string>(
     platforms[0].id
   );

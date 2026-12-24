@@ -14,7 +14,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /* scope theme overrides to the preview so they can differ from the site theme */
-@custom-variant mock-dark (&:is([data-mock-scheme='dark'] *));
+@custom-variant mock-dark (
+  &:is([data-mock-scheme='dark'] *, .dark [data-mock-scheme='system'] *)
+);
 
 @theme inline {
   --font-heading: var(--font-sans);
@@ -123,6 +125,18 @@
 }
 
 @layer components {
+  /* an empty value hides its color, and initial lets the var() fallback through */
+  [data-mock-scheme] {
+    --mock-hide-light: initial;
+    --mock-hide-dark: ;
+  }
+
+  [data-mock-scheme='dark'],
+  .dark [data-mock-scheme='system'] {
+    --mock-hide-light: ;
+    --mock-hide-dark: initial;
+  }
+
   [data-zriz-item='root'],
   .photo-editor {
     --mat-height: 27svh;
