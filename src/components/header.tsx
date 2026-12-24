@@ -1,11 +1,9 @@
 import { Link, useLocation } from '@tanstack/react-router';
-import { ShieldCheckIcon } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { PlatformLogo } from '@/components/platform-logo';
 import { PHONE_QUERY } from '@/lib/media';
 import { APP_NAME } from '@/lib/meta';
-import { cn } from '@/lib/utils';
 import { platforms } from '@/platforms/specs';
 
 // on phones, display: contents lets only the platform row stick
@@ -83,7 +81,6 @@ export function Header() {
             <LogoMark size={28} />
             <span className="headline-sm text-lg">{APP_NAME}</span>
           </Link>
-          <DeviceNote className="md:hidden" />
         </div>
         <div className="max-md:header-fade max-md:sticky max-md:top-0 max-md:z-20 max-md:[--fade-overhang:1.25rem] md:contents">
           <Link
@@ -121,7 +118,6 @@ export function Header() {
             ))}
           </nav>
         </div>
-        <DeviceNote className="max-lg:hidden" />
       </div>
     </header>
   );
@@ -184,22 +180,4 @@ function moveInstantly(highlight: HTMLElement, position: HighlightPosition) {
   // force a reflow so the browser commits this position before transitions return
   highlight.getBoundingClientRect();
   highlight.style.transition = '';
-}
-
-interface DeviceNoteProps {
-  className: string;
-}
-
-function DeviceNote({ className }: DeviceNoteProps) {
-  return (
-    <p
-      className={cn(
-        'flex items-center gap-1 text-xs text-green-700 dark:text-green-500',
-        className
-      )}
-    >
-      <ShieldCheckIcon strokeWidth={1.5} aria-hidden className="size-4" />
-      Photos processed on-device
-    </p>
-  );
 }

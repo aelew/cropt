@@ -5,7 +5,8 @@ import {
   ChevronDownIcon,
   CropIcon,
   ImageIcon,
-  ImageUpIcon
+  ImageUpIcon,
+  ShieldCheckIcon
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -142,9 +143,10 @@ function EditorPanel() {
         </div>
       )}
 
-      {!hasPhoto && routePlatform && (
-        <div className="border-t px-4 py-3">
-          <UploadGuide spec={routePlatform} />
+      {!hasPhoto && (
+        <div className="flex flex-col gap-1.5 border-t px-4 py-3">
+          <DeviceNote />
+          {routePlatform && <UploadGuide spec={routePlatform} />}
         </div>
       )}
 
@@ -159,6 +161,15 @@ function EditorPanel() {
         </div>
       )}
     </TooltipProvider>
+  );
+}
+
+function DeviceNote() {
+  return (
+    <p className="flex items-center justify-center gap-1 text-xs text-green-700 dark:text-green-500">
+      <ShieldCheckIcon strokeWidth={1.5} aria-hidden className="size-4" />
+      Photos processed on-device
+    </p>
   );
 }
 
