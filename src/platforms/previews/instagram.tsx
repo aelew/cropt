@@ -310,7 +310,7 @@ function Messages() {
         <div className="flex flex-1 flex-col justify-end gap-2 p-4 pt-10 text-[15px]/5">
           <Meta className="mb-2 text-center">9:38 AM</Meta>
           <p className="bg-mock-accent ml-auto max-w-[70%] rounded-[18px] px-3 py-1.75 text-white">
-            equinox at six?
+            equinox at 6?
           </p>
           <div className="flex items-end gap-2">
             <Avatar size={message.size} />
