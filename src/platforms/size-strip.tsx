@@ -23,7 +23,6 @@ export function SizeStrip({ spec }: SizeStripProps) {
       >
         {sizes.map(({ size, labels }) => (
           <li key={size} className="flex flex-col items-center text-center">
-            {/* reserve the same height above each group of labels to align avatar bases */}
             <div className="flex items-end @2xl:h-(--tallest)">
               <Avatar size={size} />
             </div>

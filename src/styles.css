@@ -13,7 +13,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* scope theme overrides to the preview so they can differ from the site theme */
 @custom-variant mock-dark (
   &:is([data-mock-scheme='dark'] *, .dark [data-mock-scheme='system'] *)
 );
@@ -153,7 +152,6 @@
     --zriz-scrim: rgb(0 0 0 / 0.68);
   }
 
-  /* match the shadcn slider without changing the Zriz logarithmic zoom scale */
   .zoom-track {
     background: linear-gradient(var(--input), var(--input)) center / 100% 4px
       no-repeat;

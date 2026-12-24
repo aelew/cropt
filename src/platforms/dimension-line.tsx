@@ -1,7 +1,6 @@
 import { cn } from '@/lib/utils';
 
 interface DimensionLineProps {
-  // use CSS pixels so the label matches the length on screen
   size: number;
   className?: string;
 }

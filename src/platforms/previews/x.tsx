@@ -42,7 +42,6 @@ function Profile() {
     <Column>
       <Picture className="aspect-[5/2]" variant={5} />
       <div className="flex items-start justify-between px-4">
-        {/* use the avatar size so the banner overlap stays proportional */}
         <div
           className="bg-mock-surface rounded-full p-1"
           style={{ marginTop: -(profile.size / 2 + 6) }}

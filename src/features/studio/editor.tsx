@@ -60,7 +60,6 @@ function MobileEditor() {
   const [isOpen, setIsOpen] = useState(true);
   const platformExport = usePlatformExport();
 
-  // scroll past the intro so the preview fits above the dock
   useEffect(() => {
     function showPreview() {
       document.getElementById('previews')?.scrollIntoView();

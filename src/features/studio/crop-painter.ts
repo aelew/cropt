@@ -4,7 +4,6 @@ import { imageOf } from '@zriz/core/dom';
 // halve each layer to reduce aliasing on small avatars
 const LAYER_SIZES = [512, 256, 128, 64];
 
-// use one crop plan for both preview and export so the framing matches
 export class CropPainter {
   readonly #avatars = new Set<HTMLCanvasElement>();
   #layers: Array<HTMLCanvasElement> = [];

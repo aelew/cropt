@@ -183,7 +183,6 @@ function Comments() {
 }
 
 interface CommentProps {
-  // omit the name to show the visitor's avatar
   name?: string;
   headline?: string;
   tone?: number;

@@ -14,7 +14,6 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
     <div className="flex flex-col gap-8 md:gap-12">
       <Tabs defaultValue={views[0].id} className="gap-3">
         <div className="flex items-center gap-3">
-          {/* let tabs scroll to the screen edge without shifting the first tab off the page gutter */}
           <div className="scroll-fade-x scroll-fade-8 min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto max-md:-ml-4 max-md:pl-4">
             <TabsList
               aria-label={`${spec.name} previews`}

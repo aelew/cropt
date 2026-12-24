@@ -14,8 +14,6 @@ export interface StudioContextValue {
   // null means the previews follow the site theme
   previewScheme: PreviewScheme | null;
   setPreviewScheme: (scheme: PreviewScheme) => void;
-
-  // the homepage needs a selection because its URL has no platform
   exportPlatformId: string;
   setExportPlatformId: (id: string) => void;
 }

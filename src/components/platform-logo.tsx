@@ -6,7 +6,6 @@ interface PlatformLogoProps {
   className: string;
 }
 
-// platform marks come from SVGL
 export function PlatformLogo({ id, className }: PlatformLogoProps) {
   const hasDarkLogo = id === 'twitter' || id === 'tiktok';
 

@@ -17,7 +17,6 @@ const MAX_ZOOM = 8;
 // limit preview size to reduce per-frame canvas work
 const PREVIEW_EDGE = 2048;
 
-// keep the provider mounted across platform routes to preserve the photo and crop
 export function StudioProvider({ children }: PropsWithChildren) {
   const cropperRef = useRef<CropperApi>(null);
   const [painter] = useState(() => new CropPainter());
@@ -116,6 +115,5 @@ function PaintOnFrame({ painter, cropperRef }: PaintOnFrameProps) {
     }
   });
 
-  // null means this frame subscription has no UI
   return null;
 }

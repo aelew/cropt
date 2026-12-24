@@ -25,7 +25,6 @@ export function usePhotoIntake(openPhoto: (file: File) => void) {
       }
     };
 
-    // cancel dragover to prevent the browser from opening a dropped file
     const onDragOver = (event: DragEvent) => {
       if (hasFiles(event)) {
         event.preventDefault();

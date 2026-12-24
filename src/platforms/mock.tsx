@@ -102,7 +102,6 @@ const PEOPLE = [
 
 interface StrangerProps {
   size: number;
-  // vary the sample so adjacent avatars can represent different people
   tone?: number;
 }
 
@@ -217,7 +216,6 @@ const SCENES = [
 
 interface PictureProps {
   className?: string;
-  // vary the scene so adjacent mock posts can show different images
   variant?: number;
 }
 

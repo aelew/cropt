@@ -221,7 +221,6 @@ function Member({ className = '', children }: MemberProps) {
 }
 
 interface ChatMessageProps {
-  // omit the name to show the visitor's avatar
   name?: string;
   tone?: number;
   color?: string;
@@ -244,7 +243,6 @@ function ChatMessage({
     <div className="px-4">
       {isReply && (
         <div className="mb-1 flex items-center gap-1 text-sm/4.5">
-          {/* align the reply connector with the avatar center below */}
           <span className="border-mock-dim/50 mt-2.5 ml-4.75 h-3 w-8.25 shrink-0 rounded-tl-md border-t-2 border-l-2" />
           <Avatar size={reply.size} />
           <span className="text-mock-dim min-w-0 truncate">

@@ -11,7 +11,6 @@ export interface AvatarSlot {
 
 export interface PlatformColors {
   page: string;
-  // use the color behind the avatar so the preview reflects edge contrast
   surface: string;
   ink: string;
   strong?: string;
@@ -19,7 +18,6 @@ export interface PlatformColors {
   dim: string;
   line: string;
   fill: string;
-  // use a separate incoming message color if it differs from fill
   bubble?: string;
   raised: string;
   accent: string;
@@ -39,7 +37,6 @@ export interface PlatformSpec {
   upload: {
     // recommended side length in pixels, which also caps exports
     size: number;
-    // omit when the platform does not state a minimum side length
     minimum?: number;
     type: 'image/jpeg' | 'image/png';
     guidance: string;

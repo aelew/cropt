@@ -36,7 +36,6 @@ export function Header() {
 
     const current = nav.querySelector<HTMLElement>('[aria-current="page"]');
 
-    // center the active platform in case it sits outside the visible phone nav
     if (current) {
       const navBox = nav.getBoundingClientRect();
       const box = current.getBoundingClientRect();
@@ -56,7 +55,6 @@ export function Header() {
     let target = getTarget();
     applyPosition(highlight, target);
 
-    // follow layout changes such as breakpoints and font loads without sliding
     const observer = new ResizeObserver(() => {
       const next = getTarget();
       if (next.left === target.left && next.width === target.width) return;
@@ -87,7 +85,6 @@ export function Header() {
           <DeviceNote className="md:hidden" />
         </div>
         <div className="max-md:header-fade max-md:sticky max-md:top-0 max-md:z-20 max-md:[--fade-overhang:1.25rem] md:contents">
-          {/* replace the logo once it scrolls out of view on phones */}
           <Link
             to="/"
             aria-label={`${APP_NAME} home`}
@@ -162,7 +159,6 @@ function getPosition(nav: HTMLElement, element: HTMLElement) {
   };
 }
 
-// hidden spot for pages without an active platform: behind the logo, or past the left edge on phones
 function getRestPosition(nav: HTMLElement, logo: HTMLElement) {
   if (window.matchMedia(PHONE_QUERY).matches) {
     return { left: -48, width: 48, opacity: 0 };

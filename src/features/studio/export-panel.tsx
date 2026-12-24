@@ -62,7 +62,6 @@ export function ExportPanel() {
 }
 
 interface ExportButtonProps extends PlatformExport {
-  // the select beside a compact button already shows the platform name
   isCompact?: boolean;
   className?: string;
 }
