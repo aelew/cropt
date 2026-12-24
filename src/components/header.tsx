@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router';
-import { LockIcon } from 'lucide-react';
+import { ShieldCheckIcon } from 'lucide-react';
 import { useLayoutEffect, useRef } from 'react';
 
 import { PlatformLogo } from '@/components/platform-logo';
@@ -118,7 +118,7 @@ function DeviceNote({ className }: DeviceNoteProps) {
     <p
       className={`text-muted-foreground flex items-center gap-2 text-xs ${className}`}
     >
-      <LockIcon strokeWidth={1.5} aria-hidden className="size-4" />
+      <ShieldCheckIcon strokeWidth={1.5} aria-hidden className="size-4" />
       Photos processed on-device
     </p>
   );
