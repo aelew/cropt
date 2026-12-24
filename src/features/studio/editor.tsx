@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/drawer';
 import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/ui/spinner';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { PHONE_QUERY } from '@/lib/media';
 import { cn } from '@/lib/utils';
 import { CropControls } from './crop-controls';
@@ -31,6 +32,7 @@ import { PhotoPicker } from './photo-picker';
 import { useStudio } from './studio-context';
 import { usePlatformExport } from './use-platform-export';
 import type { PlatformExport } from './use-platform-export';
+import { WithTooltip } from './with-tooltip';
 
 const SAMPLE_PHOTO = '/sample-portrait.jpg';
 
@@ -101,7 +103,7 @@ function EditorPanel() {
   const { hasPhoto, isLoading, isDraggingFile, error } = useStudio();
 
   return (
-    <>
+    <TooltipProvider delay={400}>
       <div className="relative">
         <Cropper.Viewport
           wheel="zoom"
@@ -119,14 +121,15 @@ function EditorPanel() {
           {!hasPhoto && <EmptyMat />}
         </Cropper.Viewport>
         {hasPhoto && (
-          <PhotoPicker
-            variant="secondary"
-            size="sm"
-            className="absolute top-3 right-3 max-md:h-11"
-          >
-            <ImageIcon aria-hidden strokeWidth={1.5} className="md:hidden" />
-            <span className="max-md:sr-only">Replace photo</span>
-          </PhotoPicker>
+          <WithTooltip label="Replace photo">
+            <PhotoPicker
+              variant="secondary"
+              size="icon"
+              className="absolute top-2 right-2 max-md:top-3 max-md:right-3 max-md:size-11"
+            >
+              <ImageIcon aria-hidden strokeWidth={1.5} />
+            </PhotoPicker>
+          </WithTooltip>
         )}
         {isDraggingFile && (
           <div className="border-primary pointer-events-none absolute inset-0 grid place-items-center border-4">
@@ -151,7 +154,7 @@ function EditorPanel() {
           <ExportPanel />
         </div>
       )}
-    </>
+    </TooltipProvider>
   );
 }
 
