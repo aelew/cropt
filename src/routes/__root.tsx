@@ -14,6 +14,7 @@ import { CropMarks } from '@/components/crop-marks';
 import { Header } from '@/components/header';
 import { buttonVariants } from '@/components/ui/button';
 import TanStackQueryDevtools from '@/integrations/tanstack-query/devtools';
+import { APP_NAME } from '@/lib/meta';
 import appCss from '../styles.css?url';
 
 interface RootRouteContext {
@@ -78,7 +79,9 @@ function RootDocument({ children }: PropsWithChildren) {
 
 function NotFound() {
   return (
-    <>
+    <div className="mx-auto max-w-6xl">
+      {/* head() cannot tell that no route matched */}
+      <title>{`Page Not Found | ${APP_NAME}`}</title>
       <Header />
       <main className="px-4 pt-6 pb-20 md:pt-20">
         <div className="cutting-mat relative mx-auto grid aspect-square w-full max-w-sm place-items-center rounded-xl">
@@ -99,6 +102,6 @@ function NotFound() {
           </div>
         </div>
       </main>
-    </>
+    </div>
   );
 }
