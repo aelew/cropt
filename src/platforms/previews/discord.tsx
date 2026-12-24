@@ -13,6 +13,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { cn } from '@/lib/utils';
 import {
   DisplayName,
   FirstName,
@@ -116,21 +117,28 @@ function ProfileCard({ isFull, children }: ProfileCardProps) {
         {isFull ? 'Full profile' : 'Popout'}
       </figcaption>
       <div
-        className={`bg-mock-raised max-w-full overflow-hidden shadow-[0_8px_24px_rgb(0_0_0/0.14)] ${isFull ? 'w-100 rounded-[16px]' : 'w-75 rounded-[8px]'}`}
+        className={cn(
+          'bg-mock-raised max-w-full overflow-hidden shadow-[0_8px_24px_rgb(0_0_0/0.14)]',
+          isFull ? 'w-100 rounded-[16px]' : 'w-75 rounded-[8px]'
+        )}
       >
-        <div className={`bg-[#5b7f8c] ${isFull ? 'h-35' : 'h-26.25'}`} />
+        <div className={cn('bg-[#5b7f8c]', isFull ? 'h-35' : 'h-26.25')} />
         <div className={isFull ? 'px-8 pb-8' : 'px-4 pb-4'}>
           <div
-            className={`bg-mock-raised ring-mock-raised relative w-fit rounded-full ring-6 ${isFull ? '-mt-15' : '-mt-11'}`}
+            className={cn(
+              'bg-mock-raised ring-mock-raised relative w-fit rounded-full ring-6',
+              isFull ? '-mt-15' : '-mt-11'
+            )}
           >
             <Presence size={size}>
               <Avatar size={size} />
             </Presence>
           </div>
           <Name
-            className={
-              isFull ? 'mt-6 block text-2xl/8' : 'mt-2.75 block text-xl/6'
-            }
+            className={cn(
+              'block',
+              isFull ? 'mt-6 text-2xl/8' : 'mt-2.75 text-xl/6'
+            )}
           >
             <Nickname />
           </Name>
@@ -228,9 +236,9 @@ interface MemberProps {
   children: ReactNode;
 }
 
-function Member({ className = '', children }: MemberProps) {
+function Member({ className, children }: MemberProps) {
   return (
-    <div className={`flex h-10.5 items-center gap-3 px-2 ${className}`}>
+    <div className={cn('flex h-10.5 items-center gap-3 px-2', className)}>
       {children}
     </div>
   );
@@ -417,7 +425,10 @@ interface ChannelProps {
 function Channel({ Icon, isActive, children }: ChannelProps) {
   return (
     <p
-      className={`flex h-8 items-center gap-2 px-2 font-medium ${isActive ? '' : 'text-mock-dim'}`}
+      className={cn(
+        'flex h-8 items-center gap-2 px-2 font-medium',
+        !isActive && 'text-mock-dim'
+      )}
     >
       <span className="text-mock-dim">
         <Icon size={20} aria-hidden />

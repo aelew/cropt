@@ -15,6 +15,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { cn } from '@/lib/utils';
 import { DisplayName, FirstName, Username } from '../identity';
 import { Name, Picture, Stranger } from '../mock';
 import { x } from '../specs';
@@ -111,7 +112,10 @@ interface RoundButtonProps {
 function RoundButton({ className, children }: RoundButtonProps) {
   return (
     <span
-      className={`mock-dark:border-[#536471] grid size-9 place-items-center rounded-full border border-[#cfd9de] ${className}`}
+      className={cn(
+        'mock-dark:border-[#536471] grid size-9 place-items-center rounded-full border border-[#cfd9de]',
+        className
+      )}
     >
       {children}
     </span>
@@ -222,7 +226,7 @@ function QuotePost() {
       <p>
         <FirstName /> that was me paying you back for matcha
       </p>
-      <div className={`${embedBorder} mt-3 p-3`}>
+      <div className={cn(embedBorder, 'mt-3 p-3')}>
         <p className="flex items-center gap-1">
           <Avatar size={avatars.quote.size} />
           <Name className="truncate font-bold">
@@ -254,7 +258,10 @@ function Timeline() {
           <p>
             taking pitches on the sausalito ferry today. you have until we dock.
           </p>
-          <Picture variant={1} className={`${embedBorder} mt-3 aspect-video`} />
+          <Picture
+            variant={1}
+            className={cn(embedBorder, 'mt-3 aspect-video')}
+          />
         </Post>
       </div>
     </Column>

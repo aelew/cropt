@@ -10,6 +10,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { cn } from '@/lib/utils';
 import { DisplayName, FirstName } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { linkedin } from '../specs';
@@ -27,7 +28,7 @@ const pill = 'rounded-full border px-2.75 py-1.5 text-sm/4.5 font-semibold';
 function Profile() {
   return (
     <div className="p-3 @xl:p-6">
-      <div className={`${card} mx-auto max-w-[792px] pb-6`}>
+      <div className={cn(card, 'mx-auto max-w-[792px] pb-6')}>
         <Picture className="aspect-[4/1] min-h-28" variant={3} />
         <div className="px-4 @xl:px-6">
           <div className="bg-mock-surface relative -mt-24 w-fit rounded-full p-1">
@@ -56,15 +57,21 @@ function Profile() {
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <span
-              className={`${pill} bg-mock-accent mock-dark:bg-mock-link mock-dark:text-black/90 border-transparent text-white`}
+              className={cn(
+                pill,
+                'bg-mock-accent mock-dark:bg-mock-link mock-dark:text-black/90 border-transparent text-white'
+              )}
             >
               Connect
             </span>
-            <span className={`${pill} border-mock-link text-mock-link`}>
+            <span className={cn(pill, 'border-mock-link text-mock-link')}>
               Message
             </span>
             <span
-              className={`${pill} border-mock-dim text-mock-dim @max-xs:hidden`}
+              className={cn(
+                pill,
+                'border-mock-dim text-mock-dim @max-xs:hidden'
+              )}
             >
               More
             </span>
@@ -135,7 +142,7 @@ function Count({ Icon, children }: CountProps) {
 function Feed() {
   return (
     <div className="flex flex-wrap items-start justify-center gap-3 p-3 @xl:gap-6 @xl:p-6">
-      <aside className={`${card} w-54 pb-4 @max-2xl:w-full`}>
+      <aside className={cn(card, 'w-54 pb-4 @max-2xl:w-full')}>
         <Picture className="h-14" variant={3} />
         <div className="px-4">
           <div className="bg-mock-surface relative -mt-6 w-fit rounded-full p-0.5">
@@ -152,7 +159,9 @@ function Feed() {
           </p>
         </div>
       </aside>
-      <div className={`${card} w-full max-w-[552px] flex-1 @max-2xl:flex-none`}>
+      <div
+        className={cn(card, 'w-full max-w-[552px] flex-1 @max-2xl:flex-none')}
+      >
         <Post picture="aspect-[5/3]" />
       </div>
     </div>
@@ -163,7 +172,10 @@ function Comments() {
   return (
     <div className="p-3 @xl:p-6">
       <div
-        className={`${card} mx-auto flex max-w-[552px] flex-col gap-4 px-3 py-4`}
+        className={cn(
+          card,
+          'mx-auto flex max-w-[552px] flex-col gap-4 px-3 py-4'
+        )}
       >
         <Comment
           name="Amara Osei"
@@ -210,7 +222,7 @@ function Comment({
   const { size } = avatars.comment;
 
   return (
-    <div className={`flex gap-2 ${isReply ? 'pl-10' : ''}`}>
+    <div className={cn('flex gap-2', isReply && 'pl-10')}>
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1 text-sm/5">
         <div className="flex h-5 items-start gap-1">
@@ -260,7 +272,10 @@ function Messages() {
   return (
     <div className="p-3 @xl:p-6">
       <div
-        className={`${card} grid grid-cols-1 text-sm/5 @2xl:grid-cols-[18rem_1fr]`}
+        className={cn(
+          card,
+          'grid grid-cols-1 text-sm/5 @2xl:grid-cols-[18rem_1fr]'
+        )}
       >
         <div className="border-mock-line @2xl:border-r">
           <p className="border-mock-line border-b px-4 py-3 font-semibold">

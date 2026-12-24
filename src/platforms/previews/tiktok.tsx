@@ -16,6 +16,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { cn } from '@/lib/utils';
 import { DisplayName, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { tiktok } from '../specs';
@@ -109,7 +110,10 @@ interface RoundButtonProps {
 function RoundButton({ Icon, className }: RoundButtonProps) {
   return (
     <span
-      className={`bg-mock-fill grid size-11 place-items-center rounded-full ${className}`}
+      className={cn(
+        'bg-mock-fill grid size-11 place-items-center rounded-full',
+        className
+      )}
     >
       <Icon size={20} aria-hidden />
     </span>
@@ -125,7 +129,10 @@ interface TabProps {
 function Tab({ icon, isActive, children }: TabProps) {
   return (
     <span
-      className={`-mb-px flex h-11 items-center gap-1 @[688px]:px-8 @max-xs:[&>svg]:hidden ${isActive ? 'text-mock-ink border-mock-ink border-b-2' : ''}`}
+      className={cn(
+        '-mb-px flex h-11 items-center gap-1 @[688px]:px-8 @max-xs:[&>svg]:hidden',
+        isActive && 'text-mock-ink border-mock-ink border-b-2'
+      )}
     >
       {icon}
       {children}
@@ -237,7 +244,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
   const { size } = isReply ? avatars.reply : avatars.comment;
 
   return (
-    <div className={`flex gap-2 ${isReply ? 'pl-13' : ''}`}>
+    <div className={cn('flex gap-2', isReply && 'pl-13')}>
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1">
         <p className="text-mock-strong text-[13px]/5.25 font-medium tracking-[0.126px]">
@@ -248,7 +255,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
         </p>
         <p className="text-mock-dim mt-1.5 flex items-center gap-3 text-sm/5.25">
           <span className="text-[13px] opacity-[0.667]">{time}</span>
-          <span className={isReply ? 'text-[13px] font-medium' : 'font-medium'}>
+          <span className={cn('font-medium', isReply && 'text-[13px]')}>
             Reply
           </span>
           <span className="ml-auto flex items-center gap-1">

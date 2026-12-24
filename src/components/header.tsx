@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PlatformLogo } from '@/components/platform-logo';
 import { PHONE_QUERY } from '@/lib/media';
 import { APP_NAME } from '@/lib/meta';
+import { cn } from '@/lib/utils';
 import { platforms } from '@/platforms/specs';
 
 // on phones, display: contents lets only the platform row stick
@@ -192,7 +193,10 @@ interface DeviceNoteProps {
 function DeviceNote({ className }: DeviceNoteProps) {
   return (
     <p
-      className={`text-muted-foreground flex items-center gap-1 text-xs ${className}`}
+      className={cn(
+        'text-muted-foreground flex items-center gap-1 text-xs',
+        className
+      )}
     >
       <ShieldCheckIcon strokeWidth={1.5} aria-hidden className="size-4" />
       Photos processed on-device

@@ -15,6 +15,7 @@ import {
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { cn } from '@/lib/utils';
 import { DisplayName, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { youtube } from '../specs';
@@ -37,7 +38,10 @@ interface SubscribeButtonProps {
 function SubscribeButton({ className }: SubscribeButtonProps) {
   return (
     <span
-      className={`bg-mock-ink text-mock-surface flex h-10 w-fit shrink-0 items-center rounded-full px-4 text-sm font-medium ${className}`}
+      className={cn(
+        'bg-mock-ink text-mock-surface flex h-10 w-fit shrink-0 items-center rounded-full px-4 text-sm font-medium',
+        className
+      )}
     >
       Subscribe
     </span>
@@ -96,7 +100,7 @@ function Channel() {
       </div>
       <div className="mt-6 grid gap-4 @xl:grid-cols-3">
         {channelVideos.map(({ title, length, variant }, index) => (
-          <div key={title} className={index > 0 ? '@max-xl:hidden' : ''}>
+          <div key={title} className={cn(index > 0 && '@max-xl:hidden')}>
             <Thumbnail variant={variant} length={length} />
             <p className="mt-2 text-sm/5 font-medium">{title}</p>
           </div>
@@ -312,7 +316,7 @@ function Comment({
   const { size } = isReply ? avatars.reply : avatars.comment;
 
   return (
-    <div className={`flex gap-4 ${isReply ? 'pl-13' : ''}`}>
+    <div className={cn('flex gap-4', isReply && 'pl-13')}>
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1 text-sm/5">
         <p>

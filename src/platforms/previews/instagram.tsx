@@ -17,6 +17,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { cn } from '@/lib/utils';
 import { DisplayName, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { instagram } from '../specs';
@@ -45,7 +46,7 @@ function Profile() {
             <Avatar size={avatars.profile.mobileSize} />
           </div>
           <div
-            className={`${storyRing} -mx-1.75 shrink-0 p-0.75 @max-xl:hidden`}
+            className={cn(storyRing, '-mx-1.75 shrink-0 p-0.75 @max-xl:hidden')}
           >
             <div className="bg-mock-surface rounded-full p-1">
               <Avatar size={avatars.profile.size} />
@@ -142,7 +143,7 @@ function Stats({ className }: BlockProps) {
 
 function Bio({ className }: BlockProps) {
   return (
-    <div className={`text-sm/4.5 ${className}`}>
+    <div className={cn('text-sm/4.5', className)}>
       <p>
         sf • founder <span className="text-mock-link">@slopnet</span>
       </p>
@@ -159,7 +160,7 @@ function Post({ picture }: PostProps) {
   return (
     <article className="text-sm/4.5">
       <header className="flex items-center gap-3 py-3.25 pr-2.25 pl-3.25">
-        <span className={`${storyRing} -m-1.25 p-0.5`}>
+        <span className={cn(storyRing, '-m-1.25 p-0.5')}>
           <span className="bg-mock-surface block rounded-full p-0.75">
             <Avatar size={avatars.post.size} />
           </span>
@@ -254,7 +255,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
   const { size } = avatars.comment;
 
   return (
-    <div className={`flex gap-3 ${isReply ? 'pl-11' : ''}`}>
+    <div className={cn('flex gap-3', isReply && 'pl-11')}>
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1 text-sm/4.5">
         <p className="flex items-center gap-1">
