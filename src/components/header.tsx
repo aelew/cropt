@@ -82,7 +82,13 @@ export function Header() {
             activeOptions={{ exact: true }}
             className="focus-visible:ring-ring flex h-full items-center gap-2 rounded-md transition-opacity duration-200 outline-none hover:opacity-85 focus-visible:ring-2 md:h-9"
           >
-            <img src="/favicon.svg" alt="" width={28} height={28} />
+            <svg aria-hidden width={28} height={28} viewBox="0 0 32 32">
+              <path
+                fill="currentColor"
+                d="M5 3h13a4 4 0 0 1 4 4v2a13 13 0 0 0-13 13H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"
+              />
+              <circle cx="22" cy="22" r="9" fill="#3b82f6" />
+            </svg>
             <span className="headline text-lg">{APP_NAME}</span>
           </Link>
           <DeviceNote className="md:hidden" />
