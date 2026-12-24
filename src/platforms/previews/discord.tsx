@@ -99,30 +99,35 @@ function ProfileCard({ isFull, children }: ProfileCardProps) {
   const { size } = isFull ? avatars.fullProfile : avatars.popout;
 
   return (
-    <div
-      className={`bg-mock-raised overflow-hidden shadow-[0_8px_24px_rgb(0_0_0/0.14)] ${isFull ? 'w-100 rounded-[16px]' : 'w-75 rounded-[8px]'}`}
-    >
-      <div className={`bg-[#5b7f8c] ${isFull ? 'h-35' : 'h-26.25'}`} />
-      <div className={isFull ? 'px-8 pb-8' : 'px-4 pb-4'}>
-        <div
-          className={`bg-mock-raised ring-mock-raised relative w-fit rounded-full ring-6 ${isFull ? '-mt-15' : '-mt-11'}`}
-        >
-          <Presence size={size}>
-            <Avatar size={size} />
-          </Presence>
+    <figure className="max-w-full">
+      <figcaption className="text-mock-dim mb-2 text-xs font-medium">
+        {isFull ? 'Full profile' : 'Popout'}
+      </figcaption>
+      <div
+        className={`bg-mock-raised max-w-full overflow-hidden shadow-[0_8px_24px_rgb(0_0_0/0.14)] ${isFull ? 'w-100 rounded-[16px]' : 'w-75 rounded-[8px]'}`}
+      >
+        <div className={`bg-[#5b7f8c] ${isFull ? 'h-35' : 'h-26.25'}`} />
+        <div className={isFull ? 'px-8 pb-8' : 'px-4 pb-4'}>
+          <div
+            className={`bg-mock-raised ring-mock-raised relative w-fit rounded-full ring-6 ${isFull ? '-mt-15' : '-mt-11'}`}
+          >
+            <Presence size={size}>
+              <Avatar size={size} />
+            </Presence>
+          </div>
+          <Name
+            className={
+              isFull ? 'mt-6 block text-2xl/8' : 'mt-2.75 block text-xl/6'
+            }
+          >
+            cole
+          </Name>
+          <span className="text-mock-strong block text-sm/4.5">colevenn</span>
+          <p className="mt-3 text-sm/4.5">in sf. building an ai calendar.</p>
+          {children}
         </div>
-        <Name
-          className={
-            isFull ? 'mt-6 block text-2xl/8' : 'mt-2.75 block text-xl/6'
-          }
-        >
-          cole
-        </Name>
-        <span className="text-mock-strong block text-sm/4.5">colevenn</span>
-        <p className="mt-3 text-sm/4.5">in sf. building an ai calendar.</p>
-        {children}
       </div>
-    </div>
+    </figure>
   );
 }
 
