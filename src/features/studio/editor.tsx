@@ -246,7 +246,7 @@ function EmptyMat() {
           <img
             src={SAMPLE_PHOTO}
             alt=""
-            className="size-5 rounded-full object-cover"
+            className="size-5 rounded-full object-cover object-left"
           />{' '}
           Try a sample photo
         </Button>
