@@ -8,17 +8,22 @@ import { platforms } from '@/platforms/specs';
 
 // on phones, display: contents lets only the platform row stick
 export function Header() {
+  const highlightRef = useRef<HTMLSpanElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
-  const previousHighlight = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const pathname = useLocation({ select: (location) => location.pathname });
 
-  // center the active platform in case it sits outside the visible phone nav
   useLayoutEffect(() => {
+    const highlight = highlightRef.current;
+    const logo = logoRef.current;
     const nav = navRef.current;
-    const current = nav?.querySelector<HTMLElement>('[aria-current="page"]');
 
-    if (nav && current) {
+    if (!highlight || !logo || !nav) return;
+
+    const current = nav.querySelector<HTMLElement>('[aria-current="page"]');
+
+    // center the active platform in case it sits outside the visible phone nav
+    if (current) {
       const navBox = nav.getBoundingClientRect();
       const box = current.getBoundingClientRect();
 
@@ -26,36 +31,30 @@ export function Header() {
         box.left + box.width / 2 - navBox.left - navBox.width / 2;
     }
 
-    const highlight = current?.querySelector<HTMLElement>('[data-highlight]');
-    const previous = previousHighlight.current;
-
-    previousHighlight.current = highlight ?? null;
-
-    if (
-      !highlight ||
-      previous === highlight ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
+    // first placement starts from rest so the highlight slides in on load
+    if (!highlight.style.width) {
+      moveInstantly(highlight, getRestPosition(nav, logo));
     }
 
-    const to = highlight.getBoundingClientRect();
-    const mobile = window.matchMedia('(width < 48rem)').matches;
-    const origin = previous ?? (mobile ? null : logoRef.current);
-    const from = origin?.getBoundingClientRect();
-    const start = from
-      ? `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`
-      : `translateX(${-to.right}px)`;
+    const getTarget = () =>
+      current ? getPosition(nav, current) : getRestPosition(nav, logo);
 
-    const animation = highlight.animate(
-      [
-        { opacity: previous ? 1 : 0, transform: start },
-        { opacity: 1, transform: 'none' }
-      ],
-      { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-    );
+    let target = getTarget();
+    applyPosition(highlight, target);
 
-    return () => animation.cancel();
+    // follow layout changes such as breakpoints and font loads without sliding
+    const observer = new ResizeObserver(() => {
+      const next = getTarget();
+      if (next.left === target.left && next.width === target.width) return;
+
+      target = next;
+      moveInstantly(highlight, target);
+    });
+
+    observer.observe(nav);
+    if (current) observer.observe(current);
+
+    return () => observer.disconnect();
   }, [pathname]);
 
   return (
@@ -83,24 +82,26 @@ export function Header() {
           <nav
             ref={navRef}
             aria-label="Platforms"
-            className="flex min-w-0 [scrollbar-width:none] max-md:justify-center-safe max-md:overflow-x-auto max-md:px-2 md:h-full md:flex-1 md:items-center"
+            className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:justify-center-safe max-md:overflow-x-auto max-md:px-2 md:h-full md:flex-1 md:items-center"
           >
+            <span
+              ref={highlightRef}
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 -z-10 my-auto h-10 opacity-0 transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.2,0,0,1)] md:h-8"
+            >
+              <span className="bg-muted absolute inset-x-1 inset-y-0 rounded-lg md:inset-x-0.5 md:rounded-md" />
+            </span>
             {platforms.map(({ id, name, path }) => (
               <Link
                 key={id}
                 to={path}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted relative isolate flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9"
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9"
               >
                 <PlatformLogo
                   id={id}
                   className="size-6 shrink-0 transition-transform max-md:group-active:scale-90 md:size-4"
                 />
                 <span className="max-md:sr-only">{name}</span>
-                <span
-                  aria-hidden
-                  data-highlight
-                  className="bg-muted pointer-events-none absolute inset-x-1 -z-10 h-10 origin-left rounded-lg opacity-0 group-aria-[current=page]:opacity-100 md:inset-x-0.5 md:h-8 md:rounded-md"
-                />
               </Link>
             ))}
           </nav>
@@ -109,6 +110,50 @@ export function Header() {
       </div>
     </header>
   );
+}
+
+interface HighlightPosition {
+  left: number;
+  width: number;
+  opacity: number;
+}
+
+function getPosition(nav: HTMLElement, element: HTMLElement) {
+  const navBox = nav.getBoundingClientRect();
+  const box = element.getBoundingClientRect();
+
+  return {
+    left: box.left - navBox.left + nav.scrollLeft,
+    width: box.width,
+    opacity: 1
+  };
+}
+
+// hidden spot for pages without an active platform: behind the logo, or past the left edge on phones
+function getRestPosition(nav: HTMLElement, logo: HTMLElement) {
+  if (window.matchMedia('(width < 48rem)').matches) {
+    return { left: -48, width: 48, opacity: 0 };
+  }
+
+  return { ...getPosition(nav, logo), opacity: 0 };
+}
+
+function applyPosition(
+  highlight: HTMLElement,
+  { left, width, opacity }: HighlightPosition
+) {
+  highlight.style.transform = `translateX(${left}px)`;
+  highlight.style.width = `${width}px`;
+  highlight.style.opacity = `${opacity}`;
+}
+
+function moveInstantly(highlight: HTMLElement, position: HighlightPosition) {
+  highlight.style.transition = 'none';
+  applyPosition(highlight, position);
+
+  // force a reflow so the browser commits this position before transitions return
+  highlight.getBoundingClientRect();
+  highlight.style.transition = '';
 }
 
 interface DeviceNoteProps {
