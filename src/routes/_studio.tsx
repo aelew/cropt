@@ -2,6 +2,7 @@ import { createFileRoute, Outlet } from '@tanstack/react-router';
 
 import { Header } from '@/components/header';
 import { PlatformLogo } from '@/components/platform-logo';
+import { DropOverlay } from '@/features/studio/drop-overlay';
 import { Editor } from '@/features/studio/editor';
 import { StudioProvider } from '@/features/studio/studio-provider';
 import type { PlatformId } from '@/platforms/specs';
@@ -42,6 +43,7 @@ function StudioLayout() {
           </div>
         </main>
       </div>
+      <DropOverlay />
     </StudioProvider>
   );
 }

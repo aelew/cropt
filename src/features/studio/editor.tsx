@@ -11,7 +11,6 @@ import { useEffect, useState } from 'react';
 
 import { Avatar } from '@/components/avatar';
 import { CropMarks } from '@/components/crop-marks';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Drawer,
@@ -100,7 +99,7 @@ function MobileEditor() {
 }
 
 function EditorPanel() {
-  const { hasPhoto, isLoading, isDraggingFile, error } = useStudio();
+  const { hasPhoto, isLoading, error } = useStudio();
 
   return (
     <TooltipProvider delay={400}>
@@ -132,11 +131,6 @@ function EditorPanel() {
               <ImageIcon aria-hidden strokeWidth={1.5} />
             </PhotoPicker>
           </WithTooltip>
-        )}
-        {isDraggingFile && (
-          <div className="border-primary pointer-events-none absolute inset-0 grid place-items-center border-4">
-            <Badge>Drop to use this photo</Badge>
-          </div>
         )}
       </div>
 
