@@ -3,7 +3,6 @@ import { useRouter } from '@tanstack/react-router';
 import * as Cropper from '@zriz/react/cropper';
 import {
   ChevronDownIcon,
-  CircleAlertIcon,
   CropIcon,
   ImageIcon,
   ImageUpIcon
@@ -12,7 +11,6 @@ import { useEffect, useState } from 'react';
 
 import { Avatar } from '@/components/avatar';
 import { CropMarks } from '@/components/crop-marks';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -24,17 +22,20 @@ import {
 } from '@/components/ui/drawer';
 import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/ui/spinner';
+import { PHONE_QUERY } from '@/lib/media';
 import { cn } from '@/lib/utils';
 import { CropControls } from './crop-controls';
+import { ErrorAlert } from './error-alert';
 import { ExportButton, ExportError, ExportPanel } from './export-panel';
 import { PhotoPicker } from './photo-picker';
 import { useStudio } from './studio-context';
 import { usePlatformExport } from './use-platform-export';
+import type { PlatformExport } from './use-platform-export';
 
 const SAMPLE_PHOTO = '/sample-portrait.jpg';
 
 export function Editor() {
-  const isMobile = useMediaQuery('(width < 48rem)', {});
+  const isMobile = useMediaQuery(PHONE_QUERY, {});
   const { hasPhoto } = useStudio();
 
   if (hasPhoto && isMobile) {
@@ -136,10 +137,7 @@ function EditorPanel() {
 
       {error && (
         <div className="p-3 md:p-4">
-          <Alert variant="destructive">
-            <CircleAlertIcon />
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
+          <ErrorAlert>{error}</ErrorAlert>
         </div>
       )}
 
@@ -158,7 +156,7 @@ function EditorPanel() {
 }
 
 interface DockBarProps {
-  platformExport: ReturnType<typeof usePlatformExport>;
+  platformExport: PlatformExport;
   isOpen: boolean;
 }
 

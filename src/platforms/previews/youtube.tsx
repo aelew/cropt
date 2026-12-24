@@ -23,7 +23,17 @@ const { avatars } = youtube;
 
 const VIDEO_TITLE = 'i moved my ai startup to a tahoe cabin';
 
-function SubscribeButton({ className = '' }: { className?: string }) {
+const channelVideos = [
+  { title: VIDEO_TITLE, length: '18:35', variant: 2 },
+  { title: 'a stove for a very small room', length: '12:08', variant: 4 },
+  { title: 'what the first winter broke', length: '24:51', variant: 0 }
+];
+
+interface SubscribeButtonProps {
+  className: string;
+}
+
+function SubscribeButton({ className }: SubscribeButtonProps) {
   return (
     <span
       className={`bg-mock-ink text-mock-surface flex h-10 w-fit shrink-0 items-center rounded-full px-4 text-sm font-medium ${className}`}
@@ -82,13 +92,9 @@ function Channel() {
         <span className="py-3 @max-md:hidden">Posts</span>
       </div>
       <div className="mt-6 grid gap-4 @xl:grid-cols-3">
-        {[
-          { title: VIDEO_TITLE, length: '18:35' },
-          { title: 'a stove for a very small room', length: '12:08' },
-          { title: 'what the first winter broke', length: '24:51' }
-        ].map(({ title, length }, index) => (
+        {channelVideos.map(({ title, length, variant }, index) => (
           <div key={title} className={index > 0 ? '@max-xl:hidden' : ''}>
-            <Thumbnail variant={[2, 4, 0][index]} length={length} />
+            <Thumbnail variant={variant} length={length} />
             <p className="mt-2 text-sm/5 font-medium">{title}</p>
           </div>
         ))}
@@ -322,11 +328,11 @@ function Comment({
           <ThumbsDownIcon size={17} aria-hidden className="ml-2" />
           <span className="ml-4 text-xs font-medium">Reply</span>
         </p>
-        {replies ? (
+        {replies && (
           <p className="text-mock-link mt-3 flex items-center gap-1.5 font-medium">
             <ChevronUpIcon size={18} aria-hidden /> {replies}
           </p>
-        ) : null}
+        )}
       </div>
     </div>
   );

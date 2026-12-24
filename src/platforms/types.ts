@@ -1,9 +1,12 @@
 import type { ComponentType } from 'react';
 
+export type PreviewScheme = 'light' | 'dark';
+
 export interface AvatarSlot {
   label: string;
   // use desktop web measurements in CSS pixels
   size: number;
+  mobileSize?: number;
 }
 
 export interface PlatformColors {
@@ -31,7 +34,7 @@ export interface PlatformSpec {
   intro: string;
   font: string;
   displayFont?: string;
-  colors: Record<'light' | 'dark', PlatformColors>;
+  colors: Record<PreviewScheme, PlatformColors>;
   avatars: Record<string, AvatarSlot>;
   upload: {
     // recommended side length in pixels, which also caps exports

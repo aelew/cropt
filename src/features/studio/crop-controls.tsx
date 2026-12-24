@@ -142,13 +142,13 @@ function announceTurn(value: CropValue, { previous, reason }: CommitDetails) {
     return 'Crop reset';
   }
 
-  // null means no announcement because sliders announce their own values
   if (value.mirrored !== previous.mirrored) {
     return value.quarterTurns === previous.quarterTurns
       ? 'Flipped horizontally'
       : 'Flipped vertically';
   }
 
+  // null means no announcement because sliders announce their own values
   return value.quarterTurns === previous.quarterTurns
     ? null
     : 'Turned 90 degrees';

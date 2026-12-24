@@ -1,18 +1,18 @@
-import { createFileRoute, Outlet, useLocation } from '@tanstack/react-router';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 
 import { Header } from '@/components/header';
 import { PlatformLogo } from '@/components/platform-logo';
 import { Editor } from '@/features/studio/editor';
 import { StudioProvider } from '@/features/studio/studio-provider';
-import { platforms } from '@/platforms/specs';
+import type { PlatformId } from '@/platforms/specs';
+import { useRoutePlatform } from '@/platforms/use-route-platform';
 
 export const Route = createFileRoute('/_studio')({
   component: StudioLayout
 });
 
 function StudioLayout() {
-  const pathname = useLocation({ select: (location) => location.pathname });
-  const platform = platforms.find(({ path }) => path === pathname);
+  const platform = useRoutePlatform();
 
   return (
     <StudioProvider>
@@ -47,7 +47,7 @@ function StudioLayout() {
 }
 
 interface PageIntroProps {
-  platformId?: (typeof platforms)[number]['id'];
+  platformId?: PlatformId;
   title: string;
   text: string;
 }

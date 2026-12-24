@@ -2,13 +2,14 @@ import { useCropperFrame } from '@zriz/react';
 import type { Cropper as CropperApi } from '@zriz/react';
 import * as Cropper from '@zriz/react/cropper';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, RefObject } from 'react';
 
 import { platforms } from '@/platforms/specs';
+import type { PreviewScheme } from '@/platforms/types';
 import { CropPainter } from './crop-painter';
 import { NOT_AN_IMAGE, photoErrorMessage } from './photo-errors';
 import { StudioContext } from './studio-context';
-import type { PreviewScheme, StudioContextValue } from './studio-context';
+import type { StudioContextValue } from './studio-context';
 import { usePhotoIntake } from './use-photo-intake';
 
 const MAX_ZOOM = 8;
@@ -81,10 +82,9 @@ export function StudioProvider({ children }: PropsWithChildren) {
       onLoad={() => {
         const cropper = cropperRef.current;
 
-        // reset the crop because Zriz would apply the last photo's crop to the new photo
-        cropper?.reset({ emit: false });
-
         if (cropper) {
+          // reset the crop because Zriz would apply the last photo's crop to the new photo
+          cropper.reset({ emit: false });
           painter.paint(cropper);
         }
 
@@ -104,7 +104,7 @@ export function StudioProvider({ children }: PropsWithChildren) {
 
 interface PaintOnFrameProps {
   painter: CropPainter;
-  cropperRef: React.RefObject<CropperApi | null>;
+  cropperRef: RefObject<CropperApi | null>;
 }
 
 function PaintOnFrame({ painter, cropperRef }: PaintOnFrameProps) {

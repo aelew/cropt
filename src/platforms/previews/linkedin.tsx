@@ -6,6 +6,7 @@ import {
   SendIcon,
   ThumbsUpIcon
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
@@ -112,7 +113,7 @@ function Post({ picture }: PostProps) {
 }
 
 interface CountProps {
-  Icon: typeof ThumbsUpIcon;
+  Icon: LucideIcon;
   children: ReactNode;
 }
 

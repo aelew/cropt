@@ -304,3 +304,6 @@ export const platforms = [
   tiktok,
   youtube
 ] satisfies Array<PlatformSpec>;
+
+export type Platform = (typeof platforms)[number];
+export type PlatformId = Platform['id'];

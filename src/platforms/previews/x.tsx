@@ -11,7 +11,8 @@ import {
   Repeat2Icon,
   UploadIcon
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react';
+import type { PropsWithChildren, ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
 import { Name, Picture, Stranger } from '../mock';
@@ -20,7 +21,13 @@ import type { PreviewView } from '../types';
 
 const { avatars } = x;
 
-function Column({ children }: { children: ReactNode }) {
+const POST_TEXT =
+  'just hit $12k ARR. one $10 payment and a very strong feeling about next week';
+
+const embedBorder =
+  'mock-dark:border-[#2f3336] rounded-2xl border border-[#cfd9de]';
+
+function Column({ children }: PropsWithChildren) {
   return (
     <div className="border-mock-line mx-auto max-w-[600px] text-[15px]/5 @[601px]:border-x">
       {children}
@@ -92,13 +99,12 @@ function Profile() {
   );
 }
 
-function RoundButton({
-  className,
-  children
-}: {
+interface RoundButtonProps {
   className: string;
   children: ReactNode;
-}) {
+}
+
+function RoundButton({ className, children }: RoundButtonProps) {
   return (
     <span
       className={`mock-dark:border-[#536471] grid size-9 place-items-center rounded-full border border-[#cfd9de] ${className}`}
@@ -171,7 +177,7 @@ function Post({
 }
 
 interface ActionProps {
-  Icon: typeof HeartIcon;
+  Icon: LucideIcon;
   children: ReactNode;
 }
 
@@ -191,10 +197,7 @@ function VisitorPost() {
       time="2h"
       counts={['14', '9', '128', '4.1K']}
     >
-      <p>
-        just hit $12k ARR. one $10 payment and a very strong feeling about next
-        week
-      </p>
+      <p>{POST_TEXT}</p>
     </Post>
   );
 }
@@ -209,16 +212,13 @@ function QuotePost() {
       counts={['3', '1', '42', '1.8K']}
     >
       <p>Cole that was me paying you back for matcha</p>
-      <div className="mock-dark:border-[#2f3336] mt-3 rounded-2xl border border-[#cfd9de] p-3">
+      <div className={`${embedBorder} mt-3 p-3`}>
         <p className="flex items-center gap-1">
           <Avatar size={avatars.quote.size} />
           <Name className="shrink-0 font-bold">Cole Venn</Name>
           <span className="text-mock-dim truncate">@colevenn · 2h</span>
         </p>
-        <p className="mt-1">
-          just hit $12k ARR. one $10 payment and a very strong feeling about
-          next week
-        </p>
+        <p className="mt-1">{POST_TEXT}</p>
       </div>
     </Post>
   );
@@ -240,10 +240,7 @@ function Timeline() {
           <p>
             taking pitches on the sausalito ferry today. you have until we dock.
           </p>
-          <Picture
-            variant={1}
-            className="mock-dark:border-[#2f3336] mt-3 aspect-video rounded-2xl border border-[#cfd9de]"
-          />
+          <Picture variant={1} className={`${embedBorder} mt-3 aspect-video`} />
         </Post>
       </div>
     </Column>

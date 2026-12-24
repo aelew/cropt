@@ -6,9 +6,7 @@ import { LinkedinGlance } from './previews/linkedin';
 import { TiktokGlance } from './previews/tiktok';
 import { XGlance } from './previews/x';
 import { YoutubeGlance } from './previews/youtube';
-import type { platforms } from './specs';
-
-type PlatformId = (typeof platforms)[number]['id'];
+import type { PlatformId } from './specs';
 
 export const glances: Record<PlatformId, ComponentType> = {
   instagram: InstagramGlance,

@@ -9,7 +9,8 @@ import {
   UsersIcon,
   Volume2Icon
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react';
+import type { PropsWithChildren, ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
 import { Meta, Name, Stranger } from '../mock';
@@ -18,22 +19,18 @@ import type { PreviewView } from '../types';
 
 const { avatars } = discord;
 
-interface AvatarSlotProps {
+interface PresenceProps {
   size: number;
   children: ReactNode;
 }
 
 // use a mask so the actual row color shows through translucent selections
-function Presence({ size, children }: AvatarSlotProps) {
-  const badge = size >= avatars.popout.size ? size * 0.2 : 10;
-  const inset =
-    size === avatars.fullProfile.size
-      ? 8
-      : size === avatars.popout.size
-        ? 4
-        : 0;
+function Presence({ size, children }: PresenceProps) {
+  const isProfile = size >= avatars.popout.size;
+  const badge = isProfile ? size * 0.2 : 10;
+  const inset = getPresenceInset(size);
   const center = size - inset - badge / 2;
-  const radius = badge / 2 + (size >= avatars.popout.size ? 6 : 3);
+  const radius = badge / 2 + (isProfile ? 6 : 3);
 
   return (
     <span className="relative block w-fit shrink-0">
@@ -53,18 +50,27 @@ function Presence({ size, children }: AvatarSlotProps) {
   );
 }
 
-function Profile() {
-  const { popout, fullProfile } = avatars;
+function getPresenceInset(size: number) {
+  switch (size) {
+    case avatars.fullProfile.size:
+      return 8;
+    case avatars.popout.size:
+      return 4;
+    default:
+      return 0;
+  }
+}
 
+function Profile() {
   return (
     <div className="flex flex-wrap items-start justify-center gap-6 px-4 py-6 @2xl:py-10">
-      <ProfileCard size={popout.size}>
+      <ProfileCard>
         <p className="bg-mock-fill text-mock-dim mt-4 flex items-center rounded-lg px-3 py-2.5 text-sm">
           Message @colevenn
           <SmileIcon size={20} aria-hidden className="ml-auto" />
         </p>
       </ProfileCard>
-      <ProfileCard size={fullProfile.size}>
+      <ProfileCard isFull>
         <div className="mt-4 flex gap-2 text-sm/4.5 font-medium">
           <span className="bg-mock-accent rounded-lg px-4 py-1.75 text-white">
             Message
@@ -84,24 +90,31 @@ function Profile() {
   );
 }
 
-function ProfileCard({ size, children }: AvatarSlotProps) {
-  const full = size === avatars.fullProfile.size;
+interface ProfileCardProps {
+  isFull?: boolean;
+  children: ReactNode;
+}
+
+function ProfileCard({ isFull, children }: ProfileCardProps) {
+  const { size } = isFull ? avatars.fullProfile : avatars.popout;
 
   return (
     <div
-      className={`bg-mock-raised overflow-hidden shadow-[0_8px_24px_rgb(0_0_0/0.14)] ${full ? 'w-100 rounded-[16px]' : 'w-75 rounded-[8px]'}`}
+      className={`bg-mock-raised overflow-hidden shadow-[0_8px_24px_rgb(0_0_0/0.14)] ${isFull ? 'w-100 rounded-[16px]' : 'w-75 rounded-[8px]'}`}
     >
-      <div className={`bg-[#5b7f8c] ${full ? 'h-35' : 'h-26.25'}`} />
-      <div className={full ? 'px-8 pb-8' : 'px-4 pb-4'}>
+      <div className={`bg-[#5b7f8c] ${isFull ? 'h-35' : 'h-26.25'}`} />
+      <div className={isFull ? 'px-8 pb-8' : 'px-4 pb-4'}>
         <div
-          className={`bg-mock-raised ring-mock-raised relative w-fit rounded-full ring-6 ${full ? '-mt-15' : '-mt-11'}`}
+          className={`bg-mock-raised ring-mock-raised relative w-fit rounded-full ring-6 ${isFull ? '-mt-15' : '-mt-11'}`}
         >
           <Presence size={size}>
             <Avatar size={size} />
           </Presence>
         </div>
         <Name
-          className={full ? 'mt-6 block text-2xl/8' : 'mt-2.75 block text-xl/6'}
+          className={
+            isFull ? 'mt-6 block text-2xl/8' : 'mt-2.75 block text-xl/6'
+          }
         >
           cole
         </Name>
@@ -125,21 +138,7 @@ function ServerChat() {
       </div>
       <div className="grid @2xl:grid-cols-[1fr_15rem]">
         <div className="flex min-w-0 flex-col justify-end gap-4.25 pt-5">
-          <ChatMessage name="mossy" tone={1} color="#c06a3d" time="9:38 PM">
-            is the agent live?
-          </ChatMessage>
-          <ChatMessage time="9:41 PM">
-            yeah i’m booking the calls manually
-          </ChatMessage>
-          <ChatMessage
-            name="kestrel"
-            tone={3}
-            color="#3b8f6b"
-            time="9:42 PM"
-            isReply
-          >
-            go to bed cole
-          </ChatMessage>
+          <ServerMessages />
           <ChatInput>Message #general</ChatInput>
         </div>
         <div className="border-mock-line px-2 pt-5 pb-4 @max-2xl:border-t @2xl:border-l">
@@ -173,12 +172,29 @@ function ServerChat() {
   );
 }
 
-interface RowProps {
-  className?: string;
-  children: ReactNode;
+function ServerMessages() {
+  return (
+    <>
+      <ChatMessage name="mossy" tone={1} color="#c06a3d" time="9:38 PM">
+        is the agent live?
+      </ChatMessage>
+      <ChatMessage time="9:41 PM">
+        yeah i’m booking the calls manually
+      </ChatMessage>
+      <ChatMessage
+        name="kestrel"
+        tone={3}
+        color="#3b8f6b"
+        time="9:42 PM"
+        isReply
+      >
+        go to bed cole
+      </ChatMessage>
+    </>
+  );
 }
 
-function MemberGroup({ children }: RowProps) {
+function MemberGroup({ children }: PropsWithChildren) {
   return (
     <p className="text-mock-dim px-2 pt-2 pb-1 text-sm/4.5 font-medium">
       {children}
@@ -186,7 +202,12 @@ function MemberGroup({ children }: RowProps) {
   );
 }
 
-function Member({ className = '', children }: RowProps) {
+interface MemberProps {
+  className?: string;
+  children: ReactNode;
+}
+
+function Member({ className = '', children }: MemberProps) {
   return (
     <div className={`flex h-10.5 items-center gap-3 px-2 ${className}`}>
       {children}
@@ -247,7 +268,7 @@ function ChatMessage({
   );
 }
 
-function ChatInput({ children }: RowProps) {
+function ChatInput({ children }: PropsWithChildren) {
   return (
     <p className="border-mock-line text-mock-dim mock-dark:bg-[#222327] mx-2 mb-2 flex h-14 items-center gap-3 rounded-lg border bg-white px-4">
       <CirclePlusIcon size={22} aria-hidden className="shrink-0" />
@@ -306,20 +327,14 @@ function DirectMessages() {
   );
 }
 
-const callers = [
-  { name: 'kestrel', tone: 3 },
-  { name: 'mossy', tone: 1 },
-  { name: 'oldport', tone: 2 }
-];
-
 function Voice() {
   const { voice, userPanel } = avatars;
 
   return (
     <div className="mx-auto max-w-[375px] px-2 py-6 text-base/5 @xl:py-10">
-      <Channel icon={<HashIcon size={20} aria-hidden />}>general</Channel>
-      <Channel icon={<HashIcon size={20} aria-hidden />}>screenshots</Channel>
-      <Channel icon={<Volume2Icon size={20} aria-hidden />} isActive>
+      <Channel Icon={HashIcon}>general</Channel>
+      <Channel Icon={HashIcon}>screenshots</Channel>
+      <Channel Icon={Volume2Icon} isActive>
         war room
       </Channel>
       <div className="flex flex-col pb-6 pl-8 text-sm font-medium">
@@ -329,7 +344,7 @@ function Voice() {
           </span>
           <span className="pl-0.5">cole</span>
         </span>
-        {callers.map(({ name, tone }) => (
+        {friends.map(({ name, tone }) => (
           <span
             key={name}
             className="text-mock-dim flex h-8 items-center gap-2 px-2"
@@ -358,17 +373,19 @@ function Voice() {
 }
 
 interface ChannelProps {
-  icon: ReactNode;
+  Icon: LucideIcon;
   isActive?: boolean;
   children: ReactNode;
 }
 
-function Channel({ icon, isActive, children }: ChannelProps) {
+function Channel({ Icon, isActive, children }: ChannelProps) {
   return (
     <p
       className={`flex h-8 items-center gap-2 px-2 font-medium ${isActive ? '' : 'text-mock-dim'}`}
     >
-      <span className="text-mock-dim">{icon}</span>
+      <span className="text-mock-dim">
+        <Icon size={20} aria-hidden />
+      </span>
       {children}
     </p>
   );
@@ -377,21 +394,7 @@ function Channel({ icon, isActive, children }: ChannelProps) {
 export function DiscordGlance() {
   return (
     <div className="flex flex-col gap-4.25 py-5">
-      <ChatMessage name="mossy" tone={1} color="#c06a3d" time="9:38 PM">
-        is the agent live?
-      </ChatMessage>
-      <ChatMessage time="9:41 PM">
-        yeah i’m booking the calls manually
-      </ChatMessage>
-      <ChatMessage
-        name="kestrel"
-        tone={3}
-        color="#3b8f6b"
-        time="9:42 PM"
-        isReply
-      >
-        go to bed cole
-      </ChatMessage>
+      <ServerMessages />
     </div>
   );
 }

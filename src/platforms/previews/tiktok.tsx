@@ -12,6 +12,7 @@ import {
   UserPlusIcon,
   Volume2Icon
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
@@ -47,15 +48,9 @@ function Profile() {
             <span className="bg-mock-fill flex h-11 items-center rounded-full px-4">
               Message
             </span>
-            <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-xs:hidden">
-              <UserPlusIcon size={20} aria-hidden />
-            </span>
-            <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-[580px]:hidden">
-              <ForwardIcon size={20} aria-hidden />
-            </span>
-            <span className="bg-mock-fill grid size-11 place-items-center rounded-full @max-[680px]:hidden">
-              <EllipsisIcon size={20} aria-hidden />
-            </span>
+            <RoundButton Icon={UserPlusIcon} className="@max-xs:hidden" />
+            <RoundButton Icon={ForwardIcon} className="@max-[580px]:hidden" />
+            <RoundButton Icon={EllipsisIcon} className="@max-[680px]:hidden" />
           </div>
           <p className="mt-3.5">day 83 of building in sf</p>
         </div>
@@ -99,6 +94,21 @@ function Stat({ count, children }: StatProps) {
   return (
     <span>
       <b className="mr-0.5 font-bold">{count}</b> {children}
+    </span>
+  );
+}
+
+interface RoundButtonProps {
+  Icon: LucideIcon;
+  className: string;
+}
+
+function RoundButton({ Icon, className }: RoundButtonProps) {
+  return (
+    <span
+      className={`bg-mock-fill grid size-11 place-items-center rounded-full ${className}`}
+    >
+      <Icon size={20} aria-hidden />
     </span>
   );
 }

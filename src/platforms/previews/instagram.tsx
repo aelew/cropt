@@ -14,6 +14,7 @@ import {
   UserPlusIcon,
   VideoIcon
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
@@ -167,9 +168,9 @@ function Post({ picture }: PostProps) {
       <Picture className={picture} />
       <div className="px-2.75 pt-3.25 pb-4">
         <div className="flex items-center gap-3 font-semibold">
-          <Count icon={<HeartIcon size={24} aria-hidden />}>128</Count>
-          <Count icon={<MessageCircleIcon size={24} aria-hidden />}>14</Count>
-          <Count icon={<Repeat2Icon size={24} aria-hidden />}>7</Count>
+          <Count Icon={HeartIcon}>128</Count>
+          <Count Icon={MessageCircleIcon}>14</Count>
+          <Count Icon={Repeat2Icon}>7</Count>
           <BookmarkIcon size={24} aria-hidden className="ml-auto" />
         </div>
         <p className="mt-3 flex items-center gap-1">
@@ -187,14 +188,14 @@ function Post({ picture }: PostProps) {
 }
 
 interface CountProps {
-  icon: ReactNode;
+  Icon: LucideIcon;
   children: ReactNode;
 }
 
-function Count({ icon, children }: CountProps) {
+function Count({ Icon, children }: CountProps) {
   return (
     <span className="flex items-center gap-1.5">
-      {icon}
+      <Icon size={24} aria-hidden />
       {children}
     </span>
   );

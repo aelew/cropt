@@ -1,19 +1,20 @@
 import { useMutation } from '@tanstack/react-query';
-import { useLocation } from '@tanstack/react-router';
 import { CropperContext } from '@zriz/react';
 import { use } from 'react';
 
 import { platforms } from '@/platforms/specs';
 import type { PlatformSpec } from '@/platforms/types';
+import { useRoutePlatform } from '@/platforms/use-route-platform';
 import { downloadForPlatform } from './export-crop';
 import { useStudio } from './studio-context';
+
+export type PlatformExport = ReturnType<typeof usePlatformExport>;
 
 export function usePlatformExport() {
   const cropper = use(CropperContext);
   const { exportPlatformId } = useStudio();
-  const pathname = useLocation({ select: (location) => location.pathname });
+  const routePlatform = useRoutePlatform();
 
-  const routePlatform = platforms.find(({ path }) => path === pathname);
   const platform: PlatformSpec =
     routePlatform ??
     platforms.find(({ id }) => id === exportPlatformId) ??

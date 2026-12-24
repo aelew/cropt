@@ -19,6 +19,7 @@ import {
   x,
   youtube
 } from '@/platforms/specs';
+import type { Platform } from '@/platforms/specs';
 
 export const Route = createFileRoute('/_studio/')({
   head: () =>
@@ -44,44 +45,47 @@ function Home() {
         className="grid gap-x-6 gap-y-6 md:gap-y-8 @2xl:grid-flow-col @2xl:grid-cols-2 @2xl:grid-rows-[repeat(var(--rows),auto)]"
         style={{ '--rows': Math.ceil(platforms.length / 2) } as CSSProperties}
       >
-        {platforms.map((spec) => {
-          const Glance = glances[spec.id];
-          const sizes = Object.values(spec.avatars).map(({ size }) => size);
-          const smallest = Math.min(...sizes);
-          const largest = Math.max(...sizes);
-
-          return (
-            <Link
-              key={spec.id}
-              to={spec.path}
-              aria-label={`View ${spec.name} previews, ${smallest} to ${largest} px`}
-              className="group focus-visible:ring-ring min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
-            >
-              <div className="flex items-center justify-between pb-2">
-                <h3 className="flex items-center gap-2 text-sm font-medium tracking-tight">
-                  <PlatformLogo id={spec.id} className="size-4 shrink-0" />
-                  {spec.name}
-                </h3>
-                <span className="text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground flex items-center gap-1 font-mono text-xs tabular-nums transition-colors">
-                  {smallest}–{largest} px
-                  <ChevronRightIcon
-                    strokeWidth={1.5}
-                    aria-hidden
-                    className="size-4"
-                  />
-                </span>
-              </div>
-              <MockSurface
-                spec={spec}
-                className="group-hover:border-foreground/40 group-focus-visible:border-ring overflow-hidden rounded-xl border transition-colors"
-              >
-                <Glance />
-              </MockSurface>
-            </Link>
-          );
-        })}
+        {platforms.map((spec) => (
+          <PlatformCard key={spec.id} spec={spec} />
+        ))}
       </div>
     </div>
+  );
+}
+
+interface PlatformCardProps {
+  spec: Platform;
+}
+
+function PlatformCard({ spec }: PlatformCardProps) {
+  const Glance = glances[spec.id];
+  const sizes = Object.values(spec.avatars).map(({ size }) => size);
+  const smallest = Math.min(...sizes);
+  const largest = Math.max(...sizes);
+
+  return (
+    <Link
+      to={spec.path}
+      aria-label={`View ${spec.name} previews, ${smallest} to ${largest} px`}
+      className="group focus-visible:ring-ring min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
+    >
+      <div className="flex items-center justify-between pb-2">
+        <h3 className="flex items-center gap-2 text-sm font-medium tracking-tight">
+          <PlatformLogo id={spec.id} className="size-4 shrink-0" />
+          {spec.name}
+        </h3>
+        <span className="text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground flex items-center gap-1 font-mono text-xs tabular-nums transition-colors">
+          {smallest}–{largest} px
+          <ChevronRightIcon strokeWidth={1.5} aria-hidden className="size-4" />
+        </span>
+      </div>
+      <MockSurface
+        spec={spec}
+        className="group-hover:border-foreground/40 group-focus-visible:border-ring overflow-hidden rounded-xl border transition-colors"
+      >
+        <Glance />
+      </MockSurface>
+    </Link>
   );
 }
 

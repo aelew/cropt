@@ -10,10 +10,10 @@ import {
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import type { PropsWithChildren } from 'react';
 
-import { CropMarks } from '../components/crop-marks';
-import { Header } from '../components/header';
-import { buttonVariants } from '../components/ui/button';
-import TanStackQueryDevtools from '../integrations/tanstack-query/devtools';
+import { CropMarks } from '@/components/crop-marks';
+import { Header } from '@/components/header';
+import { buttonVariants } from '@/components/ui/button';
+import TanStackQueryDevtools from '@/integrations/tanstack-query/devtools';
 import appCss from '../styles.css?url';
 
 interface RootRouteContext {

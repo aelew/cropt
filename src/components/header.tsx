@@ -3,6 +3,7 @@ import { ShieldCheckIcon } from 'lucide-react';
 import { useLayoutEffect, useRef } from 'react';
 
 import { PlatformLogo } from '@/components/platform-logo';
+import { PHONE_QUERY } from '@/lib/media';
 import { APP_NAME } from '@/lib/meta';
 import { platforms } from '@/platforms/specs';
 
@@ -131,7 +132,7 @@ function getPosition(nav: HTMLElement, element: HTMLElement) {
 
 // hidden spot for pages without an active platform: behind the logo, or past the left edge on phones
 function getRestPosition(nav: HTMLElement, logo: HTMLElement) {
-  if (window.matchMedia('(width < 48rem)').matches) {
+  if (window.matchMedia(PHONE_QUERY).matches) {
     return { left: -48, width: 48, opacity: 0 };
   }
 

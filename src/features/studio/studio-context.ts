@@ -1,8 +1,7 @@
 import { createContext, use } from 'react';
 
+import type { PreviewScheme } from '@/platforms/types';
 import type { CropPainter } from './crop-painter';
-
-export type PreviewScheme = 'light' | 'dark';
 
 export interface StudioContextValue {
   painter: CropPainter;

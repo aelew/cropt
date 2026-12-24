@@ -1,8 +1,7 @@
 import { CropperContext, useCropperValue, useZoom } from '@zriz/react';
-import { CircleAlertIcon, DownloadIcon } from 'lucide-react';
+import { DownloadIcon } from 'lucide-react';
 import { use, useId } from 'react';
 
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Field, FieldLabel } from '@/components/ui/field';
 import {
@@ -13,10 +12,10 @@ import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/lib/utils';
 import { platforms } from '@/platforms/specs';
 import type { PlatformSpec } from '@/platforms/types';
+import { ErrorAlert } from './error-alert';
 import { useStudio } from './studio-context';
 import { usePlatformExport } from './use-platform-export';
-
-type PlatformExport = ReturnType<typeof usePlatformExport>;
+import type { PlatformExport } from './use-platform-export';
 
 export function ExportPanel() {
   const selectId = useId();
@@ -89,13 +88,10 @@ export function ExportButton({
 
 export function ExportError() {
   return (
-    <Alert variant="destructive">
-      <CircleAlertIcon />
-      <AlertDescription>
-        The export did not finish. Reload the page and try again, or use a
-        smaller photo.
-      </AlertDescription>
-    </Alert>
+    <ErrorAlert>
+      The export did not finish. Reload the page and try again, or use a smaller
+      photo.
+    </ErrorAlert>
   );
 }
 

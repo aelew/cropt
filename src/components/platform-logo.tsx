@@ -1,7 +1,7 @@
-import type { platforms } from '@/platforms/specs';
+import type { PlatformId } from '@/platforms/specs';
 
 interface PlatformLogoProps {
-  id: (typeof platforms)[number]['id'];
+  id: PlatformId;
   className: string;
 }
 
