@@ -26,6 +26,15 @@ const { avatars } = instagram;
 const storyRing =
   'rounded-full bg-[conic-gradient(from_200deg,#fdc83c,#f5503f,#d32c9b,#9b36c9,#fdc83c)]';
 
+const HIGHLIGHTS = [
+  { label: 'matcha', variant: 7 },
+  { label: 'run club', variant: 0 },
+  { label: 'bay', variant: 1 },
+  { label: 'offsite', variant: 2 },
+  { label: 'sf', variant: 3 },
+  { label: 'tahoe', variant: 6 }
+];
+
 function Profile() {
   return (
     <div className="mx-auto max-w-[935px] pt-4 @xl:pt-7.5">
@@ -64,24 +73,19 @@ function Profile() {
         </div>
 
         <div className="mt-5 flex [scrollbar-width:none] gap-1 overflow-x-auto py-2 @xl:mt-10 @xl:gap-3 @xl:px-3">
-          {['run club', 'bay', 'offsite', 'sf', 'matcha', 'tahoe'].map(
-            (label, index) => (
-              <div
-                key={label}
-                className="w-16 shrink-0 text-center @xl:w-21.25"
-              >
-                <span className="border-mock-line mx-auto block w-fit rounded-full border-2 p-0.5 @xl:border-[3px] @xl:p-1">
-                  <Picture
-                    variant={index}
-                    className="size-14 w-auto! rounded-full @xl:size-18"
-                  />
-                </span>
-                <span className="mt-1 block text-xs/4 @xl:mt-2 @xl:font-semibold">
-                  {label}
-                </span>
-              </div>
-            )
-          )}
+          {HIGHLIGHTS.map(({ label, variant }) => (
+            <div key={label} className="w-16 shrink-0 text-center @xl:w-21.25">
+              <span className="border-mock-line mx-auto block w-fit rounded-full border-2 p-0.5 @xl:border-[3px] @xl:p-1">
+                <Picture
+                  variant={variant}
+                  className="size-14 w-auto! rounded-full @xl:size-18"
+                />
+              </span>
+              <span className="mt-1 block text-xs/4 @xl:mt-2 @xl:font-semibold">
+                {label}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
       <div className="text-mock-dim mx-auto mt-1 flex h-12 max-w-[788px] items-center justify-around @xl:mt-5 [&>svg]:mx-5">

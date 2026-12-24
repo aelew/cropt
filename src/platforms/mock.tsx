@@ -175,6 +175,39 @@ const SCENES = [
     <path d="M0 78h120v42H0z" fill="#e2b178" />
     <path d="m56 78 8 0 26 42H34z" fill="#5a5552" />
     <path d="m59.500 84h1.500l1 8h-3.500zM58 98h5l1 12h-7z" fill="#f4e7c8" />
+  </>,
+  <>
+    <rect width="120" height="120" fill="#bfe0ee" />
+    <path d="M0 58 24 34l16 14 24-28 26 28 12-10 18 16v12H0z" fill="#7f93ab" />
+    <path
+      d="m64 20 15 16-7-2-6 7-6-6-8 1zM24 34l9 8-6-1-4 4-7-3zM102 38l9 8-7-1-8-2z"
+      fill="#fbfdfe"
+    />
+    <path d="M0 58c22-6 42 0 62-3s40-3 58 1v10H0z" fill="#3f6656" />
+    <path d="M0 64h120v56H0z" fill="#3f83a3" />
+    <path d="M0 84c34-6 76 4 120-3v39H0z" fill="#5fabb5" />
+    <path d="M0 102c36-8 78 4 120-5v23H0z" fill="#9bd0c8" />
+    <path
+      d="M48 104c1-9 9-12 16-9 6 2 8 6 8 11zM70 108c1-8 8-11 14-8s8 5 8 10z"
+      fill="#c3b9a9"
+    />
+    <path d="M23 88h4v22h-4z" fill="#5b4033" />
+    <path d="m25 36 9 20h-4l8 18h-5l8 18H9l8-18h-5l8-18h-4z" fill="#31574a" />
+  </>,
+  <>
+    <rect width="120" height="120" fill="#d8b48f" />
+    <path d="M0 0h46L26 120H0z" fill="#cba57f" />
+    <circle cx="60" cy="62" r="43" fill="#efe8da" />
+    <path d="m86 36 14-14 9 9-14 14z" fill="#fdfaf3" />
+    <circle cx="60" cy="62" r="34" fill="#fdfaf3" />
+    <circle cx="60" cy="62" r="28" fill="#86a64a" />
+    <path
+      d="M42 62a18 18 0 0 1 36 0 13 13 0 0 1-26 0 8 8 0 0 1 16 0"
+      fill="none"
+      stroke="#c3d592"
+      strokeWidth="4"
+      strokeLinecap="round"
+    />
   </>
 ];
 
