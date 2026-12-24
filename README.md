@@ -30,7 +30,7 @@ cropt runs on Cloudflare Workers. Sign in once with `bunx wrangler login`, then:
 bun run deploy
 ```
 
-To add canonical URLs and a sitemap, copy `.env.example` to `.env` and set `VITE_SITE_URL` to your domain before you build. It is optional.
+To add canonical URLs and a sitemap, copy `.env.example` to `.env` and set `VITE_BASE_URL` to your domain before you build. It is optional.
 
 ## Project notes
 

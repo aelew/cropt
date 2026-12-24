@@ -78,7 +78,7 @@ Every requested integration is in use: Tailwind, Cloudflare, TanStack Query and 
 
 | Name            | Required | Purpose                                                                                 |
 | --------------- | -------- | --------------------------------------------------------------------------------------- |
-| `VITE_SITE_URL` | No       | Public origin without a trailing slash. Adds canonical URLs, `og:url` and `sitemap.xml` |
+| `VITE_BASE_URL` | No       | Public origin without a trailing slash. Adds canonical URLs, `og:url` and `sitemap.xml` |
 
 It is read at build time, so set it before `bun run build`. Without it the build works, but has no canonical URLs and no sitemap. See `.env.example`.
 
@@ -169,6 +169,6 @@ When you confirm a size, update `specs.ts` and this table together.
 ## Next steps
 
 - Check the remaining unverified avatar sizes. Most are in private messages.
-- Set `VITE_SITE_URL` once there is a domain, and add a social share image.
+- Set `VITE_BASE_URL` once there is a domain, and add a social share image.
 - Add tests for the export and for the crop surviving navigation.
 - Ideas outside the first version: comparisons, a crop per platform, quality checks, background removal, batch export and banners.

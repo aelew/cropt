@@ -6,7 +6,7 @@ import viteReact from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => {
-  const siteUrl = loadEnv(mode, process.cwd()).VITE_SITE_URL;
+  const siteUrl = loadEnv(mode, process.cwd()).VITE_BASE_URL;
 
   return {
     server: {
