@@ -98,7 +98,9 @@ Decisions to keep:
 
 - **One crop, two outputs.** Previews and exports both read the Zriz crop. `CropPainter` draws it once per frame and copies it to each avatar canvas, so previews do not rerender React.
 - **Exports stay square.** The editor uses a circle, but `exportCrop` gets `shape: 'rect'` because platforms apply their own mask. Exports never scale up.
-- **Mockups have their own theme.** The preview toggle sets `data-mock-scheme`, and `MockSurface` turns the matching spec colors into the `mock-*` Tailwind colors. Use `mock-dark:` for a dark-only difference. The site follows the system theme through the `dark` class, which an inline script in `__root.tsx` sets before first paint.
+- **Mockups have their own theme.** The preview toggle sets `data-mock-scheme`, which is `system` until someone uses it, so previews start in the site theme. `MockSurface` puts the light and dark spec colors into the `mock-*` Tailwind colors, and `styles.css` picks one. Use `mock-dark:` for a dark-only difference. The site follows the system theme through the `dark` class, which an inline script in `__root.tsx` sets before first paint.
+- **The editor fits short windows.** On desktop, `--mat-height` shrinks the crop area so the export button stays in view. If you add a row to the panel, update the height it subtracts.
+- **The export size line warns about quality.** It turns amber below `upload.minimum`, or below twice the largest avatar size.
 - **Mockups use container queries.** Use `@xl:` and `@max-xl:` in previews, not `sm:` or `md:`, because the editor column takes part of the screen.
 - **The editor docks on phones.** Below `md`, once there is a photo, the editor becomes a panel fixed to the bottom that folds down to an export bar. The mockup stays visible above it while the crop changes.
 - **Keep the studio neutral.** Use a subtle grid in the crop area, high-contrast monochrome actions and blue for focus, selection and crop details.
