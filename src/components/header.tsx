@@ -4,11 +4,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PlatformLogo } from '@/components/platform-logo';
 import { buttonVariants } from '@/components/ui/button';
 import { shapeAt } from '@/features/crop/shapes';
-import { PHONE_QUERY } from '@/lib/media';
 import { APP_NAME, REPO_URL } from '@/lib/meta';
 import { cn } from '@/lib/utils';
 import { platforms } from '@/platforms/specs';
 import { useRoutePlatform } from '@/platforms/use-route-platform';
+
+const STRIP_QUERY = '(width < 64rem)';
 
 // on phones, display: contents lets only the platform row stick
 export function Header() {
@@ -30,6 +31,27 @@ export function Header() {
     observer.observe(logoRef.current);
 
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+
+    const handleWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) {
+        return;
+      }
+
+      const before = nav.scrollLeft;
+      nav.scrollLeft += event.deltaY;
+
+      if (nav.scrollLeft !== before) event.preventDefault();
+    };
+
+    // onWheel is passive, so it cannot prevent page scroll
+    nav.addEventListener('wheel', handleWheel, { passive: false });
+
+    return () => nav.removeEventListener('wheel', handleWheel);
   }, []);
 
   useLayoutEffect(() => {
@@ -102,7 +124,7 @@ export function Header() {
         </div>
         <div
           inert={cropping}
-          className="max-md:header-fade min-w-0 transition-[opacity,height] duration-150 inert:opacity-0 motion-reduce:transition-none max-md:sticky max-md:top-0 max-md:z-20 max-md:h-12 max-md:[--fade-overhang:1.25rem] max-md:inert:h-0 max-md:inert:overflow-clip md:flex md:h-full md:flex-1"
+          className="max-md:header-fade min-w-0 transition-[opacity,height] duration-150 inert:opacity-0 motion-reduce:transition-none max-md:sticky max-md:top-0 max-md:z-20 max-md:h-12 max-md:[--fade-overhang:1.25rem] max-md:inert:h-0 max-md:inert:overflow-clip md:flex md:h-full md:max-lg:absolute md:max-lg:inset-x-0 md:max-lg:mx-auto md:max-lg:w-fit md:max-lg:max-w-[calc(100%-30rem)] lg:flex-1"
         >
           <Link
             to="/"
@@ -130,27 +152,27 @@ export function Header() {
             ref={navRef}
             aria-label="Platforms"
             onScroll={(event) => updateNavFade(event.currentTarget)}
-            className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-md:overflow-x-auto max-md:overscroll-x-contain max-md:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-[21.5rem]:w-54 md:h-full md:flex-1 md:items-center xl:ml-4"
+            className="relative isolate flex min-w-0 [scrollbar-width:none] max-lg:overflow-x-auto max-lg:overscroll-x-contain max-lg:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-[21.5rem]:w-54 md:h-full md:items-center lg:ml-4 lg:flex-1"
           >
             <span
               ref={highlightRef}
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 -z-10 my-auto h-10 opacity-0 transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.2,0,0,1)] md:h-8"
+              className="pointer-events-none absolute inset-y-0 left-0 -z-10 my-auto h-10 opacity-0 transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.2,0,0,1)] lg:h-8"
             >
-              <span className="bg-muted absolute inset-x-1 inset-y-0 rounded-lg md:inset-x-0.5 md:rounded-md" />
+              <span className="bg-muted absolute inset-x-1 inset-y-0 rounded-lg lg:inset-x-0.5 lg:rounded-md" />
             </span>
             {platforms.map(({ id, name, path }) => (
               <Link
                 key={id}
                 to={path}
                 aria-current={id === routePlatform?.id ? 'page' : undefined}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9 md:max-xl:flex-1 md:max-xl:justify-center md:max-lg:gap-1 md:max-lg:px-1"
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-lg:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-lg:size-12 max-lg:justify-center max-lg:rounded-lg lg:h-9 lg:max-[72rem]:px-2"
               >
                 <PlatformLogo
                   id={id}
-                  className="size-6 shrink-0 transition-transform max-md:group-active:scale-90 md:size-5 xl:size-4"
+                  className="size-6 shrink-0 transition-transform max-lg:group-active:scale-90 lg:size-4"
                 />
-                <span className="max-xl:sr-only">{name}</span>
+                <span className="max-lg:sr-only">{name}</span>
               </Link>
             ))}
           </nav>
@@ -203,7 +225,7 @@ function getPosition(nav: HTMLElement, element: HTMLElement) {
 }
 
 function getRestPosition(nav: HTMLElement, logo: HTMLElement) {
-  if (window.matchMedia(PHONE_QUERY).matches) {
+  if (window.matchMedia(STRIP_QUERY).matches) {
     return { left: -48, width: 48, opacity: 0 };
   }
 
@@ -249,7 +271,7 @@ function GitHubLink({ className }: GitHubLinkProps) {
       })}
     >
       <GitHubMark />
-      <span className="max-lg:sr-only">
+      <span className="max-[72rem]:sr-only">
         Star<span className="sr-only"> on GitHub</span>
       </span>
     </a>
