@@ -86,7 +86,10 @@ function MobileEditor() {
       >
         <DockBar platformExport={platformExport} isOpen={false} />
       </div>
-      <DrawerContent className="photo-editor" initialFocus={false}>
+      <DrawerContent
+        className="photo-editor"
+        initialFocus={(openType) => openType === 'keyboard'}
+      >
         <DrawerTitle className="sr-only">Photo editor</DrawerTitle>
         <div
           data-base-ui-swipe-ignore=""
