@@ -5,8 +5,13 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 
+import { platforms } from './src/platforms/specs';
+
 export default defineConfig(({ mode }) => {
-  const siteUrl = loadEnv(mode, process.cwd()).VITE_BASE_URL;
+  const siteUrl = loadEnv(mode, process.cwd()).VITE_BASE_URL?.replace(
+    /\/$/,
+    ''
+  );
 
   return {
     server: {
@@ -33,10 +38,30 @@ export default defineConfig(({ mode }) => {
 
           // avoid nested index files so Cloudflare keeps route URLs free of trailing slashes
           autoSubfolderIndex: false
-        },
-
-        sitemap: siteUrl ? { host: siteUrl } : undefined
+        }
       }),
+      // TanStack defaults lastmod to build time even when a page hasn't changed
+      !!siteUrl && {
+        name: 'cropt-sitemap',
+        applyToEnvironment: (environment) => environment.name === 'client',
+        generateBundle() {
+          const paths = ['/', ...platforms.map((platform) => platform.path)];
+          const entries = paths.map(
+            (path) => `  <url><loc>${siteUrl}${path}</loc></url>`
+          );
+
+          this.emitFile({
+            type: 'asset',
+            fileName: 'sitemap.xml',
+            source: [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+              ...entries,
+              '</urlset>'
+            ].join('\n')
+          });
+        }
+      },
       viteReact()
     ]
   };
