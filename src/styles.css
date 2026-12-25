@@ -80,6 +80,13 @@
     @apply border-border outline-ring/50;
   }
 
+  @media (width >= 48rem) {
+    html {
+      overflow-x: hidden;
+      margin-right: calc(100% - 100vw);
+    }
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
 
