@@ -218,7 +218,7 @@ function Watch() {
       <div className="relative overflow-hidden rounded-xl">
         <Picture className="aspect-video" variant={2} />
         <span className="absolute inset-x-3 bottom-3 h-1 rounded-full bg-white/40">
-          <span className="block h-full w-1/3 rounded-full bg-linear-to-r from-[#ff0033] from-80% to-[#ff2791]" />
+          <span className="from-mock-accent block h-full w-1/3 rounded-full bg-linear-to-r from-80% to-[#ff2791]" />
         </span>
       </div>
       <p className="font-mock-display mt-3 text-xl/7 font-semibold">
