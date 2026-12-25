@@ -201,6 +201,7 @@ function DockBar({ platformExport, isOpen }: DockBarProps) {
         >
           <Avatar size={44} />
         </div>
+        <ExportButton {...platformExport} className="h-11 min-w-0 flex-1" />
         <Toggle render={<Button variant="outline" className="h-11 px-3" />}>
           {isOpen ? (
             <ChevronDownIcon data-icon="inline-start" />
@@ -209,7 +210,6 @@ function DockBar({ platformExport, isOpen }: DockBarProps) {
           )}
           {isOpen ? 'Hide' : 'Crop'}
         </Toggle>
-        <ExportButton {...platformExport} className="h-11 min-w-0 flex-1" />
       </div>
     </div>
   );
