@@ -100,60 +100,61 @@ export function Header() {
           <GitHubLink className="mr-2 ml-auto md:hidden" />
           <ToolSwitch cropping={cropping} className="md:hidden" />
         </div>
-        {!cropping && (
-          <div className="max-md:header-fade max-md:sticky max-md:top-0 max-md:z-20 max-md:[--fade-overhang:1.25rem] md:contents">
-            <Link
-              to="/"
-              aria-label={`${APP_NAME} home`}
-              inert={isLogoVisible}
-              onClick={(event) => {
-                if (
-                  pathname !== '/' ||
-                  event.metaKey ||
-                  event.ctrlKey ||
-                  event.shiftKey ||
-                  event.altKey
-                ) {
-                  return;
-                }
+        <div
+          inert={cropping}
+          className="max-md:header-fade min-w-0 transition-[opacity,height] duration-200 inert:opacity-0 motion-reduce:transition-none max-md:sticky max-md:top-0 max-md:z-20 max-md:h-12 max-md:[--fade-overhang:1.25rem] max-md:inert:h-0 max-md:inert:overflow-clip md:flex md:h-full md:flex-1"
+        >
+          <Link
+            to="/"
+            aria-label={`${APP_NAME} home`}
+            inert={isLogoVisible}
+            onClick={(event) => {
+              if (
+                pathname !== '/' ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              ) {
+                return;
+              }
 
-                event.preventDefault();
-                window.scrollTo({ top: 0 });
-              }}
-              className="focus-visible:ring-ring absolute inset-y-0 left-0 z-10 flex items-center rounded-md px-2 transition-opacity duration-200 outline-none focus-visible:ring-2 focus-visible:ring-inset inert:opacity-0 md:hidden"
+              event.preventDefault();
+              window.scrollTo({ top: 0 });
+            }}
+            className="focus-visible:ring-ring absolute inset-y-0 left-0 z-10 flex items-center rounded-md px-2 transition-opacity duration-200 outline-none focus-visible:ring-2 focus-visible:ring-inset inert:opacity-0 md:hidden"
+          >
+            <LogoMark size={24} />
+          </Link>
+          <nav
+            ref={navRef}
+            aria-label="Platforms"
+            onScroll={(event) => updateNavFade(event.currentTarget)}
+            className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-md:overflow-x-auto max-md:overscroll-x-contain max-md:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-[21.5rem]:w-54 md:h-full md:flex-1 md:items-center"
+          >
+            <span
+              ref={highlightRef}
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 -z-10 my-auto h-10 opacity-0 transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.2,0,0,1)] md:h-8"
             >
-              <LogoMark size={24} />
-            </Link>
-            <nav
-              ref={navRef}
-              aria-label="Platforms"
-              onScroll={(event) => updateNavFade(event.currentTarget)}
-              className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-md:overflow-x-auto max-md:overscroll-x-contain max-md:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-[21.5rem]:w-54 md:h-full md:flex-1 md:items-center"
-            >
-              <span
-                ref={highlightRef}
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 left-0 -z-10 my-auto h-10 opacity-0 transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.2,0,0,1)] md:h-8"
+              <span className="bg-muted absolute inset-x-1 inset-y-0 rounded-lg md:inset-x-0.5 md:rounded-md" />
+            </span>
+            {platforms.map(({ id, name, path }) => (
+              <Link
+                key={id}
+                to={path}
+                aria-current={id === routePlatform?.id ? 'page' : undefined}
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9 md:max-xl:flex-1 md:max-xl:justify-center md:max-lg:gap-1 md:max-lg:px-1 xl:px-2"
               >
-                <span className="bg-muted absolute inset-x-1 inset-y-0 rounded-lg md:inset-x-0.5 md:rounded-md" />
-              </span>
-              {platforms.map(({ id, name, path }) => (
-                <Link
-                  key={id}
-                  to={path}
-                  aria-current={id === routePlatform?.id ? 'page' : undefined}
-                  className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9 md:max-xl:flex-1 md:max-xl:justify-center md:max-lg:gap-1 md:max-lg:px-1 xl:px-2"
-                >
-                  <PlatformLogo
-                    id={id}
-                    className="size-6 shrink-0 transition-transform max-md:group-active:scale-90 md:size-5 xl:size-4"
-                  />
-                  <span className="max-xl:sr-only">{name}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        )}
+                <PlatformLogo
+                  id={id}
+                  className="size-6 shrink-0 transition-transform max-md:group-active:scale-90 md:size-5 xl:size-4"
+                />
+                <span className="max-xl:sr-only">{name}</span>
+              </Link>
+            ))}
+          </nav>
+        </div>
         <GitHubLink className="ml-auto max-md:hidden" />
         <ToolSwitch cropping={cropping} className="max-md:hidden" />
       </div>
@@ -280,7 +281,7 @@ function ToolSwitch({
     >
       {(
         [
-          { to: '/', label: 'Preview' },
+          { to: '/', label: 'Previews' },
           { to: '/crop', label: 'Cropper' }
         ] as const
       ).map(({ to, label }) => (
