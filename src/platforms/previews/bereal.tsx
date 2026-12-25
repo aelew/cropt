@@ -4,7 +4,6 @@ import {
   FlameIcon,
   LockIcon,
   MessageSquareIcon,
-  PinIcon,
   SendIcon
 } from 'lucide-react';
 
@@ -51,28 +50,28 @@ function Profile() {
   );
 }
 
-export function BerealGlance() {
+function FeedHeader() {
   return (
     <div className="flex items-center gap-2 px-3 py-2.5">
       <Avatar size={feed.size} />
-      <div className="min-w-0 flex-1">
+      <div className="@container min-w-0 flex-1">
         <div className="truncate text-sm/4 font-semibold">
           <Username />
         </div>
         <p className="text-mock-dim truncate text-[13px]/4">
-          Portland, Pearl District · 15 hours ago
+          Portland<span className="@max-[224px]:hidden">, Pearl District</span>{' '}
+          · 15 hours ago
         </p>
       </div>
-      <PinIcon className="size-5 shrink-0 rotate-45" />
-      <EllipsisIcon className="ml-4 size-5 shrink-0" />
+      <EllipsisIcon className="size-5 shrink-0" />
     </div>
   );
 }
 
-function DualPhoto() {
+function DualPhoto({ picture }: { picture: string }) {
   return (
     <div className="relative overflow-hidden rounded-[4%]">
-      <Picture className="aspect-3/4" />
+      <Picture className={picture} />
       <div className="absolute top-[2%] left-[3%] grid aspect-3/4 w-[30%] place-items-center overflow-hidden rounded-[9%] border-2 border-black bg-[#b9d3c2] *:size-full *:scale-150">
         <Stranger size={40} tone={1} />
       </div>
@@ -80,12 +79,12 @@ function DualPhoto() {
   );
 }
 
-function Feed() {
+function Post({ picture }: { picture: string }) {
   return (
-    <div className="mx-auto max-w-[402px]">
-      <BerealGlance />
+    <article>
+      <FeedHeader />
       <div className="relative">
-        <DualPhoto />
+        <DualPhoto picture={picture} />
         <div className="absolute bottom-3 left-3 flex -space-x-1 *:ring-2 *:ring-black">
           <Stranger size={28} tone={2} />
           <Stranger size={28} tone={3} />
@@ -110,6 +109,18 @@ function Feed() {
           @mira.k on the way home!
         </p>
       </div>
+    </article>
+  );
+}
+
+export function BerealGlance() {
+  return <Post picture="aspect-8/5" />;
+}
+
+function Feed() {
+  return (
+    <div className="mx-auto max-w-[402px]">
+      <Post picture="aspect-3/4" />
     </div>
   );
 }
@@ -129,7 +140,7 @@ function Comments() {
         <EllipsisIcon className="ml-5 size-5" />
       </div>
       <div className="mx-auto w-[137px] py-3">
-        <DualPhoto />
+        <DualPhoto picture="aspect-3/4" />
       </div>
       <div className="border-mock-line border-y px-4 pt-2 pb-5">
         <SectionTitle label="RealMojis" />
