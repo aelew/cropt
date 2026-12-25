@@ -7,7 +7,6 @@ const config = {
     'prettier-plugin-tailwindcss'
   ],
   importOrder: ['<THIRD_PARTY_MODULES>', '', '^@/', '^[../]', '^[./]'],
-  importOrderParserPlugins: ['typescript', 'jsx', 'decorators-legacy'],
   trailingComma: 'none',
   singleQuote: true
 };
