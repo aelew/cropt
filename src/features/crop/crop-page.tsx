@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { CropControls } from '@/features/studio/crop-controls';
+import { DeviceNote } from '@/features/studio/device-note';
 import { EmptyMat } from '@/features/studio/empty-mat';
 import { ErrorAlert } from '@/features/studio/error-alert';
 import { useStudio } from '@/features/studio/studio-context';
@@ -36,56 +37,61 @@ export function CropPage() {
       <Outlet />
       <div aria-hidden className="studio-ruler mb-6 md:mb-8" />
       <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_19rem] lg:gap-9">
-        <section
-          aria-label="Crop image"
-          className="bg-card min-w-0 rounded-2xl border shadow-sm md:sticky md:top-20"
-        >
-          <TooltipProvider delay={400}>
-            <Cropper.Viewport
-              wheel="zoom"
-              rotateGesture={false}
-              className={cn(
-                'cutting-mat relative h-[clamp(17rem,44svh,32rem)] rounded-2xl p-6 md:h-[clamp(20rem,100svh-24rem,40rem)]',
-                !hasPhoto && 'cursor-default! touch-auto!'
-              )}
-            >
-              <Cropper.Image alt="" />
-              <Cropper.Area
-                aria-label="Crop area"
-                style={{ borderRadius: rounding + '%' }}
-                className="data-visible:shadow-[0_0_0_100vmax_var(--zriz-scrim)] data-visible:ring-1 data-visible:ring-blue-500"
+        <div className="min-w-0 md:sticky md:top-20">
+          <section
+            aria-label="Crop image"
+            className="bg-card rounded-2xl border shadow-sm"
+          >
+            <TooltipProvider delay={400}>
+              <Cropper.Viewport
+                wheel="zoom"
+                rotateGesture={false}
+                className={cn(
+                  'cutting-mat relative h-[clamp(17rem,44svh,32rem)] rounded-2xl p-6 md:h-[clamp(20rem,100svh-24rem,40rem)]',
+                  !hasPhoto && 'cursor-default! touch-auto!'
+                )}
               >
-                <Cropper.Grid className="overflow-hidden rounded-[inherit]" />
-                {shape === 'freeform' &&
-                  (
-                    [
-                      'left',
-                      'right',
-                      'top',
-                      'bottom',
-                      'top-left',
-                      'top-right',
-                      'bottom-left',
-                      'bottom-right'
-                    ] as const
-                  ).map((position) => (
-                    <Cropper.Handle key={position} position={position} />
-                  ))}
-              </Cropper.Area>
-              {!hasPhoto && <EmptyMat />}
-            </Cropper.Viewport>
-            {error && (
-              <div className="p-3">
-                <ErrorAlert>{error}</ErrorAlert>
-              </div>
-            )}
-            {hasPhoto && (
-              <div inert={isLoading} className="mx-auto max-w-lg px-4 py-3">
-                <CropControls />
-              </div>
-            )}
-          </TooltipProvider>
-        </section>
+                <Cropper.Image alt="" />
+                <Cropper.Area
+                  aria-label="Crop area"
+                  style={{ borderRadius: rounding + '%' }}
+                  className="data-visible:shadow-[0_0_0_100vmax_var(--zriz-scrim)] data-visible:ring-1 data-visible:ring-blue-500"
+                >
+                  <Cropper.Grid className="overflow-hidden rounded-[inherit]" />
+                  {shape === 'freeform' &&
+                    (
+                      [
+                        'left',
+                        'right',
+                        'top',
+                        'bottom',
+                        'top-left',
+                        'top-right',
+                        'bottom-left',
+                        'bottom-right'
+                      ] as const
+                    ).map((position) => (
+                      <Cropper.Handle key={position} position={position} />
+                    ))}
+                </Cropper.Area>
+                {!hasPhoto && <EmptyMat />}
+              </Cropper.Viewport>
+              {error && (
+                <div className="p-3">
+                  <ErrorAlert>{error}</ErrorAlert>
+                </div>
+              )}
+              {hasPhoto && (
+                <div inert={isLoading} className="mx-auto max-w-lg px-4 py-3">
+                  <CropControls />
+                </div>
+              )}
+            </TooltipProvider>
+          </section>
+          <div className="mt-4">
+            <DeviceNote />
+          </div>
+        </div>
         <aside
           aria-label="Crop settings"
           className="bg-card grid min-w-0 gap-5 rounded-2xl border p-4 text-sm shadow-sm"
@@ -138,9 +144,6 @@ export function CropPage() {
           <ExportSettings shape={shape} radius={radius} />
         </aside>
       </div>
-      <p className="text-muted-foreground mt-5 text-center text-xs">
-        Your image stays on this device. No upload or account needed.
-      </p>
     </>
   );
 }
