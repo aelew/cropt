@@ -102,7 +102,7 @@ export function Header() {
         </div>
         <div
           inert={cropping}
-          className="max-md:header-fade min-w-0 transition-[opacity,height] duration-200 inert:opacity-0 motion-reduce:transition-none max-md:sticky max-md:top-0 max-md:z-20 max-md:h-12 max-md:[--fade-overhang:1.25rem] max-md:inert:h-0 max-md:inert:overflow-clip md:flex md:h-full md:flex-1"
+          className="max-md:header-fade min-w-0 transition-[opacity,height] duration-150 inert:opacity-0 motion-reduce:transition-none max-md:sticky max-md:top-0 max-md:z-20 max-md:h-12 max-md:[--fade-overhang:1.25rem] max-md:inert:h-0 max-md:inert:overflow-clip md:flex md:h-full md:flex-1"
         >
           <Link
             to="/"
