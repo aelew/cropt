@@ -25,6 +25,8 @@ const card =
 
 const pill = 'rounded-full border px-2.75 py-1.5 text-sm/4.5 font-semibold';
 
+const dimIcon = 'text-black opacity-60 mock-dark:text-white';
+
 function Profile() {
   return (
     <div className="p-3 @xl:p-6">
@@ -100,10 +102,10 @@ function Post({ picture }: PostProps) {
           </p>
           <Meta className="block truncate leading-3.75">{HEADLINE}</Meta>
           <Meta className="flex items-center gap-1">
-            2h · <EarthIcon size={16} />
+            2h · <EarthIcon size={16} className={dimIcon} />
           </Meta>
         </div>
-        <EllipsisIcon size={20} className="text-mock-dim shrink-0" />
+        <EllipsisIcon size={20} className={cn(dimIcon, 'shrink-0')} />
       </header>
       <p className="px-3 pt-2 pb-3">
         We’re hiring a founding engineer at Slopnet. Our AI books meetings while
@@ -115,7 +117,7 @@ function Post({ picture }: PostProps) {
         <Count Icon={ThumbsUpIcon}>86</Count>
         <Count Icon={MessageSquareTextIcon}>12</Count>
         <Count Icon={Repeat2Icon}>4</Count>
-        <SendIcon size={20} />
+        <SendIcon size={20} className={dimIcon} />
       </div>
     </article>
   );
@@ -129,7 +131,7 @@ interface CountProps {
 function Count({ Icon, children }: CountProps) {
   return (
     <span className="flex items-center gap-1.5">
-      <Icon size={20} />
+      <Icon size={20} className={dimIcon} />
       {children}
     </span>
   );
@@ -233,14 +235,14 @@ function Comment({
             </span>
           )}
           <Meta className="ml-auto shrink-0">{time}</Meta>
-          <EllipsisIcon size={16} className="text-mock-dim shrink-0" />
+          <EllipsisIcon size={16} className={cn(dimIcon, 'shrink-0')} />
         </div>
         <Meta className="block truncate leading-3.75">{headline}</Meta>
         <p className="mt-2">{children}</p>
         <div className="text-mock-dim mt-3.5 flex items-center gap-4 text-sm/[17.5px]">
           <Count Icon={ThumbsUpIcon}>8</Count>
           <Count Icon={MessageSquareTextIcon}>1</Count>
-          <SendIcon size={20} />
+          <SendIcon size={20} className={dimIcon} />
         </div>
       </div>
     </div>

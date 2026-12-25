@@ -24,6 +24,10 @@ import type { PreviewView } from '../types';
 
 const { avatars } = tiktok;
 
+const dimIcon =
+  'text-black opacity-48 mock-dark:text-white mock-dark:opacity-60';
+const inkIcon = 'mock-dark:text-white mock-dark:opacity-90';
+
 function Profile() {
   return (
     <div className="px-4 py-6 @2xl:px-8 @2xl:py-9">
@@ -131,7 +135,7 @@ function Tab({ Icon, isActive, children }: TabProps) {
         isActive && 'text-mock-ink border-mock-ink border-b-2'
       )}
     >
-      <Icon size={20} />
+      <Icon size={20} className={isActive ? inkIcon : dimIcon} />
       {children}
     </span>
   );
@@ -251,7 +255,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
             Reply
           </span>
           <span className="ml-auto flex items-center gap-1">
-            <HeartIcon size={20} /> {likes}
+            <HeartIcon size={20} className={dimIcon} /> {likes}
           </span>
         </p>
       </div>
@@ -301,7 +305,7 @@ function Messages() {
               @<Username />
             </Meta>
           </div>
-          <EllipsisIcon size={24} className="ml-auto" />
+          <EllipsisIcon size={24} className={cn(inkIcon, 'ml-auto')} />
         </div>
         <div className="mt-auto flex flex-col gap-4 px-5 pt-8 pb-6">
           <Meta className="text-center">Today 9:38</Meta>
