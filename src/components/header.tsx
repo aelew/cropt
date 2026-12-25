@@ -7,6 +7,7 @@ import { PHONE_QUERY } from '@/lib/media';
 import { APP_NAME, REPO_URL } from '@/lib/meta';
 import { cn } from '@/lib/utils';
 import { platforms } from '@/platforms/specs';
+import { useRoutePlatform } from '@/platforms/use-route-platform';
 
 // on phones, display: contents lets only the platform row stick
 export function Header() {
@@ -15,6 +16,7 @@ export function Header() {
   const navRef = useRef<HTMLElement>(null);
   const [isLogoVisible, setIsLogoVisible] = useState(true);
   const pathname = useLocation({ select: (location) => location.pathname });
+  const routePlatform = useRoutePlatform();
 
   useEffect(() => {
     if (!logoRef.current) return;
@@ -110,6 +112,7 @@ export function Header() {
               <Link
                 key={id}
                 to={path}
+                aria-current={id === routePlatform?.id ? 'page' : undefined}
                 className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg max-md:max-[359px]:size-10 md:h-9 md:max-lg:gap-1 md:max-lg:px-1.5"
               >
                 <PlatformLogo
