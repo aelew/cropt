@@ -67,7 +67,7 @@ function PlatformCard({ spec }: PlatformCardProps) {
     <Link
       to={spec.path}
       aria-label={`View ${spec.name} previews, ${smallest} to ${largest} px`}
-      className="group focus-visible:ring-ring min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
+      className="group focus-visible:ring-ring focus-visible:ring-offset-background min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
     >
       <div className="flex items-center justify-between pb-2">
         <h3 className="flex items-center gap-2 text-sm font-medium tracking-tight">
