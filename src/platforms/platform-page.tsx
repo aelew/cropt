@@ -50,7 +50,11 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
         </div>
         {views.map(({ id, Component }) => (
           // hide the exit panel so two previews do not take up space during a tab switch
-          <TabsContent key={id} value={id} className="data-ending-style:hidden">
+          <TabsContent
+            key={id}
+            value={id}
+            className="focus-visible:ring-ring rounded-xl focus-visible:ring-2 data-ending-style:hidden"
+          >
             <MockSurface
               spec={spec}
               className="bg-mock-page overflow-hidden rounded-xl border"
