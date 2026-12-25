@@ -323,22 +323,19 @@ function DirectMessages() {
         <p className="text-mock-dim px-2 py-2 text-sm/4.5 font-medium">
           Direct Messages
         </p>
-        <div className="bg-mock-fill flex h-10.5 items-center gap-3 rounded-[8px] px-2">
+        <Member className="bg-mock-fill rounded-[8px]">
           <Presence size={directMessage.size}>
             <Avatar size={directMessage.size} />
           </Presence>
           <span className="truncate font-medium">
             <Nickname />
           </span>
-        </div>
+        </Member>
         {friends.map(({ name, tone }) => (
-          <div
-            key={name}
-            className="text-mock-dim mt-0.5 flex h-10.5 items-center gap-3 px-2 font-medium"
-          >
+          <Member key={name} className="text-mock-dim mt-0.5 font-medium">
             <Stranger size={directMessage.size} tone={tone} />
             {name}
-          </div>
+          </Member>
         ))}
       </div>
       <div className="bg-mock-surface border-mock-line flex min-w-0 flex-col justify-end gap-4.25 pt-8 @max-2xl:border-t @2xl:border-l">
@@ -430,9 +427,7 @@ function Channel({ Icon, isActive, children }: ChannelProps) {
         !isActive && 'text-mock-dim'
       )}
     >
-      <span className="text-mock-dim">
-        <Icon size={20} />
-      </span>
+      <Icon size={20} className="text-mock-dim" />
       {children}
     </p>
   );
