@@ -28,7 +28,10 @@ export function MockSurface({
     <div
       data-nosnippet={excludeFromSnippet ? '' : undefined}
       data-mock-scheme={previewScheme ?? 'system'}
-      className={cn('text-mock-ink bg-mock-surface @container', className)}
+      className={cn(
+        'text-mock-ink bg-mock-surface @container text-pretty',
+        className
+      )}
       style={
         {
           ...avatarBacking(spec),
