@@ -4,6 +4,8 @@ import type { PreviewScheme } from '@/platforms/types';
 import type { CropPainter } from './crop-painter';
 
 export interface StudioContextValue {
+  ratio: [number, number];
+  setRatio: (ratio: [number, number]) => void;
   painter: CropPainter;
   hasPhoto: boolean;
   isLoading: boolean;

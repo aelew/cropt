@@ -1,7 +1,8 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { createFileRoute, Outlet, useMatches } from '@tanstack/react-router';
 
 import { Header } from '@/components/header';
 import { PlatformLogo } from '@/components/platform-logo';
+import { shapeAt } from '@/features/crop/shapes';
 import { DropOverlay } from '@/features/studio/drop-overlay';
 import { Editor } from '@/features/studio/editor';
 import { StudioProvider } from '@/features/studio/studio-provider';
@@ -14,36 +15,18 @@ export const Route = createFileRoute('/_studio')({
 });
 
 function StudioLayout() {
-  const platform = useRoutePlatform();
+  const shape = useMatches({
+    select: (matches) => shapeAt(matches.at(-1)?.pathname ?? '/')
+  });
 
   return (
-    <StudioProvider>
+    <StudioProvider shape={shape}>
       <div className="mx-auto max-w-6xl">
         <Header />
         <main className="px-4 pb-24 max-md:has-[[data-dock-open]]:pb-[calc(var(--mat-height)+18rem+env(safe-area-inset-bottom))] md:px-7 md:pb-20">
-          {platform ? (
-            <PageIntro
-              platformId={platform.id}
-              title={`${platform.name} profile picture preview`}
-              text={platform.intro}
-            />
-          ) : (
-            <PageIntro
-              title="Profile picture preview"
-              text="See how your photo looks on social media before you upload it."
-            />
-          )}
-          <div aria-hidden className="studio-ruler mb-6 md:mb-8" />
-          <div className="grid md:grid-cols-[minmax(0,1fr)_18rem] md:gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-9">
-            <div className="min-w-0 md:sticky md:top-26 md:order-last md:self-start">
-              <Editor />
-            </div>
-            <div id="previews" className="min-w-0 scroll-mt-20">
-              <IdentityProvider>
-                <Outlet />
-              </IdentityProvider>
-            </div>
-          </div>
+          <IdentityProvider>
+            {shape ? <Outlet /> : <PlatformStudio />}
+          </IdentityProvider>
         </main>
       </div>
       <DropOverlay />
@@ -112,5 +95,35 @@ function CropDiagram() {
         className="fill-background"
       />
     </svg>
+  );
+}
+
+function PlatformStudio() {
+  const platform = useRoutePlatform();
+
+  return (
+    <>
+      {platform ? (
+        <PageIntro
+          platformId={platform.id}
+          title={`${platform.name} profile picture preview`}
+          text={platform.intro}
+        />
+      ) : (
+        <PageIntro
+          title="Profile picture preview"
+          text="See how your photo looks on social media before you upload it."
+        />
+      )}
+      <div aria-hidden className="studio-ruler mb-6 md:mb-8" />
+      <div className="grid md:grid-cols-[minmax(0,1fr)_18rem] md:gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-9">
+        <div className="min-w-0 md:sticky md:top-26 md:order-last md:self-start">
+          <Editor />
+        </div>
+        <div id="previews" className="min-w-0 scroll-mt-20">
+          <Outlet />
+        </div>
+      </div>
+    </>
   );
 }

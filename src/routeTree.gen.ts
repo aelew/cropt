@@ -11,6 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as StudioRouteImport } from './routes/_studio'
 import { Route as StudioIndexRouteImport } from './routes/_studio.index'
+import { Route as StudioCropRouteImport } from './routes/_studio.crop'
+import { Route as StudioCropIndexRouteImport } from './routes/_studio.crop.index'
+import { Route as StudioCropCircleRouteImport } from './routes/_studio.crop.circle'
+import { Route as StudioCropFreeformRouteImport } from './routes/_studio.crop.freeform'
+import { Route as StudioCropOvalRouteImport } from './routes/_studio.crop.oval'
+import { Route as StudioCropRectangleRouteImport } from './routes/_studio.crop.rectangle'
+import { Route as StudioCropRoundedSquareRouteImport } from './routes/_studio.crop.rounded-square'
+import { Route as StudioCropSquareRouteImport } from './routes/_studio.crop.square'
 import { Route as StudioPreviewBerealRouteImport } from './routes/_studio.preview.bereal'
 import { Route as StudioPreviewDiscordRouteImport } from './routes/_studio.preview.discord'
 import { Route as StudioPreviewInstagramRouteImport } from './routes/_studio.preview.instagram'
@@ -28,6 +36,46 @@ const StudioIndexRoute = StudioIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => StudioRoute,
+} as any)
+const StudioCropRoute = StudioCropRouteImport.update({
+  id: '/crop',
+  path: '/crop',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioCropIndexRoute = StudioCropIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => StudioCropRoute,
+} as any)
+const StudioCropCircleRoute = StudioCropCircleRouteImport.update({
+  id: '/circle',
+  path: '/circle',
+  getParentRoute: () => StudioCropRoute,
+} as any)
+const StudioCropFreeformRoute = StudioCropFreeformRouteImport.update({
+  id: '/freeform',
+  path: '/freeform',
+  getParentRoute: () => StudioCropRoute,
+} as any)
+const StudioCropOvalRoute = StudioCropOvalRouteImport.update({
+  id: '/oval',
+  path: '/oval',
+  getParentRoute: () => StudioCropRoute,
+} as any)
+const StudioCropRectangleRoute = StudioCropRectangleRouteImport.update({
+  id: '/rectangle',
+  path: '/rectangle',
+  getParentRoute: () => StudioCropRoute,
+} as any)
+const StudioCropRoundedSquareRoute = StudioCropRoundedSquareRouteImport.update({
+  id: '/rounded-square',
+  path: '/rounded-square',
+  getParentRoute: () => StudioCropRoute,
+} as any)
+const StudioCropSquareRoute = StudioCropSquareRouteImport.update({
+  id: '/square',
+  path: '/square',
+  getParentRoute: () => StudioCropRoute,
 } as any)
 const StudioPreviewBerealRoute = StudioPreviewBerealRouteImport.update({
   id: '/preview/bereal',
@@ -72,6 +120,13 @@ const StudioPreviewYoutubeRoute = StudioPreviewYoutubeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof StudioIndexRoute
+  '/crop': typeof StudioCropRouteWithChildren
+  '/crop/circle': typeof StudioCropCircleRoute
+  '/crop/freeform': typeof StudioCropFreeformRoute
+  '/crop/oval': typeof StudioCropOvalRoute
+  '/crop/rectangle': typeof StudioCropRectangleRoute
+  '/crop/rounded-square': typeof StudioCropRoundedSquareRoute
+  '/crop/square': typeof StudioCropSquareRoute
   '/preview/bereal': typeof StudioPreviewBerealRoute
   '/preview/discord': typeof StudioPreviewDiscordRoute
   '/preview/instagram': typeof StudioPreviewInstagramRoute
@@ -80,9 +135,16 @@ export interface FileRoutesByFullPath {
   '/preview/twitter': typeof StudioPreviewTwitterRoute
   '/preview/x': typeof StudioPreviewXRoute
   '/preview/youtube': typeof StudioPreviewYoutubeRoute
+  '/crop/': typeof StudioCropIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof StudioIndexRoute
+  '/crop/circle': typeof StudioCropCircleRoute
+  '/crop/freeform': typeof StudioCropFreeformRoute
+  '/crop/oval': typeof StudioCropOvalRoute
+  '/crop/rectangle': typeof StudioCropRectangleRoute
+  '/crop/rounded-square': typeof StudioCropRoundedSquareRoute
+  '/crop/square': typeof StudioCropSquareRoute
   '/preview/bereal': typeof StudioPreviewBerealRoute
   '/preview/discord': typeof StudioPreviewDiscordRoute
   '/preview/instagram': typeof StudioPreviewInstagramRoute
@@ -91,11 +153,19 @@ export interface FileRoutesByTo {
   '/preview/twitter': typeof StudioPreviewTwitterRoute
   '/preview/x': typeof StudioPreviewXRoute
   '/preview/youtube': typeof StudioPreviewYoutubeRoute
+  '/crop': typeof StudioCropIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_studio': typeof StudioRouteWithChildren
+  '/_studio/crop': typeof StudioCropRouteWithChildren
   '/_studio/': typeof StudioIndexRoute
+  '/_studio/crop/circle': typeof StudioCropCircleRoute
+  '/_studio/crop/freeform': typeof StudioCropFreeformRoute
+  '/_studio/crop/oval': typeof StudioCropOvalRoute
+  '/_studio/crop/rectangle': typeof StudioCropRectangleRoute
+  '/_studio/crop/rounded-square': typeof StudioCropRoundedSquareRoute
+  '/_studio/crop/square': typeof StudioCropSquareRoute
   '/_studio/preview/bereal': typeof StudioPreviewBerealRoute
   '/_studio/preview/discord': typeof StudioPreviewDiscordRoute
   '/_studio/preview/instagram': typeof StudioPreviewInstagramRoute
@@ -104,11 +174,19 @@ export interface FileRoutesById {
   '/_studio/preview/twitter': typeof StudioPreviewTwitterRoute
   '/_studio/preview/x': typeof StudioPreviewXRoute
   '/_studio/preview/youtube': typeof StudioPreviewYoutubeRoute
+  '/_studio/crop/': typeof StudioCropIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/crop'
+    | '/crop/circle'
+    | '/crop/freeform'
+    | '/crop/oval'
+    | '/crop/rectangle'
+    | '/crop/rounded-square'
+    | '/crop/square'
     | '/preview/bereal'
     | '/preview/discord'
     | '/preview/instagram'
@@ -117,9 +195,16 @@ export interface FileRouteTypes {
     | '/preview/twitter'
     | '/preview/x'
     | '/preview/youtube'
+    | '/crop/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/crop/circle'
+    | '/crop/freeform'
+    | '/crop/oval'
+    | '/crop/rectangle'
+    | '/crop/rounded-square'
+    | '/crop/square'
     | '/preview/bereal'
     | '/preview/discord'
     | '/preview/instagram'
@@ -128,10 +213,18 @@ export interface FileRouteTypes {
     | '/preview/twitter'
     | '/preview/x'
     | '/preview/youtube'
+    | '/crop'
   id:
     | '__root__'
     | '/_studio'
+    | '/_studio/crop'
     | '/_studio/'
+    | '/_studio/crop/circle'
+    | '/_studio/crop/freeform'
+    | '/_studio/crop/oval'
+    | '/_studio/crop/rectangle'
+    | '/_studio/crop/rounded-square'
+    | '/_studio/crop/square'
     | '/_studio/preview/bereal'
     | '/_studio/preview/discord'
     | '/_studio/preview/instagram'
@@ -140,6 +233,7 @@ export interface FileRouteTypes {
     | '/_studio/preview/twitter'
     | '/_studio/preview/x'
     | '/_studio/preview/youtube'
+    | '/_studio/crop/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -161,6 +255,62 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof StudioIndexRouteImport
       parentRoute: typeof StudioRoute
+    }
+    '/_studio/crop': {
+      id: '/_studio/crop'
+      path: '/crop'
+      fullPath: '/crop'
+      preLoaderRoute: typeof StudioCropRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/crop/': {
+      id: '/_studio/crop/'
+      path: '/'
+      fullPath: '/crop/'
+      preLoaderRoute: typeof StudioCropIndexRouteImport
+      parentRoute: typeof StudioCropRoute
+    }
+    '/_studio/crop/circle': {
+      id: '/_studio/crop/circle'
+      path: '/circle'
+      fullPath: '/crop/circle'
+      preLoaderRoute: typeof StudioCropCircleRouteImport
+      parentRoute: typeof StudioCropRoute
+    }
+    '/_studio/crop/freeform': {
+      id: '/_studio/crop/freeform'
+      path: '/freeform'
+      fullPath: '/crop/freeform'
+      preLoaderRoute: typeof StudioCropFreeformRouteImport
+      parentRoute: typeof StudioCropRoute
+    }
+    '/_studio/crop/oval': {
+      id: '/_studio/crop/oval'
+      path: '/oval'
+      fullPath: '/crop/oval'
+      preLoaderRoute: typeof StudioCropOvalRouteImport
+      parentRoute: typeof StudioCropRoute
+    }
+    '/_studio/crop/rectangle': {
+      id: '/_studio/crop/rectangle'
+      path: '/rectangle'
+      fullPath: '/crop/rectangle'
+      preLoaderRoute: typeof StudioCropRectangleRouteImport
+      parentRoute: typeof StudioCropRoute
+    }
+    '/_studio/crop/rounded-square': {
+      id: '/_studio/crop/rounded-square'
+      path: '/rounded-square'
+      fullPath: '/crop/rounded-square'
+      preLoaderRoute: typeof StudioCropRoundedSquareRouteImport
+      parentRoute: typeof StudioCropRoute
+    }
+    '/_studio/crop/square': {
+      id: '/_studio/crop/square'
+      path: '/square'
+      fullPath: '/crop/square'
+      preLoaderRoute: typeof StudioCropSquareRouteImport
+      parentRoute: typeof StudioCropRoute
     }
     '/_studio/preview/bereal': {
       id: '/_studio/preview/bereal'
@@ -221,7 +371,32 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface StudioCropRouteChildren {
+  StudioCropCircleRoute: typeof StudioCropCircleRoute
+  StudioCropFreeformRoute: typeof StudioCropFreeformRoute
+  StudioCropOvalRoute: typeof StudioCropOvalRoute
+  StudioCropRectangleRoute: typeof StudioCropRectangleRoute
+  StudioCropRoundedSquareRoute: typeof StudioCropRoundedSquareRoute
+  StudioCropSquareRoute: typeof StudioCropSquareRoute
+  StudioCropIndexRoute: typeof StudioCropIndexRoute
+}
+
+const StudioCropRouteChildren: StudioCropRouteChildren = {
+  StudioCropCircleRoute: StudioCropCircleRoute,
+  StudioCropFreeformRoute: StudioCropFreeformRoute,
+  StudioCropOvalRoute: StudioCropOvalRoute,
+  StudioCropRectangleRoute: StudioCropRectangleRoute,
+  StudioCropRoundedSquareRoute: StudioCropRoundedSquareRoute,
+  StudioCropSquareRoute: StudioCropSquareRoute,
+  StudioCropIndexRoute: StudioCropIndexRoute,
+}
+
+const StudioCropRouteWithChildren = StudioCropRoute._addFileChildren(
+  StudioCropRouteChildren,
+)
+
 interface StudioRouteChildren {
+  StudioCropRoute: typeof StudioCropRouteWithChildren
   StudioIndexRoute: typeof StudioIndexRoute
   StudioPreviewBerealRoute: typeof StudioPreviewBerealRoute
   StudioPreviewDiscordRoute: typeof StudioPreviewDiscordRoute
@@ -234,6 +409,7 @@ interface StudioRouteChildren {
 }
 
 const StudioRouteChildren: StudioRouteChildren = {
+  StudioCropRoute: StudioCropRouteWithChildren,
   StudioIndexRoute: StudioIndexRoute,
   StudioPreviewBerealRoute: StudioPreviewBerealRoute,
   StudioPreviewDiscordRoute: StudioPreviewDiscordRoute,

@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { PlatformLogo } from '@/components/platform-logo';
 import { buttonVariants } from '@/components/ui/button';
+import { shapeAt } from '@/features/crop/shapes';
 import { PHONE_QUERY } from '@/lib/media';
 import { APP_NAME, REPO_URL } from '@/lib/meta';
 import { cn } from '@/lib/utils';
@@ -16,6 +17,7 @@ export function Header() {
   const navRef = useRef<HTMLElement>(null);
   const [isLogoVisible, setIsLogoVisible] = useState(true);
   const pathname = useLocation({ select: (location) => location.pathname });
+  const cropping = Boolean(shapeAt(pathname));
   const routePlatform = useRoutePlatform();
 
   useEffect(() => {
@@ -82,7 +84,7 @@ export function Header() {
 
   return (
     <header className="md:header-fade max-md:contents md:sticky md:top-0 md:z-20">
-      <div className="mx-auto flex items-center max-md:contents md:h-16 md:gap-4 md:px-7 lg:gap-6">
+      <div className="mx-auto flex items-center max-md:contents md:h-16 md:gap-3 md:px-7">
         <div className="flex h-14 items-center justify-between px-4 md:h-full md:px-0">
           <Link
             ref={logoRef}
@@ -91,63 +93,69 @@ export function Header() {
             className="focus-visible:ring-ring flex h-full items-center gap-2 rounded-md transition-opacity duration-200 outline-none hover:opacity-85 focus-visible:ring-2 md:h-9"
           >
             <LogoMark size={28} />
-            <span className="headline-sm text-lg">{APP_NAME}</span>
-          </Link>
-          <GitHubLink className="md:hidden" />
-        </div>
-        <div className="max-md:header-fade max-md:sticky max-md:top-0 max-md:z-20 max-md:[--fade-overhang:1.25rem] md:contents">
-          <Link
-            to="/"
-            aria-label={`${APP_NAME} home`}
-            inert={isLogoVisible}
-            onClick={(event) => {
-              if (
-                pathname !== '/' ||
-                event.metaKey ||
-                event.ctrlKey ||
-                event.shiftKey ||
-                event.altKey
-              ) {
-                return;
-              }
-
-              event.preventDefault();
-              window.scrollTo({ top: 0 });
-            }}
-            className="focus-visible:ring-ring absolute inset-y-0 left-0 z-10 flex items-center rounded-md px-2 transition-opacity duration-200 outline-none focus-visible:ring-2 focus-visible:ring-inset inert:opacity-0 md:hidden"
-          >
-            <LogoMark size={24} />
-          </Link>
-          <nav
-            ref={navRef}
-            aria-label="Platforms"
-            onScroll={(event) => updateNavFade(event.currentTarget)}
-            className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-md:overflow-x-auto max-md:overscroll-x-contain max-md:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-[21.5rem]:w-54 md:h-full md:flex-1 md:items-center"
-          >
-            <span
-              ref={highlightRef}
-              aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 -z-10 my-auto h-10 opacity-0 transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.2,0,0,1)] md:h-8"
-            >
-              <span className="bg-muted absolute inset-x-1 inset-y-0 rounded-lg md:inset-x-0.5 md:rounded-md" />
+            <span className="headline-sm text-lg max-[345px]:sr-only">
+              {APP_NAME}
             </span>
-            {platforms.map(({ id, name, path }) => (
-              <Link
-                key={id}
-                to={path}
-                aria-current={id === routePlatform?.id ? 'page' : undefined}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9 md:max-[840px]:text-[13px] md:max-lg:gap-1 md:max-lg:px-1"
-              >
-                <PlatformLogo
-                  id={id}
-                  className="size-6 shrink-0 transition-transform max-md:group-active:scale-90 md:size-4"
-                />
-                <span className="max-md:sr-only">{name}</span>
-              </Link>
-            ))}
-          </nav>
+          </Link>
+          <GitHubLink className="mr-2 ml-auto md:hidden" />
+          <ToolSwitch cropping={cropping} className="md:hidden" />
         </div>
-        <GitHubLink className="max-md:hidden" />
+        {!cropping && (
+          <div className="max-md:header-fade max-md:sticky max-md:top-0 max-md:z-20 max-md:[--fade-overhang:1.25rem] md:contents">
+            <Link
+              to="/"
+              aria-label={`${APP_NAME} home`}
+              inert={isLogoVisible}
+              onClick={(event) => {
+                if (
+                  pathname !== '/' ||
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey
+                ) {
+                  return;
+                }
+
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+              }}
+              className="focus-visible:ring-ring absolute inset-y-0 left-0 z-10 flex items-center rounded-md px-2 transition-opacity duration-200 outline-none focus-visible:ring-2 focus-visible:ring-inset inert:opacity-0 md:hidden"
+            >
+              <LogoMark size={24} />
+            </Link>
+            <nav
+              ref={navRef}
+              aria-label="Platforms"
+              onScroll={(event) => updateNavFade(event.currentTarget)}
+              className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-md:overflow-x-auto max-md:overscroll-x-contain max-md:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-[21.5rem]:w-54 md:h-full md:flex-1 md:items-center"
+            >
+              <span
+                ref={highlightRef}
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 left-0 -z-10 my-auto h-10 opacity-0 transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.2,0,0,1)] md:h-8"
+              >
+                <span className="bg-muted absolute inset-x-1 inset-y-0 rounded-lg md:inset-x-0.5 md:rounded-md" />
+              </span>
+              {platforms.map(({ id, name, path }) => (
+                <Link
+                  key={id}
+                  to={path}
+                  aria-current={id === routePlatform?.id ? 'page' : undefined}
+                  className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9 md:max-xl:flex-1 md:max-xl:justify-center md:max-lg:gap-1 md:max-lg:px-1 xl:px-2"
+                >
+                  <PlatformLogo
+                    id={id}
+                    className="size-6 shrink-0 transition-transform max-md:group-active:scale-90 md:size-5 xl:size-4"
+                  />
+                  <span className="max-xl:sr-only">{name}</span>
+                </Link>
+              ))}
+            </nav>
+          </div>
+        )}
+        <GitHubLink className="ml-auto max-md:hidden" />
+        <ToolSwitch cropping={cropping} className="max-md:hidden" />
       </div>
     </header>
   );
@@ -240,7 +248,7 @@ function GitHubLink({ className }: GitHubLinkProps) {
       })}
     >
       <GitHubMark />
-      <span className="md:max-lg:sr-only">
+      <span className="max-lg:sr-only">
         Star<span className="sr-only"> on GitHub</span>
       </span>
     </a>
@@ -252,5 +260,43 @@ function GitHubMark() {
     <svg aria-hidden viewBox="0 0 16 16" fill="currentColor">
       <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
     </svg>
+  );
+}
+
+function ToolSwitch({
+  cropping,
+  className
+}: {
+  cropping: boolean;
+  className: string;
+}) {
+  return (
+    <nav
+      aria-label="Tools"
+      className={cn(
+        'bg-muted flex shrink-0 rounded-lg p-1 text-xs font-medium',
+        className
+      )}
+    >
+      {(
+        [
+          { to: '/', label: 'Preview' },
+          { to: '/crop', label: 'Cropper' }
+        ] as const
+      ).map(({ to, label }) => (
+        <Link
+          key={to}
+          to={to}
+          className={cn(
+            'rounded-md px-3 py-2',
+            (to === '/crop') === cropping
+              ? 'bg-card shadow-xs'
+              : 'text-muted-foreground hover:text-foreground'
+          )}
+        >
+          {label}
+        </Link>
+      ))}
+    </nav>
   );
 }

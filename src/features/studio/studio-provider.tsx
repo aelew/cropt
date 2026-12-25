@@ -4,6 +4,8 @@ import * as Cropper from '@zriz/react/cropper';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { PropsWithChildren, RefObject } from 'react';
 
+import type { Shape } from '@/features/crop/export-image';
+import { hasRatio } from '@/features/crop/shapes';
 import { platforms } from '@/platforms/specs';
 import type { PreviewScheme } from '@/platforms/types';
 import { CropPainter } from './crop-painter';
@@ -17,7 +19,17 @@ const MAX_ZOOM = 8;
 // limit preview size to reduce per-frame canvas work
 const PREVIEW_EDGE = 2048;
 
-export function StudioProvider({ children }: PropsWithChildren) {
+export function StudioProvider({
+  children,
+  shape
+}: PropsWithChildren<{ shape?: Shape }>) {
+  const [ratio, setRatio] = useState<[number, number]>([4, 3]);
+  const aspect =
+    shape === 'freeform'
+      ? 'free'
+      : shape && hasRatio(shape)
+        ? (ratio[0] || 1) / (ratio[1] || 1)
+        : 1;
   const cropperRef = useRef<CropperApi>(null);
   const [painter] = useState(() => new CropPainter());
 
@@ -56,6 +68,8 @@ export function StudioProvider({ children }: PropsWithChildren) {
 
   const studio = useMemo<StudioContextValue>(
     () => ({
+      ratio,
+      setRatio,
       painter,
       hasPhoto,
       isLoading,
@@ -68,6 +82,7 @@ export function StudioProvider({ children }: PropsWithChildren) {
       setExportPlatformId
     }),
     [
+      ratio,
       painter,
       hasPhoto,
       isLoading,
@@ -82,7 +97,8 @@ export function StudioProvider({ children }: PropsWithChildren) {
   return (
     <Cropper.Root
       src={photo}
-      shape="circle"
+      shape={shape ? 'rect' : 'circle'}
+      aspect={aspect}
       maxZoom={MAX_ZOOM}
       previewEdge={PREVIEW_EDGE}
       actionsRef={cropperRef}
@@ -92,7 +108,7 @@ export function StudioProvider({ children }: PropsWithChildren) {
         if (cropper) {
           // reset the crop because Zriz would apply the last photo's crop to the new photo
           cropper.reset({ emit: false });
-          painter.paint(cropper);
+          if (!shape) painter.paint(cropper);
         }
 
         setHasPhoto(true);
@@ -111,7 +127,7 @@ export function StudioProvider({ children }: PropsWithChildren) {
         setIsLoading(false);
       }}
     >
-      <PaintOnFrame painter={painter} cropperRef={cropperRef} />
+      {!shape && <PaintOnFrame painter={painter} cropperRef={cropperRef} />}
       <StudioContext value={studio}>{children}</StudioContext>
     </Cropper.Root>
   );
