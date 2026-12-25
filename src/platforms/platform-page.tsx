@@ -71,10 +71,10 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
       </Tabs>
 
       <section>
-        <h2 className="headline text-xl md:text-2xl">
+        <h2 className="headline text-xl text-balance md:text-2xl">
           {spec.name} profile picture sizes
         </h2>
-        <p className="text-muted-foreground mt-2 mb-4">
+        <p className="text-muted-foreground mt-2 mb-4 text-pretty">
           {'sizeNote' in spec ? spec.sizeNote : 'Actual size on desktop'}
         </p>
         <SizeStrip spec={spec} />

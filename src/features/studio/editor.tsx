@@ -184,7 +184,7 @@ function EditorPanel() {
 
 function DeviceNote() {
   return (
-    <p className="flex items-center justify-center gap-1 text-xs text-green-700 dark:text-green-500">
+    <p className="flex items-center justify-center gap-1 text-xs text-pretty text-green-700 dark:text-green-500">
       <ShieldCheckIcon strokeWidth={1.5} className="size-4" />
       Photos processed on-device
     </p>
@@ -235,7 +235,7 @@ function EmptyMat() {
       <CropMarks />
       <div className="relative flex flex-col items-center gap-1 px-6 text-center">
         <p className="headline-sm text-lg">Add your photo</p>
-        <p className="text-mat-foreground/70 mb-3 text-[13px] max-md:hidden">
+        <p className="text-mat-foreground/70 mb-3 text-[13px] text-pretty max-md:hidden">
           Drag and drop or paste anywhere
         </p>
         <PhotoPicker

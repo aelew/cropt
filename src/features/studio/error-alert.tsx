@@ -7,7 +7,7 @@ export function ErrorAlert({ children }: PropsWithChildren) {
   return (
     <Alert variant="destructive">
       <CircleAlertIcon />
-      <AlertDescription>{children}</AlertDescription>
+      <AlertDescription className="text-pretty">{children}</AlertDescription>
     </Alert>
   );
 }

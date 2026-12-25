@@ -98,7 +98,7 @@ function NotFound() {
             <h1 className="headline text-2xl text-balance">
               There is no page here
             </h1>
-            <p className="text-mat-foreground/80 mt-2 mb-4 text-sm">
+            <p className="text-mat-foreground/80 mt-2 mb-4 text-sm text-pretty">
               The link may be mistyped
             </p>
             <Link

@@ -164,7 +164,7 @@ function ExportSize({ spec: { avatars, upload } }: ExportSizeProps) {
   return (
     <p
       className={cn(
-        'text-muted-foreground flex items-center justify-center gap-1.5 text-xs',
+        'text-muted-foreground flex items-center justify-center gap-1.5 text-xs text-pretty',
         hasWarning && 'font-medium text-amber-700 dark:text-amber-400'
       )}
     >

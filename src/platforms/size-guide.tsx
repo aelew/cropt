@@ -43,7 +43,7 @@ export function CropGuide({ spec }: { spec: Platform }) {
       <h2 className="headline text-xl text-balance">
         How to crop your {spec.name} profile picture
       </h2>
-      <div className="text-muted-foreground mt-3 max-w-prose space-y-3 text-sm leading-relaxed">
+      <div className="text-muted-foreground mt-3 max-w-prose space-y-3 text-sm leading-relaxed text-pretty">
         <p>{cropTips[spec.id]}</p>
         <p>
           cropt exports a square file up to {exportSize(spec)}. If your crop is
@@ -62,7 +62,7 @@ export function SizeGuide() {
       <h2 className="headline text-xl text-balance md:text-2xl">
         Social media profile picture sizes
       </h2>
-      <p className="text-muted-foreground mt-3 max-w-prose text-sm leading-relaxed">
+      <p className="text-muted-foreground mt-3 max-w-prose text-sm leading-relaxed text-pretty">
         Crop your photo once, then switch platforms to compare the results. The
         table shows the maximum export dimensions for each platform. Smaller
         crops keep their original resolution.
