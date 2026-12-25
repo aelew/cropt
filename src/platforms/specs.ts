@@ -317,8 +317,7 @@ export const bereal = defineSpec({
   path: '/bereal',
   description:
     'Preview your BeReal profile picture on your profile, in the feed, and in comments. Crop and export a square JPG.',
-  intro:
-    'Check the tall profile crop and the small circles in posts and comments.',
+  intro: 'See your photo in the feed and comments.',
   font: "-apple-system, system-ui, 'Segoe UI', sans-serif",
   sizeNote: 'Actual size on mobile',
   colors: { light: berealColors, dark: berealColors },
