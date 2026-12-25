@@ -281,7 +281,7 @@ function ToolSwitch({
     >
       {(
         [
-          { to: '/', label: 'Previews' },
+          { to: '/', label: 'Preview' },
           { to: '/crop', label: 'Cropper' }
         ] as const
       ).map(({ to, label }) => (
