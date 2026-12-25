@@ -4,12 +4,12 @@ import * as Cropper from '@zriz/react/cropper';
 import {
   CaretsToAxisDashedHorizontalIcon,
   CaretsToAxisDashedVerticalIcon,
-  HistoryIcon,
-  ImagePlusIcon,
+  ImageUpIcon,
   MinusIcon,
   PlusIcon,
   RotateCcwIcon,
-  RotateCwIcon
+  RotateCcwSquareIcon,
+  RotateCwSquareIcon
 } from 'lucide-react';
 
 import { buttonVariants } from '@/components/ui/button';
@@ -22,6 +22,12 @@ const iconButton = buttonVariants({
   className: 'max-md:size-11'
 });
 
+const toolButton = buttonVariants({
+  variant: 'ghost',
+  size: 'icon',
+  className: 'h-10 w-full flex-col gap-1 text-[10px] leading-none max-md:h-11'
+});
+
 const formatAngle = (angle: number) => `${Math.round(angle * 10) / 10}°`;
 
 export function CropControls() {
@@ -29,47 +35,49 @@ export function CropControls() {
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="bg-muted [&_button:hover]:bg-card flex items-center justify-evenly rounded-xl p-1">
+      <div className="bg-muted [&_button:hover]:bg-card grid grid-cols-6 rounded-xl p-1">
         <WithTooltip label="Replace photo">
-          <PhotoPicker variant="ghost" size="icon" className="max-md:size-11">
-            <ImagePlusIcon />
+          <PhotoPicker variant="ghost" size="icon" className={toolButton}>
+            <ImageUpIcon />
+            replace
           </PhotoPicker>
         </WithTooltip>
-        <span className="bg-foreground/15 h-4 w-px" />
         <WithTooltip label="Rotate left">
-          <Cropper.Rotate className={iconButton}>
-            <RotateCcwIcon />
+          <Cropper.Rotate className={toolButton}>
+            <RotateCcwSquareIcon />
+            left
           </Cropper.Rotate>
         </WithTooltip>
         <WithTooltip label="Rotate right">
-          <Cropper.Rotate direction="cw" className={iconButton}>
-            <RotateCwIcon />
+          <Cropper.Rotate direction="cw" className={toolButton}>
+            <RotateCwSquareIcon />
+            right
           </Cropper.Rotate>
         </WithTooltip>
         <WithTooltip label="Flip horizontally">
-          <Cropper.Flip className={iconButton}>
-            <CaretsToAxisDashedVerticalIcon />
+          <Cropper.Flip className={toolButton}>
+            <CaretsToAxisDashedVerticalIcon />h flip
           </Cropper.Flip>
         </WithTooltip>
         <WithTooltip label="Flip vertically">
-          <Cropper.Flip axis="y" className={iconButton}>
-            <CaretsToAxisDashedHorizontalIcon />
+          <Cropper.Flip axis="y" className={toolButton}>
+            <CaretsToAxisDashedHorizontalIcon />v flip
           </Cropper.Flip>
         </WithTooltip>
-        <span className="bg-foreground/15 h-4 w-px" />
         <WithTooltip label="Reset crop">
           <Cropper.Reset
             hidden={false}
             disabled={pristine}
-            className={iconButton}
+            className={toolButton}
           >
-            <HistoryIcon />
+            <RotateCcwIcon />
+            reset
           </Cropper.Reset>
         </WithTooltip>
       </div>
       <ZoomControl />
       <div className="flex items-center gap-2 text-xs">
-        <span className="font-medium">Straighten</span>
+        <span className="font-medium">straighten</span>
         <Cropper.Dial aria-label="Straighten" className="min-w-0 flex-1">
           <Cropper.DialTicks className="translate-y-[15px]" />
         </Cropper.Dial>
