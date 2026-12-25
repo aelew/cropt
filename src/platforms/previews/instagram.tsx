@@ -15,6 +15,7 @@ import {
   VideoIcon
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { createContext, use, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
@@ -25,8 +26,89 @@ import type { PreviewView } from '../types';
 
 const { avatars } = instagram;
 
-const storyRing =
-  'rounded-full bg-[conic-gradient(from_200deg,#fdc83c,#f5503f,#d32c9b,#9b36c9,#fdc83c)]';
+const ringModes = {
+  active: {
+    background:
+      'bg-[conic-gradient(from_200deg,#fdc83c,#f5503f,#d32c9b,#9b36c9,#fdc83c)]',
+    next: 'inactive',
+    action: 'Make story ring inactive'
+  },
+  inactive: {
+    background: 'bg-mock-line mock-dark:bg-[#212328]',
+    next: 'off',
+    action: 'Hide story ring'
+  },
+  off: {
+    background: 'bg-transparent',
+    next: 'active',
+    action: 'Show active story ring'
+  }
+} as const;
+
+type RingMode = keyof typeof ringModes;
+
+const StoryRingContext = createContext<{
+  mode: RingMode;
+  cycle: () => void;
+} | null>(null);
+
+export function StoryRingProvider({ children }: { children: ReactNode }) {
+  const [mode, setMode] = useState<RingMode>('active');
+  const cycle = () => setMode((current) => ringModes[current].next);
+
+  return (
+    <StoryRingContext value={{ mode, cycle }}>{children}</StoryRingContext>
+  );
+}
+
+function StoryRing({
+  children,
+  className
+}: {
+  children: ReactNode;
+  className: string;
+}) {
+  const ring = use(StoryRingContext);
+  const { background, action } = ringModes[ring?.mode ?? 'active'];
+  const classes = cn('shrink-0 rounded-full', background, className);
+
+  if (!ring) {
+    return <span className={classes}>{children}</span>;
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label={`Story ring ${ring.mode}. ${action}`}
+      title={action}
+      onClick={ring.cycle}
+      className={classes}
+    >
+      {children}
+    </button>
+  );
+}
+
+function StoryAvatar({
+  size,
+  raised = false
+}: {
+  size: number;
+  raised?: boolean;
+}) {
+  return (
+    <StoryRing className="-m-1.25 p-0.5">
+      <span
+        className={cn(
+          'block rounded-full p-0.75',
+          raised ? 'bg-mock-raised' : 'bg-mock-surface'
+        )}
+      >
+        <Avatar size={size} />
+      </span>
+    </StoryRing>
+  );
+}
 
 const HIGHLIGHTS = [
   { label: 'matcha', variant: 7 },
@@ -42,16 +124,16 @@ function Profile() {
     <div className="mx-auto max-w-[935px] pt-4 @xl:pt-7.5">
       <div className="mx-auto max-w-[720px] px-4 text-sm/4.5 @xl:px-5">
         <div className="flex items-center gap-7 @max-[370px]:gap-4">
-          <div className="@xl:hidden">
-            <Avatar size={avatars.profile.mobileSize} />
-          </div>
-          <div
-            className={cn(storyRing, '-mx-1.75 shrink-0 p-0.75 @max-xl:hidden')}
-          >
-            <div className="bg-mock-surface rounded-full p-1">
-              <Avatar size={avatars.profile.size} />
-            </div>
-          </div>
+          <StoryRing className="-m-1.25 p-0.5 @xl:-mx-1.75 @xl:my-0 @xl:p-0.75">
+            <span className="bg-mock-surface block rounded-full p-0.75 @xl:p-1">
+              <span className="@xl:hidden">
+                <Avatar size={avatars.profile.mobileSize} />
+              </span>
+              <span className="@max-xl:hidden">
+                <Avatar size={avatars.profile.size} />
+              </span>
+            </span>
+          </StoryRing>
           <div className="min-w-0 flex-1">
             <p className="flex h-8 items-center gap-2 font-semibold @xl:text-2xl/7.5 @xl:font-bold">
               <span className="truncate">
@@ -174,11 +256,7 @@ function Post({ picture }: PostProps) {
   return (
     <article className="text-sm/4.5">
       <header className="flex items-center gap-3 py-3.25 pr-2.25 pl-3.25">
-        <span className={cn(storyRing, '-m-1.25 p-0.5')}>
-          <span className="bg-mock-surface block rounded-full p-0.75">
-            <Avatar size={avatars.post.size} />
-          </span>
-        </span>
+        <StoryAvatar size={avatars.post.size} />
         <p className="min-w-0 truncate">
           <Name>
             <Username />
@@ -281,8 +359,12 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
   const { size } = avatars.comment;
 
   return (
-    <div className={cn('flex gap-3', isReply && 'pl-11')}>
-      {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
+    <div className={cn('flex items-start gap-3', isReply && 'pl-11')}>
+      {name ? (
+        <Stranger size={size} tone={tone} />
+      ) : (
+        <StoryAvatar size={size} />
+      )}
       <div className="min-w-0 flex-1 text-sm/4.5">
         <p className="flex items-center gap-1">
           <Name>
@@ -325,7 +407,7 @@ function Messages() {
       <div className="border-mock-line pb-2 @2xl:border-r">
         <p className="px-6 pt-4 pb-2 text-base/5 font-bold">Messages</p>
         <div className="bg-mock-raised flex items-center gap-3 rounded-[12px] px-6 py-2">
-          <Avatar size={inbox.size} />
+          <StoryAvatar size={inbox.size} raised />
           <div className="min-w-0 flex-1 text-sm/4.5">
             <Name className="mb-1 block">
               <DisplayName />
@@ -353,7 +435,7 @@ function Messages() {
       </div>
       <div className="border-mock-line flex flex-col @max-2xl:border-t">
         <div className="border-mock-line flex items-center gap-3 border-b px-4 py-3.5">
-          <Avatar size={chatHeader.size} />
+          <StoryAvatar size={chatHeader.size} />
           <div className="min-w-0 flex-1">
             <Name className="block text-base/5">
               <DisplayName />
