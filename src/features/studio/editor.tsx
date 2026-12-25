@@ -68,7 +68,23 @@ function MobileEditor() {
 
     showPreview();
 
-    return router.subscribe('onRendered', showPreview);
+    // the router restores the scroll position after back and forward
+    let isHistoryMove = false;
+
+    const stopHistory = router.history.subscribe(({ action }) => {
+      isHistoryMove = action.type !== 'PUSH' && action.type !== 'REPLACE';
+    });
+
+    const stopRendered = router.subscribe('onRendered', () => {
+      if (!isHistoryMove) {
+        showPreview();
+      }
+    });
+
+    return () => {
+      stopHistory();
+      stopRendered();
+    };
   }, [router]);
 
   return (
