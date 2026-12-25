@@ -19,12 +19,7 @@ const iconButton = buttonVariants({
   className: 'max-md:size-11'
 });
 
-const formatAngle = (angle: number) => {
-  const rounded = Math.round(angle * 10) / 10;
-
-  // avoids "-0°" near level
-  return `${rounded === 0 ? 0 : rounded}°`;
-};
+const formatAngle = (angle: number) => `${Math.round(angle * 10) / 10}°`;
 
 export function CropControls() {
   return (
