@@ -36,6 +36,12 @@ const SYSTEM_THEME_SCRIPT = `(() => {
 const PLAUSIBLE_INIT_SCRIPT = `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
 plausible.init()`;
 
+const PHOTO_WAITING_SCRIPT = `document.addEventListener('change', ({ target }) => {
+  if (target.type === 'file') {
+    document.documentElement.toggleAttribute('data-photo-waiting', target.files.length > 0);
+  }
+})`;
+
 export const Route = createRootRouteWithContext<RootRouteContext>()({
   head: () => ({
     meta: [
@@ -73,6 +79,7 @@ function RootDocument({ children }: PropsWithChildren) {
       </head>
       <body>
         <ScriptOnce>{SYSTEM_THEME_SCRIPT}</ScriptOnce>
+        <ScriptOnce>{PHOTO_WAITING_SCRIPT}</ScriptOnce>
         {children}
         <TanStackDevtools
           config={{ triggerHidden: true }}

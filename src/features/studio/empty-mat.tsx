@@ -28,7 +28,17 @@ export function EmptyMat() {
           {isLoading ? (
             <Spinner data-icon="inline-start" />
           ) : (
-            <ImageUpIcon strokeWidth={1.5} data-icon="inline-start" />
+            <>
+              <ImageUpIcon
+                strokeWidth={1.5}
+                data-icon="inline-start"
+                className="in-data-photo-waiting:hidden"
+              />
+              <Spinner
+                data-icon="inline-start"
+                className="hidden in-data-photo-waiting:block"
+              />
+            </>
           )}
           Choose photo
         </PhotoPicker>

@@ -35,7 +35,7 @@ export function CropControls() {
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="bg-muted [&_button:hover]:bg-card grid grid-cols-6 rounded-xl p-1">
+      <div className="bg-muted [&_:is(button,label):hover]:bg-card grid grid-cols-6 rounded-xl p-1">
         <WithTooltip label="Replace photo">
           <PhotoPicker variant="ghost" size="icon" className={toolButton}>
             <ImageUpIcon />
