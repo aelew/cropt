@@ -1,7 +1,7 @@
 import { useCropperFrame } from '@zriz/react';
 import type { Cropper as CropperApi } from '@zriz/react';
 import * as Cropper from '@zriz/react/cropper';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PropsWithChildren, RefObject } from 'react';
 
 import type { Shape } from '@/features/crop/export-image';
@@ -10,6 +10,7 @@ import { platforms } from '@/platforms/specs';
 import type { PreviewScheme } from '@/platforms/types';
 import { CropPainter } from './crop-painter';
 import { NOT_AN_IMAGE, photoErrorMessage, SAMPLE_FAILED } from './photo-errors';
+import { preloadPhotoCode } from './preload-photo-code';
 import { SAMPLE_PHOTO } from './sample-photo';
 import { StudioContext } from './studio-context';
 import type { StudioContextValue } from './studio-context';
@@ -43,6 +44,19 @@ export function StudioProvider({
   const [exportPlatformId, setExportPlatformId] = useState<string>(
     platforms[0].id
   );
+
+  // open and export must work if the connection drops after the page loads
+  useEffect(() => {
+    if ('requestIdleCallback' in window) {
+      const idle = requestIdleCallback(preloadPhotoCode);
+
+      return () => cancelIdleCallback(idle);
+    }
+
+    const timer = setTimeout(preloadPhotoCode, 200);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const load = useCallback((source: File | string) => {
     setError(null);
