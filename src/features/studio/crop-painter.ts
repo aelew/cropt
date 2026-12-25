@@ -7,6 +7,8 @@ const LAYER_SIZES = [512, 256, 128, 64];
 export class CropPainter {
   readonly #avatars = new Set<HTMLCanvasElement>();
   #layers: Array<HTMLCanvasElement> = [];
+  #preview: ImageBitmap | null = null;
+  #halves: Array<HTMLCanvasElement> = [];
 
   attach(avatar: HTMLCanvasElement) {
     this.#avatars.add(avatar);
@@ -35,6 +37,8 @@ export class CropPainter {
     // draw the preview bitmap in source coordinates because the crop plan uses source pixels
     const scale = base.width / plan.width;
     const [a, b, c, d, e, f] = plan.forward;
+    const previewScale =
+      (Math.hypot(a, b) * scale * image.width) / image.preview.width;
 
     context.setTransform(
       a * scale,
@@ -44,7 +48,13 @@ export class CropPainter {
       e * scale,
       f * scale
     );
-    context.drawImage(image.preview, 0, 0, image.width, image.height);
+    context.drawImage(
+      this.#sourceFor(image.preview, previewScale),
+      0,
+      0,
+      image.width,
+      image.height
+    );
 
     let previous = base;
 
@@ -58,6 +68,18 @@ export class CropPainter {
     }
   }
 
+  // draw from a halved copy because low-quality smoothing skips pixels below half size
+  #sourceFor(preview: ImageBitmap, previewScale: number) {
+    if (this.#preview !== preview) {
+      this.#preview = preview;
+      this.#halves = createHalves(preview);
+    }
+
+    const steps = Math.floor(Math.log2(1 / previewScale) + 1e-6);
+
+    return this.#halves[Math.min(steps, this.#halves.length) - 1] ?? preview;
+  }
+
   #copyTo(avatar: HTMLCanvasElement) {
     if (this.#layers.length === 0) {
       return;
@@ -67,7 +89,14 @@ export class CropPainter {
       this.#layers.filter(({ width }) => width >= avatar.width).at(-1) ??
       this.#layers[0];
 
-    prepare(avatar).drawImage(layer, 0, 0, avatar.width, avatar.height);
+    const context = prepare(avatar);
+
+    // small avatars alias with low quality, and small layers are cheap to smooth
+    if (layer.width < LAYER_SIZES[0]) {
+      context.imageSmoothingQuality = 'high';
+    }
+
+    context.drawImage(layer, 0, 0, avatar.width, avatar.height);
   }
 }
 
@@ -80,6 +109,23 @@ function createLayer(size: number) {
   return canvas;
 }
 
+function createHalves(preview: ImageBitmap) {
+  const halves: Array<HTMLCanvasElement> = [];
+  let previous: ImageBitmap | HTMLCanvasElement = preview;
+
+  while (Math.min(previous.width, previous.height) > LAYER_SIZES[0]) {
+    const half = document.createElement('canvas');
+
+    half.width = Math.ceil(previous.width / 2);
+    half.height = Math.ceil(previous.height / 2);
+    prepare(half).drawImage(previous, 0, 0, half.width, half.height);
+    halves.push(half);
+    previous = half;
+  }
+
+  return halves;
+}
+
 function prepare(canvas: HTMLCanvasElement) {
   const context = canvas.getContext('2d');
 
@@ -89,7 +135,8 @@ function prepare(canvas: HTMLCanvasElement) {
 
   context.resetTransform();
   context.clearRect(0, 0, canvas.width, canvas.height);
-  context.imageSmoothingQuality = 'high';
+  // higher qualities are slow when the browser draws a canvas without GPU
+  context.imageSmoothingQuality = 'low';
 
   return context;
 }
