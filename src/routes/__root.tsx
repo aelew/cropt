@@ -63,7 +63,11 @@ export const Route = createRootRouteWithContext<RootRouteContext>()({
 
 function RootDocument({ children }: PropsWithChildren) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className="motion-safe:scroll-smooth"
+      suppressHydrationWarning
+    >
       <head>
         <HeadContent />
       </head>
