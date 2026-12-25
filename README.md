@@ -1,6 +1,6 @@
 # ✂️&nbsp;&nbsp;cropt
 
-See how your profile picture looks on social platforms before you upload it.
+See how your profile picture looks on social media before you upload it.
 
 Check it out at https://cropt.aelew.com!
 
