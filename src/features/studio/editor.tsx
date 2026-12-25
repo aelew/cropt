@@ -31,7 +31,6 @@ import { CropControls } from './crop-controls';
 import { ErrorAlert } from './error-alert';
 import { ExportButton, ExportError, ExportPanel } from './export-panel';
 import { PhotoPicker } from './photo-picker';
-import { SAMPLE_PHOTO } from './sample-photo';
 import { useStudio } from './studio-context';
 import { UploadGuide } from './upload-guide';
 import { usePlatformExport } from './use-platform-export';
@@ -258,7 +257,9 @@ function EmptyMat() {
           className="text-mat-foreground h-11 text-[13px] font-normal"
         >
           <img
-            src={SAMPLE_PHOTO}
+            src="/sample-thumbnail.jpg"
+            width={20}
+            height={20}
             alt=""
             draggable={false}
             className="size-5 rounded-full object-cover object-left"

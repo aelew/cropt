@@ -9,9 +9,15 @@ interface AvatarProps {
   size: number;
   height?: number;
   shape?: AvatarShape;
+  priority?: boolean;
 }
 
-export function Avatar({ size, height = size, shape = 'circle' }: AvatarProps) {
+export function Avatar({
+  size,
+  height = size,
+  shape = 'circle',
+  priority
+}: AvatarProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { painter, hasPhoto } = useStudio();
   const pixelRatio = usePixelRatio();
@@ -59,6 +65,7 @@ export function Avatar({ size, height = size, shape = 'circle' }: AvatarProps) {
         // the browser offers dragged images as files, so a drop would open them
         <img
           src="/sample-avatar.svg"
+          fetchPriority={priority ? 'high' : undefined}
           alt=""
           draggable={false}
           width={size}

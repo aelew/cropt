@@ -120,13 +120,13 @@ function SizeComparison() {
       aria-label="Desktop avatar sizes"
       className="mb-6 flex flex-wrap items-end justify-between gap-2 border-b pb-6 @max-[300px]:gap-1 @md:px-4 @2xl:px-6"
     >
-      {examples.map(({ platform, avatar, visibility }) => (
+      {examples.map(({ platform, avatar, visibility }, index) => (
         <li
           key={platform.id}
           className={cn('flex flex-col items-center text-center', visibility)}
           style={avatarBacking(platform)}
         >
-          <Avatar size={avatar.size} />
+          <Avatar size={avatar.size} priority={index === 0} />
           <DimensionLine
             size={avatar.size}
             className="border-muted-foreground/50 my-2"
