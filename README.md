@@ -1,10 +1,10 @@
 # ✂️&nbsp;&nbsp;cropt
 
-See how your profile picture looks on social media before you upload it.
-
+See how your profile picture looks on social media before you upload it.\
 Check it out at https://cropt.aelew.com!
 
-**Supported platforms:** [Instagram](https://cropt.aelew.com/instagram) · [Discord](https://cropt.aelew.com/discord) · [X (Twitter)](https://cropt.aelew.com/twitter) · [LinkedIn](https://cropt.aelew.com/linkedin) · [TikTok](https://cropt.aelew.com/tiktok) · [YouTube](https://cropt.aelew.com/youtube)
+**Supported platforms**\
+[Instagram](https://cropt.aelew.com/instagram) · [Discord](https://cropt.aelew.com/discord) · [X (Twitter)](https://cropt.aelew.com/twitter) · [LinkedIn](https://cropt.aelew.com/linkedin) · [TikTok](https://cropt.aelew.com/tiktok) · [YouTube](https://cropt.aelew.com/youtube)
 
 ## Features
 
@@ -32,9 +32,11 @@ Before you commit, run this to fix formatting and catch errors:
 bun run fix
 ```
 
-Corrections are welcome if a mockup doesn't match the real site. You can edit the [avatar sizes](src/platforms/specs.ts) or the [mockups](src/platforms/previews) directly.
+Corrections are welcome if a mockup doesn't match the real site. These files are a good place to start:
 
-To add a platform or learn how the code is organized, read the [project guide](AGENTS.md).
+- [`src/platforms/specs.ts`](src/platforms/specs.ts): Avatar sizes and colors
+- [`src/platforms/previews`](src/platforms/previews): Platform mockups
+- [`AGENTS.md`](AGENTS.md): Architecture and how to add a platform
 
 ## Built with
 
