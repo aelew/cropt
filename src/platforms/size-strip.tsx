@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react';
-
 import { Avatar } from '@/components/avatar';
 import { DimensionLine } from './dimension-line';
 import { MockSurface } from './mock';
@@ -17,19 +15,10 @@ export function SizeStrip({ spec }: SizeStripProps) {
       spec={spec}
       className="overflow-x-auto rounded-xl border px-4 py-6 font-sans! md:px-8 md:py-8"
     >
-      <ul
-        className="flex flex-wrap items-start gap-x-7 gap-y-8 @2xl:justify-between"
-        style={
-          {
-            '--tallest': `${sizes[0].height ?? sizes[0].size}px`
-          } as CSSProperties
-        }
-      >
+      <ul className="flex flex-wrap items-baseline gap-x-7 gap-y-8 @2xl:justify-between">
         {sizes.map(({ size, height, labels }) => (
           <li key={size} className="flex flex-col items-center text-center">
-            <div className="flex items-end @2xl:h-(--tallest)">
-              <Avatar size={size} height={height} />
-            </div>
+            <Avatar size={size} height={height} />
             <DimensionLine size={size} className="border-mock-dim my-2" />
             <p className="text-xs leading-snug">
               <span className="mb-1 block font-mono tabular-nums">
