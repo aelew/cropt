@@ -1,5 +1,156 @@
+diff --git a/dist/dom/decode-box.js b/dist/dom/decode-box.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..ecec3c6eff7dac551e4d4b105d4894e6259fe62f
+--- /dev/null
++++ b/dist/dom/decode-box.js
+@@ -0,0 +1,23 @@
++// EXIF orientations 5 to 8, in either byte order
++const TURNED = /\x01\x12\0\x03\0\0\0\x01\0[\x05-\x08]|\x12\x01\x03\0\x01\0\0\0[\x05-\x08]\0/;
++const decodeBox = async (source, need, { width, height }, scale) => {
++	const whole = { height, width, x: 0, y: 0 };
++	if (!(source instanceof Blob)) return whole;
++	const head = new TextDecoder("latin1").decode(await source.slice(0, 131072).arrayBuffer());
++	// Chrome measures from the opposite corner in photos turned by 90 degrees,
++	// so use a centered box, which is the same from both corners
++	const centered = !head.startsWith("ÿØ") || TURNED.test(head);
++	// edges on this grid keep halving and its filter the same as in the whole photo
++	const grid = 2 ** Math.max(3, Math.ceil(Math.log2(8 / scale)));
++	const span = (from, length, end) => {
++		const start = Math.max(0, Math.floor(from / grid - 1) * grid);
++		const stop = Math.min(end, Math.ceil((from + length) / grid + 1) * grid);
++		const inset = Math.floor(Math.min(start, end - stop) / grid) * grid;
++		return centered ? [inset, end - 2 * inset] : [start, stop - start];
++	};
++	const [x, boxWidth] = span(need.x, need.width, width);
++	const [y, boxHeight] = span(need.y, need.height, height);
++	// cutting costs a copy, which only pays off for a small part
++	return boxWidth * boxHeight * 2 < width * height ? { height: boxHeight, width: boxWidth, x, y } : whole;
++};
++export { decodeBox };
+diff --git a/dist/dom/kernel.js b/dist/dom/kernel.js
+index 325a456d0ab4831047a821ccc6158fa37713c7a0..69e29d9848484697f3cf3cb10705704da24ad4bf 100644
+--- a/dist/dom/kernel.js
++++ b/dist/dom/kernel.js
+@@ -29,9 +29,11 @@ const imageKernel = () => {
+ 			}, type, quality);
+ 		});
+ 	};
+-	const decodeFull = async (blob) => {
++	const decodeFull = async (blob, box) => {
+ 		try {
+-			return await createImageBitmap(blob);
++			if (!box) return await createImageBitmap(blob);
++			const { x, y, width, height } = box;
++			return await createImageBitmap(blob, x, y, width, height).catch(async () => await createImageBitmap(await decodeFull(blob), x, y, width, height));
+ 		} catch {
+ 			throw fail("undecodable", "the browser could not decode the file");
+ 		}
+@@ -210,8 +212,8 @@ const imageKernel = () => {
+ 				free(canvas);
+ 			}
+ 		},
+-		async region(source, rect, width, height) {
+-			const full = source instanceof Blob ? await decodeFull(source) : source;
++		async region(source, rect, width, height, box) {
++			const full = source instanceof Blob ? await decodeFull(source, box) : source;
+ 			const canvas = canvasFor(width, height);
+ 			try {
+ 				const context = contextOf(canvas, "srgb");
+diff --git a/dist/dom/render-kernel.js b/dist/dom/render-kernel.js
+index 1b09687b8a7af07267b60b668188975bcca7dd74..0c22e3829c86c43951113a457b1e4316840bf4a2 100644
+--- a/dist/dom/render-kernel.js
++++ b/dist/dom/render-kernel.js
+@@ -214,9 +214,11 @@ const renderKernel = () => {
+ 		if (job.type !== "image/webp" || await supports(job.type)) return job.type;
+ 		return job.circle ? "image/png" : "image/jpeg";
+ 	};
+-	const decodeFull = async (blob) => {
++	const decodeFull = async (blob, box) => {
+ 		try {
+-			return await createImageBitmap(blob);
++			if (!box) return await createImageBitmap(blob);
++			const { x, y, width, height } = box;
++			return await createImageBitmap(blob, x, y, width, height).catch(async () => await createImageBitmap(await decodeFull(blob), x, y, width, height));
+ 		} catch {
+ 			throw fail("undecodable", "the browser could not decode the file");
+ 		}
+@@ -226,7 +228,7 @@ const renderKernel = () => {
+ 			...asked,
+ 			type: await typeFor(asked)
+ 		};
+-		const opened = job.source instanceof Blob ? await decodeFull(job.source) : job.source;
++		const opened = job.source instanceof Blob ? await decodeFull(job.source, job.image) : job.source;
+ 		const full = opened instanceof ImageBitmap ? {
+ 			drawable: opened,
+ 			height: opened.height,
+diff --git a/dist/dom/render.js b/dist/dom/render.js
+index 6a1c47f3bfb92710c488559ba6ca05b3e3ce75c3..4b677dcfc83c9a8285720b171ba90ba0cf3851b2 100644
+--- a/dist/dom/render.js
++++ b/dist/dom/render.js
+@@ -1,3 +1,4 @@
++import { decodeBox } from "./decode-box.js";
+ import { ZrizError } from "./error.js";
+ import { toolsOf } from "./free.js";
+ import { encoderQuality, jpegQuality } from "./jpeg-quality.js";
+@@ -25,6 +26,7 @@ const firstScale = (base, options, type) => {
+ 	const fit = options.maxSize ? Math.min(1, options.maxSize.width / base.width, options.maxSize.height / base.height) : 1;
+ 	return Math.min(fit > 0 ? fit : 1, Math.sqrt(toolsOf().outputLimit() / (base.width * base.height)), (type === "image/webp" ? 16383 : 65500) / Math.max(base.width, base.height));
+ };
++const shift = ([a, b, c, d, e, f], { x, y }) => [a, b, c, d, e + a * x + c * y, f + b * x + d * y];
+ const exportImage = async (cropper, image, options = {}) => {
+ 	const state = cropper.getCropState();
+ 	const base = cropper.getPixelCrop(1);
+@@ -37,8 +39,17 @@ const exportImage = async (cropper, image, options = {}) => {
+ 		first / 2,
+ 		first / 4
+ 	].map((scale) => cropper.getPixelCrop(scale) ?? base);
++	const [{ inverse, width, height, homography } = base] = crops;
++	const [a, b, c, d, e, f] = inverse;
++	const need = {
++		height: Math.abs(b * width) + Math.abs(d * height),
++		width: Math.abs(a * width) + Math.abs(c * height),
++		x: e + Math.min(0, a * width) + Math.min(0, c * height),
++		y: f + Math.min(0, b * width) + Math.min(0, d * height)
++	};
++	const box = await decodeBox(options.colorSpace === "display-p3" ? null : image.source, homography ? { ...state.image, x: 0, y: 0 } : need, state.image, first);
+ 	const plans = crops.map((plan) => ({
+-		forward: plan.forward,
++		forward: shift(plan.forward, box),
+ 		height: plan.height,
+ 		homography: plan.homography,
+ 		width: plan.width
+@@ -58,7 +69,7 @@ const exportImage = async (cropper, image, options = {}) => {
+ 			return await (element ? renderHere : renderOff)({
+ 				circle: options.shape === "circle",
+ 				colorSpace: options.colorSpace ?? "srgb",
+-				image: state.image,
++				image: box,
+ 				plans,
+ 				quality,
+ 				source,
+diff --git a/dist/dom/sharpen.js b/dist/dom/sharpen.js
+index 37c4201edab223ee3afc0d7891da34261ff5d0f0..6116ea8527c06adc1a10f18421b753f9fa045f12 100644
+--- a/dist/dom/sharpen.js
++++ b/dist/dom/sharpen.js
+@@ -1,4 +1,5 @@
+ import { applyHomography, invertMatrix3 } from "../geometry/matrix.js";
++import { decodeBox } from "./decode-box.js";
+ import { toolsOf } from "./free.js";
+ import { TIMEOUT_MS } from "./turn.js";
+ // src/dom/sharpen.ts
+@@ -66,8 +67,9 @@ const refine = async (frame, image, live = () => true) => {
+ 	}
+ 	if (ratio > SHARPEN_RATIO && previewPerSource < 1) {
+ 		const region = visibleRect(frame, image);
++		const box = await decodeBox(image.source, region, image, devicePerSource);
+ 		return {
+-			bitmap: await toolsOf().decodeTurn(async () => live() ? await toolsOf().regionOff(image.source, region, Math.max(1, Math.round(region.width * devicePerSource)), Math.max(1, Math.round(region.height * devicePerSource))) : null, TIMEOUT_MS, void 0),
++			bitmap: await toolsOf().decodeTurn(async () => live() ? await toolsOf().regionOff(image.source, { ...region, x: region.x - box.x, y: region.y - box.y }, Math.max(1, Math.round(region.width * devicePerSource)), Math.max(1, Math.round(region.height * devicePerSource)), box) : null, TIMEOUT_MS, void 0),
+ 			region
+ 		};
+ 	}
 diff --git a/dist/dom/viewport.js b/dist/dom/viewport.js
-index 74e115d1ace275a2b6ca349611e9a25746cbd736..916600c363216ed48cd24575b5b384439da38383 100644
+index 74e115d1ace275a2b6ca349611e9a25746cbd736..e36d788d308c746534fc7567a346b5a20c36f5cd 100644
 --- a/dist/dom/viewport.js
 +++ b/dist/dom/viewport.js
 @@ -7,7 +7,9 @@ import { holdCursor } from "./cursor.js";
@@ -51,6 +202,25 @@ index 74e115d1ace275a2b6ca349611e9a25746cbd736..916600c363216ed48cd24575b5b38443
  				return;
  			}
  			const { distance, angle } = spread(points);
+diff --git a/dist/dom/worker.js b/dist/dom/worker.js
+index f7a08c30b5f1eb4634f809b80c8ded8ee25029f8..d747da8dfeab318cb8be04bf9ab764d8c8793b1b 100644
+--- a/dist/dom/worker.js
++++ b/dist/dom/worker.js
+@@ -137,11 +137,12 @@ const resampleOff = async (id, rect, width, height) => await via(decoding(), "re
+ 	width,
+ 	height
+ ]);
+-const regionOff = async (source, rect, width, height) => await via(decoding(), "region", [
++const regionOff = async (source, rect, width, height, box) => await via(decoding(), "region", [
+ 	source,
+ 	rect,
+ 	width,
+-	height
++	height,
++	box
+ ]);
+ const releaseOff = async (id) => {
+ 	await via(decoding(), "release", [id]);
 diff --git a/src/dom/viewport.ts b/src/dom/viewport.ts
 index e4fce1e7ed78752fd2921beb248ac124938fbf4d..6571275431ee435842613e387ed24cdc939249be 100644
 --- a/src/dom/viewport.ts

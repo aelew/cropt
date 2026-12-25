@@ -213,7 +213,7 @@ When you confirm a size, update `specs.ts` and this table together.
 - `autoSubfolderIndex` must stay `false`. Otherwise Cloudflare redirects `/preview/instagram` to `/preview/instagram/`.
 - Do not use `light-dark()` for mockup colors. Lightning CSS compiles it in a way that breaks a preview theme that differs from the site theme.
 - Lucide names flip icons after the mirror line, so "Flip horizontally" uses `CaretsToAxisDashedVertical`.
-- `patches/` reduces how far and how fast a crop bounces at its edges in Zriz. Bun applies the patch only to `@zriz/core` 0.3.0, so make a new one when that version changes.
+- `patches/` changes two things in Zriz: it reduces how far and how fast a crop bounces at its edges, and it decodes only the part around the crop when a zoomed photo is sharpened or exported. The second change is only in `dist`, mostly in `decode-box.js`. Bun applies the patch only to `@zriz/core` 0.3.0, so make a new one when that version changes.
 - `cn` comes from the `cn` package that shadcn installs. `src/lib/utils.ts` re-exports it.
 - Prettier sorts Tailwind classes, so scripted text replacements on class names can silently miss.
 
