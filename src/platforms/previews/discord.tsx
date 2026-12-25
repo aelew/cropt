@@ -80,7 +80,7 @@ function Profile() {
           <span className="min-w-0 truncate">
             Message @<Username />
           </span>
-          <SmileIcon size={20} aria-hidden className="ml-auto shrink-0" />
+          <SmileIcon size={20} className="ml-auto shrink-0" />
         </p>
       </ProfileCard>
       <ProfileCard isFull>
@@ -159,9 +159,9 @@ function ServerChat() {
   return (
     <div className="bg-mock-surface text-base/5">
       <div className="border-mock-line flex h-12 items-center gap-2 border-b px-4 font-medium">
-        <HashIcon size={22} aria-hidden className="text-mock-dim" />
+        <HashIcon size={22} className="text-mock-dim" />
         general
-        <UsersIcon size={22} aria-hidden className="text-mock-dim ml-auto" />
+        <UsersIcon size={22} className="text-mock-dim ml-auto" />
       </div>
       <div className="grid grid-cols-1 @2xl:grid-cols-[1fr_15rem]">
         <div className="flex min-w-0 flex-col justify-end gap-4.25 pt-5">
@@ -300,10 +300,10 @@ function ChatMessage({
 function ChatInput({ children }: PropsWithChildren) {
   return (
     <p className="border-mock-line text-mock-dim mock-dark:bg-[#222327] mx-2 mb-2 flex h-14 items-center gap-3 rounded-lg border bg-white px-4">
-      <CirclePlusIcon size={22} aria-hidden className="shrink-0" />
+      <CirclePlusIcon size={22} className="shrink-0" />
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      <GiftIcon size={22} aria-hidden className="shrink-0" />
-      <SmileIcon size={22} aria-hidden className="shrink-0" />
+      <GiftIcon size={22} className="shrink-0" />
+      <SmileIcon size={22} className="shrink-0" />
     </p>
   );
 }
@@ -407,9 +407,9 @@ function Voice() {
           <Meta className="mt-0.5 block leading-[13px]">Online</Meta>
         </div>
         <span className="text-mock-dim flex gap-3 pr-1">
-          <MicIcon size={20} aria-hidden />
-          <HeadphonesIcon size={20} aria-hidden />
-          <SettingsIcon size={20} aria-hidden />
+          <MicIcon size={20} />
+          <HeadphonesIcon size={20} />
+          <SettingsIcon size={20} />
         </span>
       </div>
     </div>
@@ -431,7 +431,7 @@ function Channel({ Icon, isActive, children }: ChannelProps) {
       )}
     >
       <span className="text-mock-dim">
-        <Icon size={20} aria-hidden />
+        <Icon size={20} />
       </span>
       {children}
     </p>

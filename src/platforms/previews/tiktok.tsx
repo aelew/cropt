@@ -60,17 +60,14 @@ function Profile() {
         </div>
       </div>
       <div className="border-mock-line text-mock-dim mt-5 flex border-b text-base/6 font-semibold @max-[688px]:justify-around @xl:text-lg/6">
-        <Tab
-          icon={<Rows3Icon size={20} aria-hidden className="rotate-90" />}
-          isActive
-        >
+        <Tab icon={<Rows3Icon size={20} className="rotate-90" />} isActive>
           Videos
         </Tab>
-        <Tab icon={<Repeat2Icon size={20} aria-hidden />}>Reposts</Tab>
+        <Tab icon={<Repeat2Icon size={20} />}>Reposts</Tab>
         <span className="@max-[688px]:hidden">
-          <Tab icon={<BookmarkIcon size={20} aria-hidden />}>Favorites</Tab>
+          <Tab icon={<BookmarkIcon size={20} />}>Favorites</Tab>
         </span>
-        <Tab icon={<HeartOffIcon size={20} aria-hidden />}>Liked</Tab>
+        <Tab icon={<HeartOffIcon size={20} />}>Liked</Tab>
       </div>
       <div className="mt-5 grid grid-cols-3 gap-2 @xl:gap-4 @2xl:grid-cols-4">
         {['1.2K', '860', '4.1K', '612'].map((plays, index) => (
@@ -80,7 +77,7 @@ function Profile() {
           >
             <Picture variant={index + 1} className="aspect-[3/4]" />
             <span className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-linear-to-t from-black/55 px-2.5 pt-6 pb-2 text-sm font-semibold text-white">
-              <PlayIcon size={15} aria-hidden /> {plays}
+              <PlayIcon size={15} /> {plays}
             </span>
           </div>
         ))}
@@ -115,7 +112,7 @@ function RoundButton({ Icon, className }: RoundButtonProps) {
         className
       )}
     >
-      <Icon size={20} aria-hidden />
+      <Icon size={20} />
     </span>
   );
 }
@@ -173,19 +170,14 @@ function Video() {
               key={count}
               className="flex flex-col items-center gap-1.5 text-xs/4 font-bold text-white/75"
             >
-              <Icon
-                size={20}
-                fill="currentColor"
-                aria-hidden
-                className="text-white"
-              />
+              <Icon size={20} fill="currentColor" className="text-white" />
               {count}
             </span>
           ))}
         </div>
         <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 border-t border-white/40 pt-2.5 text-sm/4.5">
-          <PauseIcon size={20} fill="currentColor" aria-hidden /> 00:06 / 00:24
-          <Volume2Icon size={20} aria-hidden className="ml-auto" />
+          <PauseIcon size={20} fill="currentColor" /> 00:06 / 00:24
+          <Volume2Icon size={20} className="ml-auto" />
         </div>
       </div>
     </div>
@@ -259,7 +251,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
             Reply
           </span>
           <span className="ml-auto flex items-center gap-1">
-            <HeartIcon size={20} aria-hidden /> {likes}
+            <HeartIcon size={20} /> {likes}
           </span>
         </p>
       </div>
@@ -309,7 +301,7 @@ function Messages() {
               @<Username />
             </Meta>
           </div>
-          <EllipsisIcon size={24} aria-hidden className="ml-auto" />
+          <EllipsisIcon size={24} className="ml-auto" />
         </div>
         <div className="mt-auto flex flex-col gap-4 px-5 pt-8 pb-6">
           <Meta className="text-center">Today 9:38</Meta>

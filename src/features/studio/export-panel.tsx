@@ -166,9 +166,7 @@ function ExportSize({ spec: { avatars, upload } }: ExportSizeProps) {
         hasWarning && 'font-medium text-amber-700 dark:text-amber-400'
       )}
     >
-      {hasWarning && (
-        <TriangleAlertIcon aria-hidden className="size-3.5 shrink-0" />
-      )}
+      {hasWarning && <TriangleAlertIcon className="size-3.5 shrink-0" />}
       <span>
         <span className="font-mono">{width} px</span> {format}
         {note && ` · ${note}`}

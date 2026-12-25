@@ -77,7 +77,7 @@ function PlatformCard({ spec }: PlatformCardProps) {
         </h3>
         <span className="text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground flex items-center gap-1 font-mono text-xs tabular-nums transition-colors">
           {smallest}–{largest} px
-          <ChevronRightIcon strokeWidth={1.5} aria-hidden className="size-4" />
+          <ChevronRightIcon strokeWidth={1.5} className="size-4" />
         </span>
       </div>
       <MockSurface

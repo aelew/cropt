@@ -150,7 +150,7 @@ function EditorPanel() {
               size="icon"
               className="absolute top-2 right-2 max-md:top-3 max-md:right-3 max-md:size-11"
             >
-              <ImageIcon aria-hidden strokeWidth={1.5} />
+              <ImageIcon strokeWidth={1.5} />
             </PhotoPicker>
           </WithTooltip>
         )}
@@ -186,7 +186,7 @@ function EditorPanel() {
 function DeviceNote() {
   return (
     <p className="flex items-center justify-center gap-1 text-xs text-green-700 dark:text-green-500">
-      <ShieldCheckIcon strokeWidth={1.5} aria-hidden className="size-4" />
+      <ShieldCheckIcon strokeWidth={1.5} className="size-4" />
       Photos processed on-device
     </p>
   );

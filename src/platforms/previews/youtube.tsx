@@ -68,10 +68,10 @@ function Channel() {
               @<Username />
             </span>
             <span className="flex items-center gap-1">
-              <UsersRoundIcon size={12} aria-hidden /> 612
+              <UsersRoundIcon size={12} /> 612
             </span>
             <span className="flex items-center gap-1">
-              <SquarePlayIcon size={12} aria-hidden /> 48
+              <SquarePlayIcon size={12} /> 48
             </span>
           </p>
         </div>
@@ -82,7 +82,7 @@ function Channel() {
           </p>
           <p className="mt-3 flex flex-wrap items-center gap-x-1">
             <span className="text-mock-link flex items-center gap-1">
-              <Link2Icon size={14} aria-hidden /> slopnet.com
+              <Link2Icon size={14} /> slopnet.com
             </span>
             <span className="font-medium">and 2 more links</span>
           </p>
@@ -151,11 +151,11 @@ function VideoCard({
           <p className="line-clamp-2 text-base/5.5 font-medium">{title}</p>
           <p className="text-mock-dim mt-0.5 text-sm/5">{channel}</p>
           <p className="text-mock-dim flex items-center gap-1 text-sm/5">
-            <PlayIcon size={12} aria-hidden /> {views}
+            <PlayIcon size={12} /> {views}
             <span className="ml-1.5">{age}</span>
           </p>
         </div>
-        <EllipsisVerticalIcon size={24} aria-hidden className="shrink-0" />
+        <EllipsisVerticalIcon size={24} className="shrink-0" />
       </div>
     </div>
   );
@@ -236,17 +236,17 @@ function Watch() {
         <div className="flex gap-2 text-sm font-medium @xl:ml-auto">
           <span className="bg-mock-fill flex h-10 items-center rounded-full">
             <span className="border-mock-line flex items-center gap-2 border-r px-4">
-              <ThumbsUpIcon size={24} aria-hidden /> 94
+              <ThumbsUpIcon size={24} /> 94
             </span>
             <span className="px-4">
-              <ThumbsDownIcon size={24} aria-hidden />
+              <ThumbsDownIcon size={24} />
             </span>
           </span>
           <span className="bg-mock-fill grid size-10 place-items-center rounded-full">
-            <ForwardIcon size={24} aria-hidden />
+            <ForwardIcon size={24} />
           </span>
           <span className="bg-mock-fill grid size-10 place-items-center rounded-full">
-            <BookmarkIcon size={24} aria-hidden />
+            <BookmarkIcon size={24} />
           </span>
         </div>
       </div>
@@ -267,7 +267,7 @@ function Comments() {
       <p className="mb-6 flex items-center gap-8 text-xl/7 font-bold">
         128 Comments
         <span className="flex items-center gap-2 text-sm font-medium">
-          <ArrowDownWideNarrowIcon size={22} aria-hidden /> Sort by
+          <ArrowDownWideNarrowIcon size={22} /> Sort by
         </span>
       </p>
       <div className="flex flex-col gap-5">
@@ -331,14 +331,14 @@ function Comment({
         </p>
         <div className="mt-0.5">{children}</div>
         <p className="mt-2 flex items-center gap-2">
-          <ThumbsUpIcon size={17} aria-hidden />
+          <ThumbsUpIcon size={17} />
           <Meta>{likes}</Meta>
-          <ThumbsDownIcon size={17} aria-hidden className="ml-2" />
+          <ThumbsDownIcon size={17} className="ml-2" />
           <span className="ml-4 text-xs font-medium">Reply</span>
         </p>
         {replies && (
           <p className="text-mock-link mt-3 flex items-center gap-1.5 font-medium">
-            <ChevronUpIcon size={18} aria-hidden /> {replies}
+            <ChevronUpIcon size={18} /> {replies}
           </p>
         )}
       </div>
@@ -359,7 +359,7 @@ function LiveChat() {
     <div className="px-4 py-6 @xl:py-10">
       <div className="border-mock-line mx-auto max-w-[400px] overflow-hidden rounded-xl border text-[13px]/4">
         <p className="border-mock-line flex items-center gap-1.5 border-b px-4 py-3.5 text-base font-medium">
-          Top chat <ChevronDownIcon size={18} aria-hidden />
+          Top chat <ChevronDownIcon size={18} />
         </p>
         <div className="flex flex-col py-2">
           {chat.map(({ name, tone, text }) => (

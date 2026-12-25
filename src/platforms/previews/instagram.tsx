@@ -57,7 +57,7 @@ function Profile() {
               <span className="truncate">
                 <Username />
               </span>
-              <EllipsisIcon size={16} aria-hidden className="shrink-0" />
+              <EllipsisIcon size={16} className="shrink-0" />
             </p>
             <p className="mt-1 @max-xl:hidden">
               <DisplayName />
@@ -76,7 +76,7 @@ function Profile() {
           <span className="bg-mock-accent flex-1 text-white">Follow</span>
           <span className="bg-mock-fill flex-1">Message</span>
           <span className="bg-mock-fill w-8 @xl:w-11">
-            <UserPlusIcon size={16} aria-hidden />
+            <UserPlusIcon size={16} />
           </span>
         </div>
 
@@ -98,10 +98,10 @@ function Profile() {
       </div>
       <div className="text-mock-dim mx-auto mt-1 flex h-12 max-w-[788px] items-center justify-around @xl:mt-5 [&>svg]:mx-5">
         <span className="border-mock-ink text-mock-ink grid h-full place-items-center border-b-2 px-5">
-          <Grid3x3Icon size={24} aria-hidden />
+          <Grid3x3Icon size={24} />
         </span>
-        <Repeat2Icon size={24} aria-hidden />
-        <SquareUserIcon size={24} aria-hidden />
+        <Repeat2Icon size={24} />
+        <SquareUserIcon size={24} />
       </div>
       <div className="grid grid-cols-3 gap-px">
         {[0, 2, 1].map((variant) => (
@@ -110,7 +110,6 @@ function Profile() {
             {variant === 2 && (
               <ImagesIcon
                 size={20}
-                aria-hidden
                 className="absolute top-2 right-2 text-white"
               />
             )}
@@ -171,7 +170,7 @@ function Post({ picture }: PostProps) {
           </Name>{' '}
           <span className="text-mock-dim">• 2h</span>
         </p>
-        <EllipsisIcon size={24} aria-hidden className="ml-auto" />
+        <EllipsisIcon size={24} className="ml-auto" />
       </header>
       <Picture className={picture} />
       <div className="px-2.75 pt-3.25 pb-4">
@@ -179,7 +178,7 @@ function Post({ picture }: PostProps) {
           <Count Icon={HeartIcon}>128</Count>
           <Count Icon={MessageCircleIcon}>14</Count>
           <Count Icon={Repeat2Icon}>7</Count>
-          <BookmarkIcon size={24} aria-hidden className="ml-auto" />
+          <BookmarkIcon size={24} className="ml-auto" />
         </div>
         <p className="mt-3 flex items-center gap-1">
           <Stranger size={18} tone={1} />
@@ -206,7 +205,7 @@ interface CountProps {
 function Count({ Icon, children }: CountProps) {
   return (
     <span className="flex items-center gap-1.5">
-      <Icon size={24} aria-hidden />
+      <Icon size={24} />
       {children}
     </span>
   );
@@ -268,11 +267,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
           <span>Reply</span>
         </p>
       </div>
-      <HeartIcon
-        size={16}
-        aria-hidden
-        className="text-mock-dim shrink-0 self-center"
-      />
+      <HeartIcon size={16} className="text-mock-dim shrink-0 self-center" />
     </div>
   );
 }
@@ -322,9 +317,9 @@ function Messages() {
             </Name>
             <Meta>Active now</Meta>
           </div>
-          <PhoneIcon size={24} aria-hidden className="shrink-0" />
-          <VideoIcon size={24} aria-hidden className="shrink-0" />
-          <InfoIcon size={24} aria-hidden className="shrink-0 @max-sm:hidden" />
+          <PhoneIcon size={24} className="shrink-0" />
+          <VideoIcon size={24} className="shrink-0" />
+          <InfoIcon size={24} className="shrink-0 @max-sm:hidden" />
         </div>
         <div className="flex flex-1 flex-col justify-end gap-2 p-4 pt-10 text-[15px]/5">
           <Meta className="mb-2 text-center">9:38 AM</Meta>
@@ -338,7 +333,7 @@ function Messages() {
             </p>
           </div>
           <p className="border-mock-line text-mock-dim mt-4 flex items-center gap-3 rounded-full border px-4 py-2.75">
-            <SmileIcon size={24} aria-hidden className="text-mock-ink" />
+            <SmileIcon size={24} className="text-mock-ink" />
             Message...
           </p>
         </div>
