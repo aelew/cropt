@@ -7,7 +7,6 @@ export interface StudioContextValue {
   painter: CropPainter;
   hasPhoto: boolean;
   isLoading: boolean;
-  isDraggingFile: boolean;
   error: string | null;
   openPhoto: (file: File) => void;
   openSamplePhoto: () => void;

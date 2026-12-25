@@ -11,7 +11,6 @@ import { NOT_AN_IMAGE, photoErrorMessage, SAMPLE_FAILED } from './photo-errors';
 import { SAMPLE_PHOTO } from './sample-photo';
 import { StudioContext } from './studio-context';
 import type { StudioContextValue } from './studio-context';
-import { usePhotoIntake } from './use-photo-intake';
 
 const MAX_ZOOM = 8;
 
@@ -55,14 +54,11 @@ export function StudioProvider({ children }: PropsWithChildren) {
 
   const openSamplePhoto = useCallback(() => load(SAMPLE_PHOTO), [load]);
 
-  const isDraggingFile = usePhotoIntake(openPhoto);
-
   const studio = useMemo<StudioContextValue>(
     () => ({
       painter,
       hasPhoto,
       isLoading,
-      isDraggingFile,
       error,
       openPhoto,
       openSamplePhoto,
@@ -75,7 +71,6 @@ export function StudioProvider({ children }: PropsWithChildren) {
       painter,
       hasPhoto,
       isLoading,
-      isDraggingFile,
       error,
       openPhoto,
       openSamplePhoto,

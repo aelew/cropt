@@ -1,8 +1,10 @@
 import { Badge } from '@/components/ui/badge';
 import { useStudio } from './studio-context';
+import { usePhotoIntake } from './use-photo-intake';
 
 export function DropOverlay() {
-  const { isDraggingFile } = useStudio();
+  const { openPhoto } = useStudio();
+  const isDraggingFile = usePhotoIntake(openPhoto);
 
   if (!isDraggingFile) {
     return null;
