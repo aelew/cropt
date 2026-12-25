@@ -122,7 +122,7 @@ export function Header() {
             ref={navRef}
             aria-label="Platforms"
             onScroll={(event) => updateNavFade(event.currentTarget)}
-            className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-md:overflow-x-auto max-md:overscroll-x-contain max-md:mask-[linear-gradient(to_right,#0006,black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,1.5rem)),#0006)] max-[21.5rem]:w-54 md:h-full md:flex-1 md:items-center"
+            className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-md:overflow-x-auto max-md:overscroll-x-contain max-md:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-[21.5rem]:w-54 md:h-full md:flex-1 md:items-center"
           >
             <span
               ref={highlightRef}
@@ -156,8 +156,8 @@ export function Header() {
 function updateNavFade(nav: HTMLElement) {
   const remaining = nav.scrollWidth - nav.clientWidth - nav.scrollLeft;
 
-  nav.style.setProperty('--fade-left', nav.scrollLeft > 1 ? '1.5rem' : '0px');
-  nav.style.setProperty('--fade-right', remaining > 1 ? '1.5rem' : '0px');
+  nav.style.setProperty('--fade-left', nav.scrollLeft > 1 ? '2rem' : '0px');
+  nav.style.setProperty('--fade-right', remaining > 1 ? '2rem' : '0px');
 }
 
 interface LogoMarkProps {
