@@ -127,7 +127,6 @@ function EditableText({ label, value, sample, onChange }: EditableTextProps) {
       role="textbox"
       aria-label={label}
       aria-placeholder={sample}
-      data-placeholder={sample}
       tabIndex={0}
       contentEditable="plaintext-only"
       suppressContentEditableWarning
@@ -135,7 +134,7 @@ function EditableText({ label, value, sample, onChange }: EditableTextProps) {
       autoCapitalize="off"
       autoCorrect="off"
       enterKeyHint="done"
-      className="focus:inset-ring-ring cursor-text rounded-[3px] wrap-anywhere outline-none empty:before:opacity-50 empty:before:content-[attr(data-placeholder)] hover:bg-blue-500/15 focus:bg-blue-500/15 focus:inset-ring"
+      className="focus:inset-ring-ring cursor-text rounded-[3px] wrap-anywhere outline-none empty:before:opacity-50 empty:before:content-[attr(aria-placeholder)] hover:bg-blue-500/15 focus:bg-blue-500/15 focus:inset-ring"
       onFocus={() => {
         valueOnFocus.current = value;
       }}
