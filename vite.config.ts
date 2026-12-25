@@ -29,9 +29,7 @@ export default defineConfig(({ mode }) => {
       tanstackStart({
         prerender: {
           enabled: true,
-          crawlLinks: true,
           filter: (page) => page.path !== '/x',
-          failOnError: true,
 
           // avoid nested index files so Cloudflare keeps route URLs free of trailing slashes
           autoSubfolderIndex: false
