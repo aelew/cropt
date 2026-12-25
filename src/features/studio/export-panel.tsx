@@ -74,10 +74,12 @@ export function ExportButton({
   isCompact,
   className
 }: ExportButtonProps) {
+  const { isLoading } = useStudio();
+
   return (
     <Button
       size="lg"
-      disabled={isExporting}
+      disabled={isExporting || isLoading}
       onClick={exportPhoto}
       className={cn('px-4', className)}
     >
