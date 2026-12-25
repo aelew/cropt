@@ -157,6 +157,7 @@ Sizes are CSS pixels on desktop web. Measurements come from live pages on 2026-1
 
 | Platform  | Measured                                                                             | Not verified                                   |
 | --------- | ------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| BeReal    | Mobile screenshots at 3×, profile 402 × 450 pt, feed, post detail and comment 32 pt  | Upload crop alignment                          |
 | Instagram | Profile 150, inbox 56, post 32, comment 32                                           | Mobile profile 77, chat header 44, message 28  |
 | Discord   | Full profile 120, popout 80, direct messages 32, your panel 32                       | Message 40, member list 32, voice 24, reply 16 |
 | X         | Profile 134 (inside a 4 px ring), post 40, reply 40, quoted post 24                  | Chat header 64, inbox 40                       |
@@ -168,13 +169,14 @@ Sizes are CSS pixels on desktop web. Measurements come from live pages on 2026-1
 
 Fonts are declared in `src/platforms/fonts.css`, and each spec lists its stack. Browsers download a font only when a mockup uses it.
 
-| Platform            | Live site                                            | Mockup                                                              |
-| ------------------- | ---------------------------------------------------- | ------------------------------------------------------------------- |
-| Instagram, LinkedIn | System font                                          | The same                                                            |
-| YouTube             | Roboto, YouTube Marquee for channel and video titles | Roboto, with locally installed YouTube Marquee when available       |
-| TikTok              | TikTok Sans                                          | The same, from its open release. Profile names use the display cut  |
-| Discord             | gg sans, private                                     | Schibsted Grotesk at 92%, matched against 14–20 px labels in Helium |
-| X                   | Chirp, private                                       | Libre Franklin at 99%, within about 1.5% of the original text width |
+| Platform            | Live site                                                 | Mockup                                                              |
+| ------------------- | --------------------------------------------------------- | ------------------------------------------------------------------- |
+| BeReal              | iOS system font, black background in supplied screenshots | System font and screenshot colors in both themes                    |
+| Instagram, LinkedIn | System font                                               | The same                                                            |
+| YouTube             | Roboto, YouTube Marquee for channel and video titles      | Roboto, with locally installed YouTube Marquee when available       |
+| TikTok              | TikTok Sans                                               | The same, from its open release. Profile names use the display cut  |
+| Discord             | gg sans, private                                          | Schibsted Grotesk at 92%, matched against 14–20 px labels in Helium |
+| X                   | Chirp, private                                            | Libre Franklin at 99%, within about 1.5% of the original text width |
 
 Do not bundle gg sans or Chirp. They have no open license.
 
@@ -182,6 +184,7 @@ Colors were read on 2026-12-23 from each site's own tokens, stylesheets or rende
 
 ## Upload limits
 
+- BeReal uses a 1350 px square JPG to cover the 450 pt profile at 3×. Official upload limits are unverified.
 - LinkedIn: [official help page](https://www.linkedin.com/help/linkedin/answer/a549049), read directly.
 - X: [official help page](https://help.x.com/en/managing-your-account/common-issues-when-uploading-profile-photo), known only through a search summary.
 - YouTube: [official help page](https://support.google.com/youtube/answer/10456525?hl=en), known only through a search summary. 800 × 800 comes from third parties.

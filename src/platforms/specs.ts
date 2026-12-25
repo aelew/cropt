@@ -299,13 +299,50 @@ export const youtube = defineSpec({
   }
 });
 
+const berealColors = {
+  page: '#000000',
+  surface: '#000000',
+  ink: '#ffffff',
+  dim: '#99999e',
+  line: '#1c1c1e',
+  fill: '#202020',
+  raised: '#565658',
+  accent: '#ffffff',
+  link: '#3395ff'
+};
+
+export const bereal = defineSpec({
+  id: 'bereal',
+  name: 'BeReal',
+  path: '/bereal',
+  description:
+    'Preview your BeReal profile picture on your profile, in the feed, and in comments. Crop and export a square JPG.',
+  intro:
+    'Check the tall profile crop and the small circles in posts and comments.',
+  font: "-apple-system, system-ui, 'Segoe UI', sans-serif",
+  sizeNote: 'Actual size on mobile',
+  colors: { light: berealColors, dark: berealColors },
+  avatars: {
+    profile: { label: 'Profile', size: 402, height: 450 },
+    feed: { label: 'Feed', size: 32 },
+    post: { label: 'Post detail', size: 32 },
+    comment: { label: 'Comment', size: 32 }
+  },
+  upload: {
+    size: 1350,
+    type: 'image/jpeg',
+    guidance: 'square JPG, keep your face centered for the taller profile crop'
+  }
+});
+
 export const platforms = [
   instagram,
   discord,
   x,
   linkedin,
   tiktok,
-  youtube
+  youtube,
+  bereal
 ] satisfies Array<PlatformSpec>;
 
 export type Platform = (typeof platforms)[number];

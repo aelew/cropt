@@ -7,10 +7,11 @@ export type AvatarShape = 'circle' | 'rounded-square';
 
 interface AvatarProps {
   size: number;
+  height?: number;
   shape?: AvatarShape;
 }
 
-export function Avatar({ size, shape = 'circle' }: AvatarProps) {
+export function Avatar({ size, height = size, shape = 'circle' }: AvatarProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { painter, hasPhoto } = useStudio();
   const pixelRatio = usePixelRatio();
@@ -22,28 +23,37 @@ export function Avatar({ size, shape = 'circle' }: AvatarProps) {
       return;
     }
 
-    const pixels = Math.round(size * pixelRatio);
+    const pixels = Math.round(Math.max(size, height) * pixelRatio);
 
     canvas.width = pixels;
     canvas.height = pixels;
 
     return painter.attach(canvas);
-  }, [painter, hasPhoto, size, pixelRatio]);
+  }, [painter, hasPhoto, size, height, pixelRatio]);
 
   return (
     <span
       data-avatar={size}
       className="block shrink-0 overflow-hidden"
-      style={{
-        width: size,
-        height: size,
-        borderRadius: shape === 'circle' ? '50%' : size * 0.1
-      }}
+      style={
+        height === size
+          ? {
+              width: size,
+              height: size,
+              borderRadius: shape === 'circle' ? '50%' : size * 0.1
+            }
+          : {
+              width: size,
+              maxWidth: '100%',
+              aspectRatio: `${size} / ${height}`,
+              borderRadius: '0 0 24px 24px'
+            }
+      }
     >
       {hasPhoto ? (
         <canvas
           ref={canvasRef}
-          className="block size-full bg-(--avatar-backing)"
+          className="block size-full bg-(--avatar-backing) object-cover"
         />
       ) : (
         // the browser offers dragged images as files, so a drop would open them
@@ -53,7 +63,7 @@ export function Avatar({ size, shape = 'circle' }: AvatarProps) {
           draggable={false}
           width={size}
           height={size}
-          className="block size-full"
+          className="block size-full object-cover"
         />
       )}
     </span>

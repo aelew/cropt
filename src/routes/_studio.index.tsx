@@ -27,7 +27,7 @@ export const Route = createFileRoute('/_studio/')({
     pageHead({
       title: 'Profile Picture Preview',
       description:
-        'See how your profile picture looks on social media before you upload it. Preview it on Instagram, Discord, X (Twitter), LinkedIn, TikTok and YouTube.',
+        'See how your profile picture looks on social media before you upload it. Preview it on Instagram, Discord, X (Twitter), LinkedIn, TikTok, YouTube, and BeReal.',
       path: '/'
     }),
   component: Home

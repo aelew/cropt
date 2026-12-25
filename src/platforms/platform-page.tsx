@@ -46,7 +46,7 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
               ))}
             </TabsPrimitive.List>
           </div>
-          <SchemeToggle />
+          {spec.colors.light !== spec.colors.dark && <SchemeToggle />}
         </div>
         {views.map(({ id, Component }) => (
           // hide the exit panel so two previews do not take up space during a tab switch
@@ -72,7 +72,7 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
           {spec.name} profile picture sizes
         </h2>
         <p className="text-muted-foreground mt-2 mb-4">
-          Actual size on desktop
+          {spec.sizeNote ?? 'Actual size on desktop'}
         </p>
         <SizeStrip spec={spec} />
       </section>

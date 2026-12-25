@@ -15,21 +15,26 @@ export function SizeStrip({ spec }: SizeStripProps) {
   return (
     <MockSurface
       spec={spec}
-      className="rounded-xl border px-4 py-6 font-sans! md:px-8 md:py-8"
+      className="overflow-x-auto rounded-xl border px-4 py-6 font-sans! md:px-8 md:py-8"
     >
       <ul
         className="flex flex-wrap items-start gap-x-7 gap-y-8 @2xl:justify-between"
-        style={{ '--tallest': `${sizes[0].size}px` } as CSSProperties}
+        style={
+          {
+            '--tallest': `${sizes[0].height ?? sizes[0].size}px`
+          } as CSSProperties
+        }
       >
-        {sizes.map(({ size, labels }) => (
+        {sizes.map(({ size, height, labels }) => (
           <li key={size} className="flex flex-col items-center text-center">
             <div className="flex items-end @2xl:h-(--tallest)">
-              <Avatar size={size} />
+              <Avatar size={size} height={height} />
             </div>
             <DimensionLine size={size} className="border-mock-dim my-2" />
             <p className="text-xs leading-snug">
               <span className="mb-1 block font-mono tabular-nums">
-                {size} px
+                {size}
+                {height && ` × ${height}`} px
               </span>
               {labels.map((label) => (
                 <span key={label} className="text-mock-dim block">
@@ -45,13 +50,18 @@ export function SizeStrip({ spec }: SizeStripProps) {
 }
 
 function distinctSizes({ avatars }: PlatformSpec) {
-  const labelsBySize = new Map<number, Array<string>>();
+  const labelsBySize = new Map<
+    number,
+    { size: number; height?: number; labels: Array<string> }
+  >();
 
-  for (const { label, size } of Object.values(avatars)) {
-    labelsBySize.set(size, [...(labelsBySize.get(size) ?? []), label]);
+  for (const { label, size, height } of Object.values(avatars)) {
+    labelsBySize.set(size, {
+      size,
+      height,
+      labels: [...(labelsBySize.get(size)?.labels ?? []), label]
+    });
   }
 
-  return [...labelsBySize]
-    .map(([size, labels]) => ({ size, labels }))
-    .sort((a, b) => b.size - a.size);
+  return [...labelsBySize.values()].sort((a, b) => b.size - a.size);
 }

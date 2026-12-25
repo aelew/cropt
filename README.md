@@ -4,7 +4,7 @@ See how your profile picture looks on social media before you upload it.\
 Check it out at https://cropt.aelew.com!
 
 **Supported platforms:**\
-[Instagram](https://cropt.aelew.com/instagram) · [Discord](https://cropt.aelew.com/discord) · [X (Twitter)](https://cropt.aelew.com/twitter) · [LinkedIn](https://cropt.aelew.com/linkedin) · [TikTok](https://cropt.aelew.com/tiktok) · [YouTube](https://cropt.aelew.com/youtube)
+[Instagram](https://cropt.aelew.com/instagram) · [Discord](https://cropt.aelew.com/discord) · [X (Twitter)](https://cropt.aelew.com/twitter) · [LinkedIn](https://cropt.aelew.com/linkedin) · [TikTok](https://cropt.aelew.com/tiktok) · [YouTube](https://cropt.aelew.com/youtube) · [BeReal](https://cropt.aelew.com/bereal)
 
 ## Features
 

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as StudioRouteImport } from './routes/_studio'
 import { Route as StudioIndexRouteImport } from './routes/_studio.index'
+import { Route as StudioBerealRouteImport } from './routes/_studio.bereal'
 import { Route as StudioDiscordRouteImport } from './routes/_studio.discord'
 import { Route as StudioInstagramRouteImport } from './routes/_studio.instagram'
 import { Route as StudioLinkedinRouteImport } from './routes/_studio.linkedin'
@@ -26,6 +27,11 @@ const StudioRoute = StudioRouteImport.update({
 const StudioIndexRoute = StudioIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioBerealRoute = StudioBerealRouteImport.update({
+  id: '/bereal',
+  path: '/bereal',
   getParentRoute: () => StudioRoute,
 } as any)
 const StudioDiscordRoute = StudioDiscordRouteImport.update({
@@ -66,6 +72,7 @@ const StudioYoutubeRoute = StudioYoutubeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof StudioIndexRoute
+  '/bereal': typeof StudioBerealRoute
   '/discord': typeof StudioDiscordRoute
   '/instagram': typeof StudioInstagramRoute
   '/linkedin': typeof StudioLinkedinRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/youtube': typeof StudioYoutubeRoute
 }
 export interface FileRoutesByTo {
+  '/bereal': typeof StudioBerealRoute
   '/discord': typeof StudioDiscordRoute
   '/instagram': typeof StudioInstagramRoute
   '/linkedin': typeof StudioLinkedinRoute
@@ -87,6 +95,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_studio': typeof StudioRouteWithChildren
+  '/_studio/bereal': typeof StudioBerealRoute
   '/_studio/discord': typeof StudioDiscordRoute
   '/_studio/instagram': typeof StudioInstagramRoute
   '/_studio/linkedin': typeof StudioLinkedinRoute
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bereal'
     | '/discord'
     | '/instagram'
     | '/linkedin'
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/youtube'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/bereal'
     | '/discord'
     | '/instagram'
     | '/linkedin'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_studio'
+    | '/_studio/bereal'
     | '/_studio/discord'
     | '/_studio/instagram'
     | '/_studio/linkedin'
@@ -148,6 +160,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof StudioIndexRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/bereal': {
+      id: '/_studio/bereal'
+      path: '/bereal'
+      fullPath: '/bereal'
+      preLoaderRoute: typeof StudioBerealRouteImport
       parentRoute: typeof StudioRoute
     }
     '/_studio/discord': {
@@ -203,6 +222,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface StudioRouteChildren {
+  StudioBerealRoute: typeof StudioBerealRoute
   StudioDiscordRoute: typeof StudioDiscordRoute
   StudioInstagramRoute: typeof StudioInstagramRoute
   StudioLinkedinRoute: typeof StudioLinkedinRoute
@@ -214,6 +234,7 @@ interface StudioRouteChildren {
 }
 
 const StudioRouteChildren: StudioRouteChildren = {
+  StudioBerealRoute: StudioBerealRoute,
   StudioDiscordRoute: StudioDiscordRoute,
   StudioInstagramRoute: StudioInstagramRoute,
   StudioLinkedinRoute: StudioLinkedinRoute,

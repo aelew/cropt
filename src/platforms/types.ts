@@ -4,8 +4,8 @@ export type PreviewScheme = 'light' | 'dark';
 
 export interface AvatarSlot {
   label: string;
-  // use desktop web measurements in CSS pixels
   size: number;
+  height?: number;
   mobileSize?: number;
 }
 
@@ -30,6 +30,7 @@ export interface PlatformSpec {
   path: string;
   description: string;
   intro: string;
+  sizeNote?: string;
   font: string;
   displayFont?: string;
   colors: Record<PreviewScheme, PlatformColors>;

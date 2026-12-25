@@ -143,7 +143,9 @@ function ExportSize({ spec: { avatars, upload } }: ExportSizeProps) {
 
   // high-density screens need two pixels for each CSS pixel
   const largestAvatar = Math.max(
-    ...Object.values(avatars).map(({ size }) => size)
+    ...Object.values(avatars).map(({ size, height }) =>
+      Math.max(size, height ?? size)
+    )
   );
   const isBelowMinimum = width < (upload.minimum ?? 0);
   const hasWarning = isBelowMinimum || width < largestAvatar * 2;

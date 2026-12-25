@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 
+import { BerealGlance } from './previews/bereal';
 import { DiscordGlance } from './previews/discord';
 import { InstagramGlance } from './previews/instagram';
 import { LinkedinGlance } from './previews/linkedin';
@@ -14,5 +15,6 @@ export const glances: Record<PlatformId, ComponentType> = {
   twitter: XGlance,
   linkedin: LinkedinGlance,
   tiktok: TiktokGlance,
-  youtube: YoutubeGlance
+  youtube: YoutubeGlance,
+  bereal: BerealGlance
 };
