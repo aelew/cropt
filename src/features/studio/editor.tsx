@@ -129,7 +129,7 @@ function EditorPanel() {
           'cutting-mat relative p-4 md:aspect-square',
           hasPhoto
             ? 'mx-2 mt-2 rounded-xl max-md:mx-3 max-md:mt-0 max-md:h-(--mat-height) md:max-h-(--mat-height) md:w-[calc(100%-1rem)]'
-            : 'w-full cursor-default! max-md:h-64'
+            : 'w-full cursor-default! touch-auto! max-md:h-64'
         )}
       >
         <Cropper.Image alt="" />
