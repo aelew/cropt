@@ -153,6 +153,8 @@ Navigation, homepage, export and prerendering pick it up from there.
 
 ## Where the avatar sizes come from
 
+Keep the source of BeReal measurements in this file. Do not mention the supplied mobile screenshots in public copy, metadata, or sharing images.
+
 Sizes are CSS pixels on desktop web. Measurements come from live pages on 2026-12-22 and a signed-in Helium check on 2026-12-23. Unverified sizes are estimates.
 
 | Platform  | Measured                                                                             | Not verified                                   |
@@ -208,6 +210,5 @@ When you confirm a size, update `specs.ts` and this table together.
 ## Next steps
 
 - Check the remaining unverified avatar sizes. Most are in private messages.
-- Add a social share image.
 - Add tests for the export and for the crop surviving navigation.
 - Ideas outside the first version: comparisons, a crop per platform, quality checks, background removal, batch export and banners.
