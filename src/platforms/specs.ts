@@ -330,7 +330,7 @@ export const bereal = defineSpec({
   upload: {
     size: 1350,
     type: 'image/jpeg',
-    guidance: 'square JPG, keep your face centered for the taller profile crop'
+    guidance: 'center your face for the taller crop'
   }
 });
 

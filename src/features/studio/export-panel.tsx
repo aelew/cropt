@@ -169,8 +169,11 @@ function ExportSize({ spec: { avatars, upload } }: ExportSizeProps) {
       )}
     >
       {hasWarning && <TriangleAlertIcon className="size-3.5 shrink-0" />}
-      <span>
-        <span className="font-mono">{width} px</span> {format}
+      <span className="text-center">
+        <span className="font-mono whitespace-nowrap">
+          {width} × {width} px
+        </span>{' '}
+        · {format}
         {note && ` · ${note}`}
       </span>
     </p>
