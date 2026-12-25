@@ -1,16 +1,10 @@
 import { useMediaQuery } from '@base-ui/react/unstable-use-media-query';
 import { useRouter } from '@tanstack/react-router';
 import * as Cropper from '@zriz/react/cropper';
-import {
-  ChevronDownIcon,
-  CropIcon,
-  ImageUpIcon,
-  ShieldCheckIcon
-} from 'lucide-react';
+import { ChevronDownIcon, CropIcon, ShieldCheckIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { CropMarks } from '@/components/crop-marks';
 import { Button } from '@/components/ui/button';
 import {
   Drawer,
@@ -20,16 +14,15 @@ import {
   DrawerTrigger
 } from '@/components/ui/drawer';
 import { Separator } from '@/components/ui/separator';
-import { Spinner } from '@/components/ui/spinner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { PHONE_QUERY } from '@/lib/media';
 import { cn } from '@/lib/utils';
 import { avatarBacking } from '@/platforms/avatar-backing';
 import { useRoutePlatform } from '@/platforms/use-route-platform';
 import { CropControls } from './crop-controls';
+import { EmptyMat } from './empty-mat';
 import { ErrorAlert } from './error-alert';
 import { ExportButton, ExportError, ExportPanel } from './export-panel';
-import { PhotoPicker } from './photo-picker';
 import { useStudio } from './studio-context';
 import { UploadGuide } from './upload-guide';
 import { usePlatformExport } from './use-platform-export';
@@ -210,53 +203,6 @@ function DockBar({ platformExport, isOpen }: DockBarProps) {
           )}
           {isOpen ? 'Hide' : 'Crop'}
         </Toggle>
-      </div>
-    </div>
-  );
-}
-
-function EmptyMat() {
-  const { openSamplePhoto, isLoading } = useStudio();
-
-  return (
-    <div className="absolute inset-0 grid place-items-center">
-      <CropMarks />
-      <div className="relative flex flex-col items-center gap-1 px-6 text-center">
-        <div className="bg-card text-mat-foreground/80 mb-2 grid size-11 place-items-center rounded-xl border shadow-sm">
-          <CropIcon className="size-5" />
-        </div>
-        <p className="headline-sm text-lg">Add a photo</p>
-        <p className="text-mat-foreground/70 mb-3 text-[13px] text-pretty max-md:hidden">
-          Drop or paste an image anywhere
-        </p>
-        <PhotoPicker
-          size="lg"
-          disabled={isLoading}
-          className="h-11 px-5 shadow-xs has-data-[icon=inline-start]:pl-4 max-md:mt-3 md:h-10"
-        >
-          {isLoading ? (
-            <Spinner data-icon="inline-start" />
-          ) : (
-            <ImageUpIcon strokeWidth={1.5} data-icon="inline-start" />
-          )}
-          Choose photo
-        </PhotoPicker>
-        <Button
-          variant="link"
-          disabled={isLoading}
-          onClick={openSamplePhoto}
-          className="text-mat-foreground h-11 text-[13px] font-normal"
-        >
-          <img
-            src="/sample-thumbnail.jpg"
-            width={20}
-            height={20}
-            alt=""
-            draggable={false}
-            className="size-5 rounded-full object-cover object-left"
-          />
-          Try a sample
-        </Button>
       </div>
     </div>
   );

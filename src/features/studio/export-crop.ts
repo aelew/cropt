@@ -9,7 +9,7 @@ export async function downloadForPlatform(
   cropper: Cropper,
   { id, upload }: PlatformSpec
 ) {
-  const { blob, type, width, height } = await exportCrop(cropper, {
+  const result = await exportCrop(cropper, {
     type: upload.type,
     quality: JPEG_QUALITY,
     maxSize: { width: upload.size, height: upload.size },
@@ -18,6 +18,17 @@ export async function downloadForPlatform(
     shape: 'rect'
   });
 
+  downloadImage(id, result);
+}
+
+interface Download {
+  blob: Blob;
+  width: number;
+  height: number;
+}
+
+export function downloadImage(id: string, { blob, width, height }: Download) {
+  const { type } = blob;
   const extension = type === 'image/jpeg' ? 'jpg' : type.replace('image/', '');
   const link = document.createElement('a');
 
