@@ -32,7 +32,7 @@ export function pageHead({ title, description, path }: PageMeta) {
 
 export function platformHead({ name, description, path }: PlatformSpec) {
   return pageHead({
-    title: `${name} Profile Picture Preview`,
+    title: `${name} Profile Picture Preview & Crop Tool`,
     description,
     path
   });

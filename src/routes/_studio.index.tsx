@@ -25,9 +25,9 @@ import type { Platform } from '@/platforms/specs';
 export const Route = createFileRoute('/_studio/')({
   head: () =>
     pageHead({
-      title: 'Profile Picture Preview',
+      title: 'Free Profile Picture Preview & Crop Tool',
       description:
-        'See how your profile picture looks on social media before you upload it. Preview it on Instagram, Discord, X (Twitter), LinkedIn, TikTok, YouTube, and BeReal.',
+        'Preview your profile picture at different sizes across seven social platforms. Crop and export it for free in your browser. No account or photo upload needed.',
       path: '/'
     }),
   component: Home

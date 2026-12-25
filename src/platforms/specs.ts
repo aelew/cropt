@@ -7,7 +7,7 @@ export const instagram = defineSpec({
   name: 'Instagram',
   path: '/instagram',
   description:
-    'Preview your Instagram profile picture on your profile, posts, comments, and messages at real size. Crop it here and export a 1080 × 1080 JPG.',
+    'Compare your Instagram profile picture in posts, comments, and messages. Crop it in your browser and export a JPG up to 1080 × 1080 px.',
   intro: 'See your photo in posts and comments.',
   font: "-apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
@@ -57,7 +57,7 @@ export const discord = defineSpec({
   name: 'Discord',
   path: '/discord',
   description:
-    'Preview your Discord avatar in profiles, server chat, direct messages, and voice channels at real size. Crop it here and export a 1024 × 1024 PNG.',
+    'Preview your Discord avatar in server chat, voice channels, and direct messages. Crop your PFP and export a PNG up to 1024 × 1024 px.',
   intro: 'See your photo in chat and calls.',
   font: "'gg sans', 'Mock Schibsted Grotesk', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
   colors: {
@@ -110,7 +110,7 @@ export const x = defineSpec({
   name: 'X (Twitter)',
   path: '/twitter',
   description:
-    'Preview your X (Twitter) profile picture on your profile, timeline, replies, and messages at real size. Crop it here and export a 400 × 400 JPG.',
+    'Check your X (Twitter) profile picture in posts, replies, and quoted posts. Crop your photo and export a JPG up to 400 × 400 px.',
   intro: 'See your photo in posts and replies.',
   font: "TwitterChirp, 'Mock Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
@@ -160,7 +160,7 @@ export const linkedin = defineSpec({
   name: 'LinkedIn',
   path: '/linkedin',
   description:
-    'Preview your LinkedIn profile photo on your profile, feed posts, comments, and messages at real size. Crop it here and export an 800 × 800 JPG.',
+    'Preview your LinkedIn profile photo in the feed, comments, and messages. Crop your headshot and export a JPG up to 800 × 800 px.',
   intro: 'See your photo in the feed and inbox.',
   font: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   colors: {
@@ -207,7 +207,7 @@ export const tiktok = defineSpec({
   name: 'TikTok',
   path: '/tiktok',
   description:
-    'Preview your TikTok profile picture on your profile, on videos, in comments, and in messages at real size. Crop it here and export a 720 × 720 JPG.',
+    'See how your TikTok profile picture looks on videos, in comments, and in replies. Crop your photo and export a JPG up to 720 × 720 px.',
   intro: 'See your photo on videos and in replies.',
   font: "'Mock TikTok Sans', Arial, Tahoma, sans-serif",
   colors: {
@@ -256,7 +256,7 @@ export const youtube = defineSpec({
   name: 'YouTube',
   path: '/youtube',
   description:
-    'Preview your YouTube channel picture on your channel, home feed, watch page, comments, and live chat at real size. Crop it here and export an 800 × 800 JPG.',
+    'Compare your YouTube channel picture on your channel, the home feed, and the watch page. Crop and export a JPG up to 800 × 800 px.',
   intro: 'See your photo in comments and live chat.',
   font: "'Mock Roboto', Arial, sans-serif",
   displayFont: "'YouTube Marquee', 'Mock Roboto', Arial, sans-serif",
@@ -316,7 +316,7 @@ export const bereal = defineSpec({
   name: 'BeReal',
   path: '/bereal',
   description:
-    'Preview your BeReal profile picture on your profile, in the feed, and in comments. Crop and export a square JPG.',
+    'Check the tall BeReal profile crop and the smaller photos in your feed and comments. Export a square JPG up to 1350 × 1350 px.',
   intro: 'See your photo in the feed and comments.',
   font: "-apple-system, system-ui, 'Segoe UI', sans-serif",
   sizeNote: 'Actual size on mobile',
