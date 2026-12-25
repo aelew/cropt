@@ -134,6 +134,7 @@ Decisions to keep:
 
 - **One crop, two outputs.** Previews and exports both read the Zriz crop. `CropPainter` draws it once per frame and copies it to each avatar canvas, so previews do not rerender React.
 - **Platform exports stay square.** The preview editor uses a circle, but `exportCrop` gets `shape: 'rect'` because platforms apply their own mask. Cropper applies the selected mask to the downloaded image. Neither tool scales up.
+- **Exports skip the original when they can.** `export-photo.ts` exports from the preview when it has enough pixels and is an exact half, quarter, and so on of the photo. Other exports decode the original. Use it instead of `exportCrop` so both tools stay fast.
 - **Mockups have their own theme.** The preview toggle sets `data-mock-scheme`, which is `system` until someone uses it, so previews start in the site theme. `MockSurface` puts the light and dark spec colors into the `mock-*` Tailwind colors, and `styles.css` picks one. Use `mock-dark:` for a dark-only difference. The site follows the system theme through the `dark` class, which an inline script in `__root.tsx` sets before first paint.
 - **The preview editor fits short windows.** On desktop, `--mat-height` shrinks the crop area so the export button stays in view. If you add a row to the panel, update the height it subtracts.
 - **The export size line warns about quality.** It turns amber below `upload.minimum`, or below twice the largest avatar size.
@@ -213,7 +214,7 @@ When you confirm a size, update `specs.ts` and this table together.
 - `autoSubfolderIndex` must stay `false`. Otherwise Cloudflare redirects `/preview/instagram` to `/preview/instagram/`.
 - Do not use `light-dark()` for mockup colors. Lightning CSS compiles it in a way that breaks a preview theme that differs from the site theme.
 - Lucide names flip icons after the mirror line, so "Flip horizontally" uses `CaretsToAxisDashedVertical`.
-- `patches/` changes two things in Zriz: it reduces how far and how fast a crop bounces at its edges, and it decodes only the part around the crop when a zoomed photo is sharpened or exported. The second change is only in `dist`, mostly in `decode-box.js`. Bun applies the patch only to `@zriz/core` 0.3.0, so make a new one when that version changes.
+- `patches/` changes three things in Zriz. It reduces how far and how fast a crop bounces at its edges. For photos over 3584 px, it halves the photo in whole steps to make the preview, and draws an export from that preview like any other step. It also decodes only the part around the crop when a zoomed photo is sharpened or exported. That change is only in `dist`, mostly in `decode-box.js`. Bun applies the patch only to `@zriz/core` 0.3.0, so make a new one when that version changes.
 - `cn` comes from the `cn` package that shadcn installs. `src/lib/utils.ts` re-exports it.
 - Prettier sorts Tailwind classes, so scripted text replacements on class names can silently miss.
 

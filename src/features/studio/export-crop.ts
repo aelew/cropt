@@ -1,7 +1,7 @@
 import type { Cropper } from '@zriz/core';
-import { exportCrop } from '@zriz/core/dom';
 
 import type { PlatformSpec } from '@/platforms/types';
+import { exportPhoto } from './export-photo';
 
 const JPEG_QUALITY = 0.92;
 
@@ -9,7 +9,7 @@ export async function downloadForPlatform(
   cropper: Cropper,
   { id, upload }: PlatformSpec
 ) {
-  const result = await exportCrop(cropper, {
+  const result = await exportPhoto(cropper, {
     type: upload.type,
     quality: JPEG_QUALITY,
     maxSize: { width: upload.size, height: upload.size },

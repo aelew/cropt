@@ -28,7 +28,7 @@ index 0000000000000000000000000000000000000000..ecec3c6eff7dac551e4d4b105d4894e6
 +};
 +export { decodeBox };
 diff --git a/dist/dom/kernel.js b/dist/dom/kernel.js
-index 325a456d0ab4831047a821ccc6158fa37713c7a0..69e29d9848484697f3cf3cb10705704da24ad4bf 100644
+index 325a456d0ab4831047a821ccc6158fa37713c7a0..e69ce5541702ef1a4b22a4b0cd4ea9c69e9cec26 100644
 --- a/dist/dom/kernel.js
 +++ b/dist/dom/kernel.js
 @@ -29,9 +29,11 @@ const imageKernel = () => {
@@ -45,7 +45,20 @@ index 325a456d0ab4831047a821ccc6158fa37713c7a0..69e29d9848484697f3cf3cb10705704d
  		} catch {
  			throw fail("undecodable", "the browser could not decode the file");
  		}
-@@ -210,8 +212,8 @@ const imageKernel = () => {
+@@ -169,8 +171,11 @@ const imageKernel = () => {
+ 				full.close();
+ 				throw tooLarge();
+ 			}
+-			const scale = Math.min(1, edge / Math.max(full.width, full.height));
+ 			const { width, height } = full;
++			const longest = Math.max(width, height);
++			const factor = 2 ** Math.ceil(Math.log2(longest / (edge * 1.75)));
++			const isEven = factor > 1 && width % factor === 0 && height % factor === 0;
++			const scale = isEven ? 1 / factor : Math.min(1, edge / longest);
+ 			let preview = full;
+ 			if (scale < 1) try {
+ 				preview = await createImageBitmap(full, {
+@@ -210,8 +215,8 @@ const imageKernel = () => {
  				free(canvas);
  			}
  		},
@@ -57,10 +70,29 @@ index 325a456d0ab4831047a821ccc6158fa37713c7a0..69e29d9848484697f3cf3cb10705704d
  			try {
  				const context = contextOf(canvas, "srgb");
 diff --git a/dist/dom/render-kernel.js b/dist/dom/render-kernel.js
-index 1b09687b8a7af07267b60b668188975bcca7dd74..0c22e3829c86c43951113a457b1e4316840bf4a2 100644
+index 1b09687b8a7af07267b60b668188975bcca7dd74..2db7caf4815fa1c4d8f22a9d981e21a79dd896d3 100644
 --- a/dist/dom/render-kernel.js
 +++ b/dist/dom/render-kernel.js
-@@ -214,9 +214,11 @@ const renderKernel = () => {
+@@ -110,6 +110,18 @@ const renderKernel = () => {
+ 		let small = full;
+ 		const steps = [];
+ 		try {
++			if (full.width < job.image.width) {
++				const copy = canvasFor(full.width, full.height);
++				steps.push(copy);
++				const held = contextOf(copy, job.colorSpace);
++				if (!dead(held)) {
++					held.drawImage(full.drawable, 0, 0);
++					small = {
++						...full,
++						drawable: copy
++					};
++				}
++			}
+ 			while (scale > 0 && scale < .5) {
+ 				const width = Math.ceil(small.width / 2);
+ 				const height = Math.ceil(small.height / 2);
+@@ -214,9 +226,11 @@ const renderKernel = () => {
  		if (job.type !== "image/webp" || await supports(job.type)) return job.type;
  		return job.circle ? "image/png" : "image/jpeg";
  	};
@@ -74,7 +106,7 @@ index 1b09687b8a7af07267b60b668188975bcca7dd74..0c22e3829c86c43951113a457b1e4316
  		} catch {
  			throw fail("undecodable", "the browser could not decode the file");
  		}
-@@ -226,7 +228,7 @@ const renderKernel = () => {
+@@ -226,7 +240,7 @@ const renderKernel = () => {
  			...asked,
  			type: await typeFor(asked)
  		};
@@ -221,6 +253,50 @@ index f7a08c30b5f1eb4634f809b80c8ded8ee25029f8..d747da8dfeab318cb8be04bf9ab764d8
  ]);
  const releaseOff = async (id) => {
  	await via(decoding(), "release", [id]);
+diff --git a/src/dom/kernel.ts b/src/dom/kernel.ts
+index 058c1547306faeec99044faa1457ff32a49641cf..279d90e30f11994e1d56f0932cf72b6786cf3f55 100644
+--- a/src/dom/kernel.ts
++++ b/src/dom/kernel.ts
+@@ -379,8 +379,14 @@ const imageKernel = (): Kernel => {
+         throw tooLarge();
+       }
+ 
+-      const scale = Math.min(1, edge / Math.max(full.width, full.height));
+       const { width, height } = full;
++      const longest = Math.max(width, height);
++
++      // halve big photos in whole steps like an export does, so it can start from the preview
++      const factor = 2 ** Math.ceil(Math.log2(longest / (edge * 1.75)));
++      const isEven =
++        factor > 1 && width % factor === 0 && height % factor === 0;
++      const scale = isEven ? 1 / factor : Math.min(1, edge / longest);
+       let preview = full;
+ 
+       if (scale < 1) {
+diff --git a/src/dom/render-kernel.ts b/src/dom/render-kernel.ts
+index 045d986b4ccc6cc28579332fc3974c61385f4b90..707fa72e46e569fb9b37f48638073291aa5971a3 100644
+--- a/src/dom/render-kernel.ts
++++ b/src/dom/render-kernel.ts
+@@ -239,6 +239,19 @@ const renderKernel = (): RenderKernel => {
+     const steps: Canvas[] = [];
+ 
+     try {
++      // browsers filter bitmaps and canvases differently, so draw a halved photo from a canvas like other steps
++      if (full.width < job.image.width) {
++        const copy = canvasFor(full.width, full.height);
++
++        steps.push(copy);
++        const held = contextOf(copy, job.colorSpace);
++
++        if (!dead(held)) {
++          held.drawImage(full.drawable, 0, 0);
++          small = { ...full, drawable: copy };
++        }
++      }
++
+       while (scale > 0 && scale < 0.5) {
+         const width = Math.ceil(small.width / 2);
+         const height = Math.ceil(small.height / 2);
 diff --git a/src/dom/viewport.ts b/src/dom/viewport.ts
 index e4fce1e7ed78752fd2921beb248ac124938fbf4d..6571275431ee435842613e387ed24cdc939249be 100644
 --- a/src/dom/viewport.ts

@@ -1,7 +1,7 @@
 import type { Cropper } from '@zriz/core';
-import { exportCrop } from '@zriz/core/dom';
 
 import { downloadImage } from '@/features/studio/export-crop';
+import { exportPhoto } from '@/features/studio/export-photo';
 
 export type Shape =
   'circle' | 'square' | 'rounded-square' | 'rectangle' | 'oval' | 'freeform';
@@ -44,7 +44,7 @@ export async function downloadCrop(cropper: Cropper, settings: ImageSettings) {
   const size = outputSize(crop.width, crop.height, edge);
   const type = formats[format];
   const rounding = cornerRadius(shape, radius);
-  const result = await exportCrop(cropper, {
+  const result = await exportPhoto(cropper, {
     shape: 'rect',
     type: 'image/png',
     // leave room for Zriz to round both dimensions down to whole pixels
