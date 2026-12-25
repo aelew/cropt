@@ -12,6 +12,7 @@ import { MockSurface } from '@/platforms/mock';
 import { SchemeToggle } from '@/platforms/scheme-toggle';
 import { SizeGuide } from '@/platforms/size-guide';
 import {
+  beli,
   bereal,
   discord,
   instagram,
@@ -33,7 +34,16 @@ export const Route = createFileRoute('/_studio/')({
   component: Home
 });
 
-const platforms = [instagram, linkedin, x, bereal, youtube, discord, tiktok];
+const platforms = [
+  instagram,
+  linkedin,
+  x,
+  bereal,
+  youtube,
+  discord,
+  tiktok,
+  beli
+];
 
 function Home() {
   return (

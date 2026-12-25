@@ -18,6 +18,7 @@
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@fontsource-variable/libre-franklin": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
     "@fontsource-variable/roboto": "^5.3.1",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@fontsource-variable/tiktok-sans": "^5.3.1",

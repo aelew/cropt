@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import { platforms } from '@/platforms/specs';
 import { useRoutePlatform } from '@/platforms/use-route-platform';
 
-const STRIP_QUERY = '(width < 64rem)';
+const STRIP_QUERY = '(width < 68rem)';
 
 // on phones, display: contents lets only the platform row stick
 export function Header() {
@@ -124,7 +124,7 @@ export function Header() {
         </div>
         <div
           inert={cropping}
-          className="max-md:header-fade min-w-0 transition-[opacity,height] duration-150 inert:opacity-0 motion-reduce:transition-none max-md:sticky max-md:top-0 max-md:z-20 max-md:h-12 max-md:[--fade-overhang:1.25rem] max-md:inert:h-0 max-md:inert:overflow-clip md:flex md:h-full md:max-lg:absolute md:max-lg:inset-x-0 md:max-lg:mx-auto md:max-lg:w-fit md:max-lg:max-w-[calc(100%-30rem)] lg:flex-1"
+          className="max-md:header-fade min-w-0 transition-[opacity,height] duration-150 inert:opacity-0 motion-reduce:transition-none max-md:sticky max-md:top-0 max-md:z-20 max-md:h-12 max-md:[--fade-overhang:1.25rem] max-md:inert:h-0 max-md:inert:overflow-clip md:flex md:h-full md:max-[68rem]:absolute md:max-[68rem]:inset-x-0 md:max-[68rem]:mx-auto md:max-[68rem]:w-fit md:max-[68rem]:max-w-[calc(100%-30rem)] min-[68rem]:flex-1"
         >
           <Link
             to="/"
@@ -152,27 +152,27 @@ export function Header() {
             ref={navRef}
             aria-label="Platforms"
             onScroll={(event) => updateNavFade(event.currentTarget)}
-            className="relative isolate flex min-w-0 [scrollbar-width:none] max-lg:overflow-x-auto max-lg:overscroll-x-contain max-lg:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-[21.5rem]:w-54 md:h-full md:items-center lg:ml-4 lg:flex-1"
+            className="relative isolate flex min-w-0 [scrollbar-width:none] max-[68rem]:overflow-x-auto max-[68rem]:overscroll-x-contain max-[68rem]:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-[21.5rem]:w-54 md:h-full md:items-center min-[68rem]:ml-4 min-[68rem]:flex-1"
           >
             <span
               ref={highlightRef}
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 -z-10 my-auto h-10 opacity-0 transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.2,0,0,1)] lg:h-8"
+              className="pointer-events-none absolute inset-y-0 left-0 -z-10 my-auto h-10 opacity-0 transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.2,0,0,1)] min-[68rem]:h-8"
             >
-              <span className="bg-muted absolute inset-x-1 inset-y-0 rounded-lg lg:inset-x-0.5 lg:rounded-md" />
+              <span className="bg-muted absolute inset-x-1 inset-y-0 rounded-lg min-[68rem]:inset-x-0.5 min-[68rem]:rounded-md" />
             </span>
             {platforms.map(({ id, name, path }) => (
               <Link
                 key={id}
                 to={path}
                 aria-current={id === routePlatform?.id ? 'page' : undefined}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-lg:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-lg:size-12 max-lg:justify-center max-lg:rounded-lg lg:h-9 lg:max-[72rem]:px-2"
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-[68rem]:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-[68rem]:size-12 max-[68rem]:justify-center max-[68rem]:rounded-lg min-[68rem]:h-9 min-[68rem]:px-2 min-[72rem]:px-2.5"
               >
                 <PlatformLogo
                   id={id}
-                  className="size-6 shrink-0 transition-transform max-lg:group-active:scale-90 lg:size-4"
+                  className="size-6 shrink-0 transition-transform max-[68rem]:group-active:scale-90 min-[68rem]:size-4"
                 />
-                <span className="max-lg:sr-only">{name}</span>
+                <span className="max-[68rem]:sr-only">{name}</span>
               </Link>
             ))}
           </nav>

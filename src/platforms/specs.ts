@@ -334,6 +334,42 @@ export const bereal = defineSpec({
   }
 });
 
+const beliColors = {
+  page: '#ffffff',
+  surface: '#ffffff',
+  ink: '#000000',
+  dim: '#939599',
+  line: '#e5e5e5',
+  fill: '#eeeeee',
+  raised: '#ffffff',
+  accent: '#144f5d',
+  link: '#144f5d'
+};
+
+export const beli = defineSpec({
+  id: 'beli',
+  name: 'Beli',
+  path: '/preview/beli',
+  description:
+    'Check your Beli profile picture on your profile, in the feed, and on restaurant pages. Crop it and export a JPG up to 1080 × 1080 px.',
+  intro: 'See your photo in the feed and on bookmarked restaurants.',
+  font: "-apple-system, system-ui, 'Segoe UI', sans-serif",
+  sizeNote: 'Actual size on mobile',
+  colors: { light: beliColors, dark: beliColors },
+  avatars: {
+    profile: { label: 'Profile', size: 100 },
+    post: { label: 'Feed post', size: 60 },
+    ask: { label: 'Ask for recs', size: 44 },
+    tab: { label: 'Tab bar', size: 30 },
+    friend: { label: 'Friends list', size: 20 }
+  },
+  upload: {
+    size: 1080,
+    type: 'image/jpeg',
+    guidance: 'center your face, shown at 20–100 px'
+  }
+});
+
 export const platforms = [
   instagram,
   discord,
@@ -341,7 +377,8 @@ export const platforms = [
   linkedin,
   tiktok,
   youtube,
-  bereal
+  bereal,
+  beli
 ] satisfies Array<PlatformSpec>;
 
 export type Platform = (typeof platforms)[number];

@@ -4,7 +4,7 @@ See how your profile picture looks on different social media platforms before yo
 Try the [profile picture previews](https://cropt.me/) or [crop an image](https://cropt.me/crop) to a custom shape!
 
 **Supported preview platforms:**\
-[Instagram](https://cropt.me/preview/instagram) · [Discord](https://cropt.me/preview/discord) · [X (Twitter)](https://cropt.me/preview/twitter) · [LinkedIn](https://cropt.me/preview/linkedin) · [TikTok](https://cropt.me/preview/tiktok) · [YouTube](https://cropt.me/preview/youtube) · [BeReal](https://cropt.me/preview/bereal)
+[Instagram](https://cropt.me/preview/instagram) · [Discord](https://cropt.me/preview/discord) · [X (Twitter)](https://cropt.me/preview/twitter) · [LinkedIn](https://cropt.me/preview/linkedin) · [TikTok](https://cropt.me/preview/tiktok) · [YouTube](https://cropt.me/preview/youtube) · [BeReal](https://cropt.me/preview/bereal) · [Beli](https://cropt.me/preview/beli)
 
 ## Features
 

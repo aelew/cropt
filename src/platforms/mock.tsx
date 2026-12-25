@@ -223,6 +223,28 @@ const SCENES = [
       strokeWidth="4"
       strokeLinecap="round"
     />
+  </>,
+  <>
+    <rect width="120" height="120" fill="#b5dcf0" />
+    <circle cx="97" cy="22" r="9" fill="#fff1c2" />
+    <path
+      d="M14 32a7 7 0 0 1 13-3 6 6 0 0 1 9 5 4 4 0 0 1-1 8H15a5 5 0 0 1-1-10zM68 24a5 5 0 0 1 9-2 4 4 0 0 1 5 7H69a3 3 0 0 1-1-5z"
+      fill="#fbfdfe"
+    />
+    <path
+      d="M0 66h10V54h14v16h14V48h12v18h16V44h14v20h12V52h14v14h14v54H0z"
+      fill="#93b7cb"
+    />
+    <path
+      d="M0 78h18V58h18v26h12V64h4l6-34 6 34h4v18h14V60h18v22h20v38H0z"
+      fill="#e9ddcb"
+    />
+    <path
+      d="M23 64h3v4h-3zm6 0h3v4h-3zm-6 9h3v4h-3zm6 0h3v4h-3zM87 66h3v4h-3zm7 0h3v4h-3zm-7 9h3v4h-3zm7 0h3v4h-3zM54 70h3v4h-3zm6 0h3v4h-3zm-6 9h3v4h-3zm6 0h3v4h-3z"
+      fill="#7fa3b8"
+    />
+    <path d="M0 96c14-8 26-6 40-2s28-6 44-4 24 2 36-2v32H0z" fill="#7fa571" />
+    <path d="M0 108c30-8 70 4 120-6v18H0z" fill="#5f8a5c" />
   </>
 ];
 

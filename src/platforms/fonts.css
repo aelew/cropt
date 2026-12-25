@@ -37,3 +37,12 @@
   src: url('@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2')
     format('woff2');
 }
+
+@font-face {
+  font-family: 'Mock Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2')
+    format('woff2');
+}

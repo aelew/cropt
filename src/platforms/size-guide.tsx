@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 
 import {
+  beli,
   bereal,
   discord,
   instagram,
@@ -20,7 +21,8 @@ const cropTips = {
   linkedin: `LinkedIn shows your headshot at ${linkedin.avatars.profile.size} px on your desktop profile and ${linkedin.avatars.comment.size} px beside a comment. Start with your head and shoulders in the circle. If the background draws more attention than your face in the comment preview, crop closer.`,
   tiktok: `TikTok shows your picture at ${tiktok.avatars.profile.size} px on your desktop profile and ${tiktok.avatars.video.size} px over a video. Check the video preview for details that blend into the footage. A plain background behind your face can help it stand out.`,
   youtube: `Your YouTube channel picture appears at ${youtube.avatars.channel.size} px on your desktop channel page and ${youtube.avatars.home.size} px on the home feed. If your logo includes your channel name, try cropping to the icon. Viewers can already read the name next to your picture.`,
-  bereal: `The BeReal profile preview uses a tall ${bereal.avatars.profile.size} × ${bereal.avatars.profile.height} frame. Leave space on both sides of your face so the narrower frame doesn’t cut off your ears. Check the small feed preview before exporting.`
+  bereal: `The BeReal profile preview uses a tall ${bereal.avatars.profile.size} × ${bereal.avatars.profile.height} frame. Leave space on both sides of your face so the narrower frame doesn’t cut off your ears. Check the small feed preview before exporting.`,
+  beli: `Beli shows your picture at ${beli.avatars.profile.size} px on your profile and ${beli.avatars.post.size} px beside a feed post. Keep your face in the center and large enough to recognize. Check the restaurant preview last, where your picture is only ${beli.avatars.friend.size} px in the list of friends.`
 } satisfies Record<PlatformId, string>;
 
 const estimates: Partial<Record<PlatformId, string>> = {
