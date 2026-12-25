@@ -145,7 +145,25 @@
     --zriz-line: var(--foreground);
     --zriz-tick: var(--muted-foreground);
     --zriz-frame: white;
-    --zriz-scrim: rgb(0 0 0 / 0.68);
+    --zriz-scrim: color-mix(in srgb, var(--card) 62%, transparent);
+
+    [data-zriz-item='dial'] {
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        black 18%,
+        black 82%,
+        transparent
+      );
+
+      &::after {
+        top: 9px;
+        height: 22px;
+        width: 2px;
+        border-radius: 1px;
+        background: var(--ring);
+      }
+    }
   }
 
   .zoom-track {
@@ -158,9 +176,10 @@
     top: calc(50% - 10px);
     width: 20px;
     height: 20px;
-    border: 5px solid var(--foreground);
+    border: 2px solid white;
+    box-shadow: 0 1px 4px #0003;
     border-radius: 50%;
-    background: var(--card);
+    background: var(--ring);
     translate: -50% 0;
   }
 

@@ -27,7 +27,7 @@ export function ExportPanel() {
         {!platformExport.isPlatformRoute && (
           <NativeSelect
             aria-label="Platform"
-            className="shrink-0 [&_select]:h-11"
+            className="shrink-0 max-md:[&_select]:h-11"
             value={exportPlatformId}
             onChange={(event) => setExportPlatformId(event.target.value)}
           >
@@ -43,7 +43,7 @@ export function ExportPanel() {
         <ExportButton
           {...platformExport}
           isCompact={!platformExport.isPlatformRoute}
-          className="h-11 min-w-0 flex-1 max-md:hidden"
+          className="h-9 min-w-0 flex-1 max-md:hidden"
         />
       </div>
       <div className="flex flex-col gap-1">
@@ -90,7 +90,7 @@ export function ExportButton({
         ) : (
           <>
             Export
-            <span className={cn(isCompact && 'sr-only')}>
+            <span className={cn('max-[380px]:sr-only', isCompact && 'sr-only')}>
               {' '}
               for {platform.name}
             </span>

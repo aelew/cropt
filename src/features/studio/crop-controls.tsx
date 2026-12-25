@@ -1,9 +1,11 @@
-import { useZoom } from '@zriz/react';
+import { useCropperState, useZoom } from '@zriz/react';
 import type { CommitDetails, CropValue } from '@zriz/react';
 import * as Cropper from '@zriz/react/cropper';
 import {
   CaretsToAxisDashedHorizontalIcon,
   CaretsToAxisDashedVerticalIcon,
+  HistoryIcon,
+  ImagePlusIcon,
   MinusIcon,
   PlusIcon,
   RotateCcwIcon,
@@ -11,6 +13,7 @@ import {
 } from 'lucide-react';
 
 import { buttonVariants } from '@/components/ui/button';
+import { PhotoPicker } from './photo-picker';
 import { WithTooltip } from './with-tooltip';
 
 const iconButton = buttonVariants({
@@ -22,10 +25,17 @@ const iconButton = buttonVariants({
 const formatAngle = (angle: number) => `${Math.round(angle * 10) / 10}°`;
 
 export function CropControls() {
+  const pristine = useCropperState((state) => state.pristine);
+
   return (
-    <div className="flex flex-col gap-3 max-md:gap-1">
-      <ZoomControl />
-      <div className="-mx-2 flex items-center">
+    <div className="flex flex-col gap-1">
+      <div className="bg-muted [&_button:hover]:bg-card flex items-center justify-evenly rounded-xl p-1">
+        <WithTooltip label="Replace photo">
+          <PhotoPicker variant="ghost" size="icon" className="max-md:size-11">
+            <ImagePlusIcon />
+          </PhotoPicker>
+        </WithTooltip>
+        <span className="bg-foreground/15 h-4 w-px" />
         <WithTooltip label="Rotate left">
           <Cropper.Rotate className={iconButton}>
             <RotateCcwIcon />
@@ -46,29 +56,27 @@ export function CropControls() {
             <CaretsToAxisDashedHorizontalIcon />
           </Cropper.Flip>
         </WithTooltip>
-        <Cropper.Reset
-          className={buttonVariants({
-            variant: 'ghost',
-            className: 'ml-auto max-md:h-11'
-          })}
-        >
-          Reset crop
-        </Cropper.Reset>
+        <span className="bg-foreground/15 h-4 w-px" />
+        <WithTooltip label="Reset crop">
+          <Cropper.Reset
+            hidden={false}
+            disabled={pristine}
+            className={iconButton}
+          >
+            <HistoryIcon />
+          </Cropper.Reset>
+        </WithTooltip>
       </div>
-      <div className="max-md:flex max-md:items-center max-md:gap-4">
-        <div className="flex items-baseline justify-between text-sm max-md:flex-col max-md:text-xs">
-          <span className="font-medium">Straighten</span>
-          <Cropper.DialValue
-            format={formatAngle}
-            className="text-muted-foreground tabular-nums"
-          />
-        </div>
-        <Cropper.Dial
-          aria-label="Straighten"
-          className="mt-4 h-8 max-md:mt-0 max-md:min-w-0 max-md:flex-1"
-        >
-          <Cropper.DialTicks />
+      <ZoomControl />
+      <div className="flex items-center gap-2 text-xs">
+        <span className="font-medium">Straighten</span>
+        <Cropper.Dial aria-label="Straighten" className="min-w-0 flex-1">
+          <Cropper.DialTicks className="translate-y-[15px]" />
         </Cropper.Dial>
+        <Cropper.DialValue
+          format={formatAngle}
+          className="text-muted-foreground w-11 text-right font-mono"
+        />
       </div>
       <Cropper.Instructions>
         Drag the photo to move it. Arrow keys move the crop, plus and minus

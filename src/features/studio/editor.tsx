@@ -4,7 +4,6 @@ import * as Cropper from '@zriz/react/cropper';
 import {
   ChevronDownIcon,
   CropIcon,
-  ImageIcon,
   ImageUpIcon,
   ShieldCheckIcon
 } from 'lucide-react';
@@ -35,7 +34,6 @@ import { useStudio } from './studio-context';
 import { UploadGuide } from './upload-guide';
 import { usePlatformExport } from './use-platform-export';
 import type { PlatformExport } from './use-platform-export';
-import { WithTooltip } from './with-tooltip';
 
 export function Editor() {
   const isMobile = useMediaQuery(PHONE_QUERY, {});
@@ -48,7 +46,7 @@ export function Editor() {
   return (
     <section
       aria-label="Photo editor"
-      className="bg-card overflow-hidden rounded-xl border max-md:mb-8"
+      className="bg-card overflow-hidden rounded-2xl border shadow-sm max-md:mb-8"
     >
       <EditorPanel />
     </section>
@@ -102,7 +100,7 @@ function MobileEditor() {
         <DockBar platformExport={platformExport} isOpen={false} />
       </div>
       <DrawerContent
-        className="photo-editor"
+        className="photo-editor [&_[data-slot=drawer-swipe-handle]]:after:bg-foreground/20 shadow-[0_-4px_24px_#0001] [&_[data-slot=drawer-swipe-handle]]:h-5 [&_[data-slot=drawer-swipe-handle]]:items-center [&_[data-slot=drawer-swipe-handle]]:after:h-1 [&_[data-slot=drawer-swipe-handle]]:after:w-10"
         initialFocus={(openType) => openType === 'keyboard'}
       >
         <DrawerTitle className="sr-only">Photo editor</DrawerTitle>
@@ -124,36 +122,26 @@ function EditorPanel() {
 
   return (
     <TooltipProvider delay={400}>
-      <div className="relative">
-        <Cropper.Viewport
-          wheel="zoom"
-          rotateGesture={false}
-          className={cn(
-            'relative w-full p-4 md:aspect-square',
-            hasPhoto
-              ? 'bg-neutral-900 max-md:h-(--mat-height) md:max-h-(--mat-height)'
-              : 'cutting-mat max-md:h-60'
-          )}
-        >
-          <Cropper.Image alt="" />
-          <Cropper.Mask className={cn(!hasPhoto && 'invisible')} />
-          <Cropper.Area aria-label="Crop area">
-            <Cropper.Grid />
-          </Cropper.Area>
-          {!hasPhoto && <EmptyMat />}
-        </Cropper.Viewport>
-        {hasPhoto && (
-          <WithTooltip label="Replace photo">
-            <PhotoPicker
-              variant="secondary"
-              size="icon"
-              className="absolute top-2 right-2 max-md:top-3 max-md:right-3 max-md:size-11"
-            >
-              <ImageIcon strokeWidth={1.5} />
-            </PhotoPicker>
-          </WithTooltip>
+      <Cropper.Viewport
+        wheel="zoom"
+        rotateGesture={false}
+        className={cn(
+          'cutting-mat relative p-4 md:aspect-square',
+          hasPhoto
+            ? 'mx-2 mt-2 rounded-xl max-md:mx-3 max-md:mt-0 max-md:h-(--mat-height) md:max-h-(--mat-height) md:w-[calc(100%-1rem)]'
+            : 'w-full cursor-default! max-md:h-64'
         )}
-      </div>
+      >
+        <Cropper.Image alt="" />
+        <Cropper.Mask className={cn(!hasPhoto && 'invisible')} />
+        <Cropper.Area
+          aria-label="Crop area"
+          className="data-visible:shadow-md data-visible:ring-1 data-visible:ring-blue-500/60"
+        >
+          <Cropper.Grid />
+        </Cropper.Area>
+        {!hasPhoto && <EmptyMat />}
+      </Cropper.Viewport>
 
       {error && (
         <div className="p-3 md:p-4">
@@ -171,7 +159,7 @@ function EditorPanel() {
       {hasPhoto && (
         <div
           inert={isLoading}
-          className="flex flex-col gap-4 px-4 pt-2 transition-opacity inert:opacity-40 max-md:gap-2 md:pt-3 md:pb-4"
+          className="flex flex-col gap-3 px-4 pt-2 transition-opacity inert:opacity-40 max-md:gap-2 md:pb-4"
         >
           <CropControls />
           <Separator className="max-md:hidden" />
@@ -184,9 +172,9 @@ function EditorPanel() {
 
 function DeviceNote() {
   return (
-    <p className="flex items-center justify-center gap-1 text-xs text-pretty text-green-700 dark:text-green-500">
+    <p className="text-muted-foreground flex items-center justify-center gap-1 text-xs text-pretty">
       <ShieldCheckIcon strokeWidth={1.5} className="size-4" />
-      Photos processed on-device
+      Your photo stays on this device
     </p>
   );
 }
@@ -234,9 +222,12 @@ function EmptyMat() {
     <div className="absolute inset-0 grid place-items-center">
       <CropMarks />
       <div className="relative flex flex-col items-center gap-1 px-6 text-center">
-        <p className="headline-sm text-lg">Add your photo</p>
+        <div className="bg-card text-mat-foreground/80 mb-2 grid size-11 place-items-center rounded-xl border shadow-sm">
+          <CropIcon className="size-5" />
+        </div>
+        <p className="headline-sm text-lg">Add a photo</p>
         <p className="text-mat-foreground/70 mb-3 text-[13px] text-pretty max-md:hidden">
-          Drag and drop or paste anywhere
+          Drop or paste an image anywhere
         </p>
         <PhotoPicker
           size="lg"
@@ -264,7 +255,7 @@ function EmptyMat() {
             draggable={false}
             className="size-5 rounded-full object-cover object-left"
           />
-          Try a sample photo
+          Try a sample
         </Button>
       </div>
     </div>
