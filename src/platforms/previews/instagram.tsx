@@ -399,13 +399,39 @@ const threads = [
   { name: 'Joana Ferreira', text: 'Liked a message', time: '1d', tone: 4 }
 ];
 
+interface MessagePanelProps {
+  caption: string;
+  className: string;
+  children: ReactNode;
+}
+
+function MessagePanel({ caption, className, children }: MessagePanelProps) {
+  return (
+    <figure className="flex min-w-0 flex-col">
+      <figcaption className="text-mock-dim mb-2 text-xs font-medium @2xl:hidden">
+        {caption}
+      </figcaption>
+      <div
+        className={cn(
+          'border-mock-line bg-mock-surface flex-1 @max-2xl:overflow-hidden @max-2xl:rounded-xl @max-2xl:border @max-2xl:shadow-sm',
+          className
+        )}
+      >
+        {children}
+      </div>
+    </figure>
+  );
+}
+
 function Messages() {
   const { inbox, chatHeader, message } = avatars;
 
   return (
-    <div className="grid @2xl:grid-cols-[min(47%,399px)_1fr]">
-      <div className="border-mock-line pb-2 @2xl:border-r">
-        <p className="px-6 pt-4 pb-2 text-base/5 font-bold">Messages</p>
+    <div className="grid grid-cols-1 @max-2xl:gap-6 @max-2xl:px-4 @max-2xl:py-6 @2xl:grid-cols-[min(47%,399px)_1fr]">
+      <MessagePanel caption="Inbox" className="pb-2 @2xl:border-r">
+        <p className="px-6 pt-4 pb-2 text-base/5 font-bold @max-2xl:hidden">
+          Messages
+        </p>
         <div className="bg-mock-raised flex items-center gap-3 rounded-[12px] px-6 py-2">
           <StoryAvatar size={inbox.size} raised />
           <div className="min-w-0 flex-1 text-sm/4.5">
@@ -432,8 +458,8 @@ function Messages() {
             </div>
           </div>
         ))}
-      </div>
-      <div className="border-mock-line flex flex-col @max-2xl:border-t">
+      </MessagePanel>
+      <MessagePanel caption="Chat" className="flex flex-col">
         <div className="border-mock-line flex items-center gap-3 border-b px-4 py-3.5">
           <StoryAvatar size={chatHeader.size} />
           <div className="min-w-0 flex-1">
@@ -464,7 +490,7 @@ function Messages() {
             Message...
           </p>
         </div>
-      </div>
+      </MessagePanel>
     </div>
   );
 }
