@@ -144,7 +144,7 @@ export function Header() {
                 key={id}
                 to={path}
                 aria-current={id === routePlatform?.id ? 'page' : undefined}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9 md:max-xl:flex-1 md:max-xl:justify-center md:max-lg:gap-1 md:max-lg:px-1 xl:px-2"
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9 md:max-xl:flex-1 md:max-xl:justify-center md:max-lg:gap-1 md:max-lg:px-1 xl:px-3.5"
               >
                 <PlatformLogo
                   id={id}
