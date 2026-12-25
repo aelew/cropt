@@ -123,8 +123,7 @@ interface PostProps {
   name?: ReactNode;
   handle?: ReactNode;
   time: string;
-  // order matches the action row: replies, reposts, likes, views
-  counts: [string, string, string, string];
+  counts: [replies: string, reposts: string, likes: string, views: string];
   isThreaded?: boolean;
   children: ReactNode;
 }
