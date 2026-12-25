@@ -42,7 +42,22 @@ export function pageHead({ title, description, path }: PageMeta) {
               name: APP_NAME,
               item: `${SITE_URL}/`
             },
-            { '@type': 'ListItem', position: 2, name: title, item: url }
+            ...(path.startsWith('/crop/')
+              ? [
+                  {
+                    '@type': 'ListItem',
+                    position: 2,
+                    name: 'Image cropper',
+                    item: SITE_URL + '/crop'
+                  }
+                ]
+              : []),
+            {
+              '@type': 'ListItem',
+              position: path.startsWith('/crop/') ? 3 : 2,
+              name: title,
+              item: url
+            }
           ]
         };
 
