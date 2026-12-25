@@ -69,7 +69,7 @@ export function ExportSettings({
             value={size}
             onChange={(event) => setSize(event.target.value)}
           >
-            <option value="original">Original crop size</option>
+            <option value="original">Original crop</option>
             {[256, 512, 1024, 2048].map((px) => (
               <option key={px} value={px}>
                 {px} px long edge
