@@ -33,6 +33,6 @@ function canUsePreview(
     maxSize.height / crop.height
   );
 
-  // at equal scale, Zriz would shrink the original by a different route
+  // at equal scale, zriz would shrink the original by a different route
   return exportScale < preview.width / width;
 }

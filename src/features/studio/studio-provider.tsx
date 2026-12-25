@@ -66,7 +66,7 @@ export function StudioProvider({
 
   const openPhoto = useCallback(
     (file: File) => {
-      // let Zriz check files without a MIME type because some systems omit it for HEIC
+      // let zriz check files without a MIME type because some systems omit it for HEIC
       if (file.type && !file.type.startsWith('image/')) {
         setError(NOT_AN_IMAGE);
 
@@ -120,7 +120,7 @@ export function StudioProvider({
         const cropper = cropperRef.current;
 
         if (cropper) {
-          // reset the crop because Zriz would apply the last photo's crop to the new photo
+          // reset the crop because zriz would apply the last photo's crop to the new photo
           cropper.reset({ emit: false });
           if (!shape) painter.paint(cropper);
         }
@@ -132,7 +132,7 @@ export function StudioProvider({
         if (photo === SAMPLE_PHOTO) {
           setError(SAMPLE_FAILED);
 
-          // Zriz loads a URL only when it changes, so clear it for the next try
+          // zriz loads a URL only when it changes, so clear it for the next try
           setPhoto(null);
         } else {
           setError(photoErrorMessage(code));

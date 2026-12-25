@@ -47,7 +47,7 @@ export async function downloadCrop(cropper: Cropper, settings: ImageSettings) {
   const result = await exportPhoto(cropper, {
     shape: 'rect',
     type: 'image/png',
-    // leave room for Zriz to round both dimensions down to whole pixels
+    // leave room for zriz to round both dimensions down to whole pixels
     maxSize: { width: size.width + 1, height: size.height + 1 }
   });
 

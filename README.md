@@ -43,6 +43,6 @@ Corrections are welcome if a mockup doesn't match the real site. These files are
 
 - [TanStack Start](https://tanstack.com/start): Full-stack React framework
 - [React](https://react.dev): Library for building user interfaces
-- [Zriz](https://zriz.dev): Image cropping and export
+- [zriz](https://zriz.dev): Image cropping and export
 - [Tailwind CSS](https://tailwindcss.com): Utility-first CSS framework
 - [shadcn/ui](https://ui.shadcn.com): Customizable component library

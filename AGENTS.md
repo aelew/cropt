@@ -77,7 +77,7 @@ Use the Oxford comma before the final “and” or “or” in lists of three or
 - TanStack Router file routes, and TanStack Query for the export mutation
 - Tailwind CSS 4 and shadcn/ui on Base UI, scaffolded from preset `bIpUA2U`. The theme in `src/styles.css` is custom, so do not apply a preset again
 - Intern Variable for the studio and system monospace for pixel measurements
-- Zriz (`@zriz/react`, `@zriz/core`) for cropping and export
+- zriz (`@zriz/react`, `@zriz/core`) for cropping and export
 - Cloudflare Workers through `@cloudflare/vite-plugin`
 
 ## How the project was scaffolded
@@ -132,7 +132,7 @@ The dev server has canonical URLs but no sitemap. To check one with local URLs, 
 
 Decisions to keep:
 
-- **One crop, two outputs.** Previews and exports both read the Zriz crop. `CropPainter` draws it once per frame and copies it to each avatar canvas, so previews do not rerender React.
+- **One crop, two outputs.** Previews and exports both read the zriz crop. `CropPainter` draws it once per frame and copies it to each avatar canvas, so previews do not rerender React.
 - **Platform exports stay square.** The preview editor uses a circle, but `exportCrop` gets `shape: 'rect'` because platforms apply their own mask. Cropper applies the selected mask to the downloaded image. Neither tool scales up.
 - **Exports skip the original when they can.** `export-photo.ts` exports from the preview when it has enough pixels and is an exact half, quarter, and so on of the photo. Other exports decode the original. Use it instead of `exportCrop` so both tools stay fast.
 - **Mockups have their own theme.** The preview toggle sets `data-mock-scheme`, which is `system` until someone uses it, so previews start in the site theme. `MockSurface` puts the light and dark spec colors into the `mock-*` Tailwind colors, and `styles.css` picks one. Use `mock-dark:` for a dark-only difference. The site follows the system theme through the `dark` class, which an inline script in `__root.tsx` sets before first paint.
@@ -217,7 +217,7 @@ When you confirm a size, update `specs.ts` and this table together.
 - `autoSubfolderIndex` must stay `false`. Otherwise Cloudflare redirects `/preview/instagram` to `/preview/instagram/`.
 - Do not use `light-dark()` for mockup colors. Lightning CSS compiles it in a way that breaks a preview theme that differs from the site theme.
 - Lucide names flip icons after the mirror line, so "Flip horizontally" uses `CaretsToAxisDashedVertical`.
-- `patches/` changes three things in Zriz. It reduces how far and how fast a crop bounces at its edges. For photos over 3584 px, it halves the photo in whole steps to make the preview, and draws an export from that preview like any other step. It also decodes only the part around the crop when a zoomed photo is sharpened or exported. That change is only in `dist`, mostly in `decode-box.js`. Bun applies the patch only to `@zriz/core` 0.3.0, so make a new one when that version changes.
+- `patches/` changes three things in zriz. It reduces how far and how fast a crop bounces at its edges. For photos over 3584 px, it halves the photo in whole steps to make the preview, and draws an export from that preview like any other step. It also decodes only the part around the crop when a zoomed photo is sharpened or exported. That change is only in `dist`, mostly in `decode-box.js`. Bun applies the patch only to `@zriz/core` 0.3.0, so make a new one when that version changes.
 - Import `cn` directly from the `cn` package that shadcn installs.
 - Prettier sorts Tailwind classes, so scripted text replacements on class names can silently miss.
 
