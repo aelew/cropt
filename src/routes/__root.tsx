@@ -58,7 +58,7 @@ function RootDocument({ children }: PropsWithChildren) {
       <head>
         <HeadContent />
       </head>
-      <body className="font-sans antialiased">
+      <body>
         <ScriptOnce>{SYSTEM_THEME_SCRIPT}</ScriptOnce>
         {children}
         <TanStackDevtools
