@@ -184,6 +184,14 @@ Fonts are declared in `src/platforms/fonts.css`, and each spec lists its stack. 
 
 Do not bundle gg sans or Chirp. They have no open license.
 
+The studio uses Intern, declared in `src/styles.css`. `Intern-Latin.woff2` is a subset with every weight, and browsers download the full `Intern-Variable.woff2` only for characters outside it. After you change the full file, or need another OpenType feature, run this from the root (fontTools with `brotli`) and keep `--unicodes` equal to `unicode-range`:
+
+```bash
+pyftsubset src/fonts/Intern-Variable.woff2 --unicodes='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2212' --layout-features+=tnum --name-IDs='*' --flavor=woff2 --output-file=src/fonts/Intern-Latin.woff2
+```
+
+Do not preload it. A preload delayed the largest paint on slow phones.
+
 Colors were read on 2026-12-23 from each site's own tokens, stylesheets or rendered elements, in light and dark. Discord dark is its default "Dark" theme, and X dark is "Lights out". Do not adjust them for contrast. The X layout was checked in Dim. Keep the Lights out palette for dark previews. Open conversations, selected inbox rows, the light Instagram mention color and TikTok message bubbles still need a live check.
 
 ## Upload limits
