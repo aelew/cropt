@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ChevronRightIcon } from 'lucide-react';
-import type { CSSProperties } from 'react';
 
 import { Avatar } from '@/components/avatar';
 import { PlatformLogo } from '@/components/platform-logo';
@@ -13,10 +12,10 @@ import { MockSurface } from '@/platforms/mock';
 import { SchemeToggle } from '@/platforms/scheme-toggle';
 import { SizeGuide } from '@/platforms/size-guide';
 import {
+  bereal,
   discord,
   instagram,
   linkedin,
-  platforms,
   tiktok,
   x,
   youtube
@@ -34,6 +33,8 @@ export const Route = createFileRoute('/_studio/')({
   component: Home
 });
 
+const platforms = [instagram, linkedin, x, bereal, youtube, discord, tiktok];
+
 function Home() {
   return (
     <div className="@container">
@@ -42,11 +43,7 @@ function Home() {
         <h2 className="headline-sm text-lg text-balance">Platform previews</h2>
         <SchemeToggle />
       </div>
-      {/* fill by column so the post mockups and card headings line up in pairs */}
-      <div
-        className="grid gap-x-6 gap-y-6 md:gap-y-8 @2xl:grid-flow-col @2xl:grid-cols-2 @2xl:grid-rows-[repeat(var(--rows),auto)]"
-        style={{ '--rows': Math.ceil(platforms.length / 2) } as CSSProperties}
-      >
+      <div className="grid items-start gap-6 md:gap-y-8 @2xl:grid-cols-2">
         {platforms.map((spec) => (
           <PlatformCard key={spec.id} spec={spec} />
         ))}
