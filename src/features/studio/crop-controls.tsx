@@ -121,7 +121,8 @@ function announceTurn(value: CropValue, { previous, reason }: CommitDetails) {
   }
 
   if (value.mirrored !== previous.mirrored) {
-    return value.quarterTurns === previous.quarterTurns
+    // Zriz stores a flip as mirror plus turns, so the direction depends on both
+    return (value.quarterTurns + previous.quarterTurns) % 4 === 0
       ? 'Flipped horizontally'
       : 'Flipped vertically';
   }
