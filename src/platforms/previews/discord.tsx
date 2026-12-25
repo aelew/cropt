@@ -382,7 +382,7 @@ function Voice() {
           <span className="rounded-full shadow-[0_0_0_2px_var(--mock-page),0_0_0_4px_var(--mock-online)]">
             <Avatar size={voice.size} />
           </span>
-          <span className="pl-0.5">
+          <span className="truncate pl-0.5">
             <Nickname />
           </span>
         </span>
