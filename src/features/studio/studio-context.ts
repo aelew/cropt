@@ -10,7 +10,7 @@ export interface StudioContextValue {
   isDraggingFile: boolean;
   error: string | null;
   openPhoto: (file: File) => void;
-  reportError: (message: string) => void;
+  openSamplePhoto: () => void;
   // null means the previews follow the site theme
   previewScheme: PreviewScheme | null;
   setPreviewScheme: (scheme: PreviewScheme) => void;

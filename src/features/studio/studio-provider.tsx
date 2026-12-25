@@ -7,7 +7,8 @@ import type { PropsWithChildren, RefObject } from 'react';
 import { platforms } from '@/platforms/specs';
 import type { PreviewScheme } from '@/platforms/types';
 import { CropPainter } from './crop-painter';
-import { NOT_AN_IMAGE, photoErrorMessage } from './photo-errors';
+import { NOT_AN_IMAGE, photoErrorMessage, SAMPLE_FAILED } from './photo-errors';
+import { SAMPLE_PHOTO } from './sample-photo';
 import { StudioContext } from './studio-context';
 import type { StudioContextValue } from './studio-context';
 import { usePhotoIntake } from './use-photo-intake';
@@ -21,7 +22,7 @@ export function StudioProvider({ children }: PropsWithChildren) {
   const cropperRef = useRef<CropperApi>(null);
   const [painter] = useState(() => new CropPainter());
 
-  const [photo, setPhoto] = useState<File | null>(null);
+  const [photo, setPhoto] = useState<File | string | null>(null);
   const [hasPhoto, setHasPhoto] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -32,18 +33,27 @@ export function StudioProvider({ children }: PropsWithChildren) {
     platforms[0].id
   );
 
-  const openPhoto = useCallback((file: File) => {
-    // let Zriz check files without a MIME type because some systems omit it for HEIC
-    if (file.type && !file.type.startsWith('image/')) {
-      setError(NOT_AN_IMAGE);
-
-      return;
-    }
-
+  const load = useCallback((source: File | string) => {
     setError(null);
     setIsLoading(true);
-    setPhoto(file);
+    setPhoto(source);
   }, []);
+
+  const openPhoto = useCallback(
+    (file: File) => {
+      // let Zriz check files without a MIME type because some systems omit it for HEIC
+      if (file.type && !file.type.startsWith('image/')) {
+        setError(NOT_AN_IMAGE);
+
+        return;
+      }
+
+      load(file);
+    },
+    [load]
+  );
+
+  const openSamplePhoto = useCallback(() => load(SAMPLE_PHOTO), [load]);
 
   const isDraggingFile = usePhotoIntake(openPhoto);
 
@@ -55,7 +65,7 @@ export function StudioProvider({ children }: PropsWithChildren) {
       isDraggingFile,
       error,
       openPhoto,
-      reportError: setError,
+      openSamplePhoto,
       previewScheme,
       setPreviewScheme,
       exportPlatformId,
@@ -68,6 +78,7 @@ export function StudioProvider({ children }: PropsWithChildren) {
       isDraggingFile,
       error,
       openPhoto,
+      openSamplePhoto,
       previewScheme,
       exportPlatformId
     ]
@@ -93,7 +104,15 @@ export function StudioProvider({ children }: PropsWithChildren) {
         setIsLoading(false);
       }}
       onError={({ code }) => {
-        setError(photoErrorMessage(code));
+        if (photo === SAMPLE_PHOTO) {
+          setError(SAMPLE_FAILED);
+
+          // Zriz loads a URL only when it changes, so clear it for the next try
+          setPhoto(null);
+        } else {
+          setError(photoErrorMessage(code));
+        }
+
         setIsLoading(false);
       }}
     >

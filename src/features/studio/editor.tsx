@@ -31,13 +31,12 @@ import { CropControls } from './crop-controls';
 import { ErrorAlert } from './error-alert';
 import { ExportButton, ExportError, ExportPanel } from './export-panel';
 import { PhotoPicker } from './photo-picker';
+import { SAMPLE_PHOTO } from './sample-photo';
 import { useStudio } from './studio-context';
 import { UploadGuide } from './upload-guide';
 import { usePlatformExport } from './use-platform-export';
 import type { PlatformExport } from './use-platform-export';
 import { WithTooltip } from './with-tooltip';
-
-const SAMPLE_PHOTO = '/sample-portrait.jpg';
 
 export function Editor() {
   const isMobile = useMediaQuery(PHONE_QUERY, {});
@@ -230,25 +229,7 @@ function DockBar({ platformExport, isOpen }: DockBarProps) {
 }
 
 function EmptyMat() {
-  const { openPhoto, reportError, isLoading } = useStudio();
-
-  async function openSample() {
-    try {
-      const response = await fetch(SAMPLE_PHOTO);
-
-      if (!response.ok) {
-        throw new Error(`Sample photo returned ${response.status}`);
-      }
-
-      const blob = await response.blob();
-
-      openPhoto(new File([blob], 'sample.jpg', { type: blob.type }));
-    } catch {
-      reportError(
-        'The sample photo did not download. Check your connection, or choose your own photo.'
-      );
-    }
-  }
+  const { openSamplePhoto, isLoading } = useStudio();
 
   return (
     <div className="absolute inset-0 grid place-items-center">
@@ -273,7 +254,7 @@ function EmptyMat() {
         <Button
           variant="link"
           disabled={isLoading}
-          onClick={() => void openSample()}
+          onClick={openSamplePhoto}
           className="text-mat-foreground h-11 text-[13px] font-normal"
         >
           <img
