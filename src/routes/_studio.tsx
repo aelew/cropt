@@ -30,7 +30,7 @@ function StudioLayout() {
           ) : (
             <PageIntro
               title="Profile picture preview"
-              text="Preview your crop at actual size and export a photo for each platform."
+              text="See how your photo looks on social media before you upload it."
             />
           )}
           <div aria-hidden className="studio-ruler mb-6 md:mb-8" />
