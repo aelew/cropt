@@ -33,6 +33,11 @@ export default defineConfig(({ mode }) => {
       }),
       tailwindcss(),
       tanstackStart({
+        router: {
+          // failed route chunk makes the router reload the page, which loses photo and crop
+          codeSplittingOptions: { defaultBehavior: [] }
+        },
+
         prerender: {
           enabled: true,
           filter: (page) => page.path !== '/preview/x',
