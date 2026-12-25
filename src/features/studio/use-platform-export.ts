@@ -23,6 +23,8 @@ export function usePlatformExport() {
     platforms[0];
 
   const { mutate, reset, isPending, isError, isSuccess } = useMutation({
+    // exports run in the browser, so they must not wait for a connection
+    networkMode: 'always',
     mutationFn: async () => {
       if (cropper) {
         await downloadForPlatform(cropper, platform);
