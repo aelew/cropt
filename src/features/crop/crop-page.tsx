@@ -28,7 +28,7 @@ export function CropPage() {
   const shape = useMatches({
     select: (matches) => shapeAt(matches.at(-1)?.pathname ?? '/') ?? 'circle'
   });
-  const [radius, setRadius] = useState(20);
+  const [radius, setRadius] = useState(8);
   const rounding = cornerRadius(shape, radius);
 
   return (
