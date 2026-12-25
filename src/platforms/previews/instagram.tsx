@@ -86,7 +86,7 @@ function Profile() {
               <span className="border-mock-line mx-auto block w-fit rounded-full border-2 p-0.5 @xl:border-[3px] @xl:p-1">
                 <Picture
                   variant={variant}
-                  className="size-14 w-auto! rounded-full @xl:size-18"
+                  className="size-14 rounded-full @xl:size-18"
                 />
               </span>
               <span className="mt-1 block text-xs/4 @xl:mt-2 @xl:font-semibold">
@@ -142,7 +142,7 @@ function Stats({ className }: BlockProps) {
 
 function Bio({ className }: BlockProps) {
   return (
-    <div className={cn('text-sm/4.5', className)}>
+    <div className={className}>
       <p>
         sf • founder <span className="text-mock-link">@slopnet</span>
       </p>

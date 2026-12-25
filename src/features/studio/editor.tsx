@@ -262,7 +262,7 @@ function EmptyMat() {
             alt=""
             draggable={false}
             className="size-5 rounded-full object-cover object-left"
-          />{' '}
+          />
           Try a sample photo
         </Button>
       </div>

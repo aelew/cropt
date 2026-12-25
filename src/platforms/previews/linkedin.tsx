@@ -51,7 +51,7 @@ function Profile() {
               </p>
             </div>
             <p className="mt-1 flex w-1/3 shrink-0 items-center gap-2 text-sm/[17.5px] font-semibold @max-xl:hidden">
-              <Picture variant={4} className="size-8 w-8!" />
+              <Picture variant={4} className="size-8" />
               Slopnet
             </p>
           </div>
@@ -99,7 +99,7 @@ function Post({ picture }: PostProps) {
             <Meta>· 1st</Meta>
           </p>
           <Meta className="block truncate leading-3.75">{HEADLINE}</Meta>
-          <Meta className="flex items-center gap-1 leading-4">
+          <Meta className="flex items-center gap-1">
             2h · <EarthIcon size={16} />
           </Meta>
         </div>
@@ -150,7 +150,7 @@ function Feed() {
           <p className="mt-0.5 text-xs/3.75">{HEADLINE}</p>
           <Meta className="mt-0.5 block leading-3.75">San Francisco, CA</Meta>
           <p className="mt-2 flex items-center gap-2 text-xs/3.75 font-semibold">
-            <Picture variant={4} className="size-6 w-6!" />
+            <Picture variant={4} className="size-6" />
             Slopnet
           </p>
         </div>

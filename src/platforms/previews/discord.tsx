@@ -44,7 +44,7 @@ function Presence({ size, children }: PresenceProps) {
   const radius = badge / 2 + (isProfile ? 6 : 3);
 
   return (
-    <span className="relative block w-fit shrink-0">
+    <span className="relative block shrink-0">
       <span
         className="block"
         style={{
@@ -126,7 +126,7 @@ function ProfileCard({ isFull, children }: ProfileCardProps) {
         <div className={isFull ? 'px-8 pb-8' : 'px-4 pb-4'}>
           <div
             className={cn(
-              'bg-mock-raised ring-mock-raised relative w-fit rounded-full ring-6',
+              'bg-mock-raised ring-mock-raised w-fit rounded-full ring-6',
               isFull ? '-mt-15' : '-mt-11'
             )}
           >

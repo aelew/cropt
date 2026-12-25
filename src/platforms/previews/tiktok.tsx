@@ -94,7 +94,7 @@ interface StatProps {
 function Stat({ count, children }: StatProps) {
   return (
     <span>
-      <b className="mr-0.5 font-bold">{count}</b> {children}
+      <b className="mr-0.5">{count}</b> {children}
     </span>
   );
 }
@@ -149,7 +149,7 @@ function Video() {
     <div className="p-4 @max-xs:p-2">
       <div className="relative mx-auto max-w-[720px] overflow-hidden rounded-[12px] bg-black text-white">
         <Picture className="h-[min(135cqw,560px)]" variant={2} />
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent px-5 pt-36 pr-16 pb-20 @max-xs:pl-3">
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 px-5 pt-36 pr-16 pb-20 @max-xs:pl-3">
           <div className="flex items-center gap-2 font-medium">
             <Avatar size={avatars.video.size} />
             <span className="truncate text-[17px]/5.5">
@@ -334,7 +334,7 @@ function Thread({ name, text, time }: ThreadProps) {
     <div className="min-w-0 flex-1">
       <Name className="block truncate text-base/5.5">{name}</Name>
       <p className="text-mock-dim flex gap-2 text-sm/5">
-        <span className="min-w-0 truncate">{text}</span>
+        <span className="truncate">{text}</span>
         <span className="shrink-0">{time}</span>
       </p>
     </div>

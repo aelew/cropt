@@ -71,7 +71,7 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
         <h2 className="headline text-xl md:text-2xl">
           {spec.name} profile picture sizes
         </h2>
-        <p className="text-muted-foreground mt-2 mb-4 max-w-[62ch] text-pretty">
+        <p className="text-muted-foreground mt-2 mb-4">
           Actual size on desktop
         </p>
         <SizeStrip spec={spec} />

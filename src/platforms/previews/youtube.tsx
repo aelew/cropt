@@ -39,7 +39,7 @@ function SubscribeButton({ className }: SubscribeButtonProps) {
   return (
     <span
       className={cn(
-        'bg-mock-ink text-mock-surface flex h-10 w-fit shrink-0 items-center rounded-full px-4 text-sm font-medium',
+        'bg-mock-ink text-mock-surface flex h-10 w-fit items-center rounded-full px-4 text-sm font-medium',
         className
       )}
     >
@@ -75,7 +75,7 @@ function Channel() {
             </span>
           </p>
         </div>
-        <div className="col-span-full @xl:col-start-2 @xl:col-end-3">
+        <div className="col-span-full @xl:col-start-2">
           <p className="text-mock-dim mt-3">
             building slopnet in sf{' '}
             <span className="text-mock-ink font-medium">...more</span>
@@ -155,7 +155,7 @@ function VideoCard({
             <span className="ml-1.5">{age}</span>
           </p>
         </div>
-        <EllipsisVerticalIcon size={24} className="shrink-0" />
+        <EllipsisVerticalIcon size={24} />
       </div>
     </div>
   );
@@ -357,11 +357,11 @@ function LiveChat() {
 
   return (
     <div className="px-4 py-6 @xl:py-10">
-      <div className="border-mock-line mx-auto max-w-[400px] overflow-hidden rounded-xl border text-[13px]/4">
+      <div className="border-mock-line mx-auto max-w-[400px] rounded-xl border text-[13px]/4">
         <p className="border-mock-line flex items-center gap-1.5 border-b px-4 py-3.5 text-base font-medium">
           Top chat <ChevronDownIcon size={18} />
         </p>
-        <div className="flex flex-col py-2">
+        <div className="py-2">
           {chat.map(({ name, tone, text }) => (
             <ChatLine
               key={name}

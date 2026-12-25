@@ -158,7 +158,7 @@ function Post({
       </div>
       <div className="min-w-0 flex-1 pb-3">
         <div className="mb-1 flex gap-1">
-          <p className="min-w-0 truncate">
+          <p className="truncate">
             <Name className="font-bold">{name}</Name>{' '}
             <span className="text-mock-dim">
               {handle} · {time}
@@ -346,7 +346,7 @@ function Messages() {
           </span>
         </div>
         <div className="mt-auto flex flex-col gap-1.5">
-          <p className="bg-mock-accent ml-auto w-fit rounded-3xl rounded-br-sm px-4 py-3 text-white">
+          <p className="bg-mock-accent ml-auto rounded-3xl rounded-br-sm px-4 py-3 text-white">
             can you send the deck?
           </p>
           <p className="bg-mock-bubble w-fit rounded-3xl rounded-bl-sm px-4 py-3">
