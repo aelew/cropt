@@ -7,7 +7,6 @@ const LAYER_SIZES = [512, 256, 128, 64];
 export class CropPainter {
   readonly #avatars = new Set<HTMLCanvasElement>();
   #layers: Array<HTMLCanvasElement> = [];
-  #hasCrop = false;
 
   attach(avatar: HTMLCanvasElement) {
     this.#avatars.add(avatar);
@@ -54,15 +53,13 @@ export class CropPainter {
       previous = layer;
     }
 
-    this.#hasCrop = true;
-
     for (const avatar of this.#avatars) {
       this.#copyTo(avatar);
     }
   }
 
   #copyTo(avatar: HTMLCanvasElement) {
-    if (!this.#hasCrop) {
+    if (this.#layers.length === 0) {
       return;
     }
 
@@ -92,7 +89,6 @@ function prepare(canvas: HTMLCanvasElement) {
 
   context.resetTransform();
   context.clearRect(0, 0, canvas.width, canvas.height);
-  context.imageSmoothingEnabled = true;
   context.imageSmoothingQuality = 'high';
 
   return context;
