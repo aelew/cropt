@@ -279,6 +279,7 @@ function EmptyMat() {
           <img
             src={SAMPLE_PHOTO}
             alt=""
+            draggable={false}
             className="size-5 rounded-full object-cover object-left"
           />{' '}
           Try a sample photo

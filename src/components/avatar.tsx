@@ -46,9 +46,11 @@ export function Avatar({ size, shape = 'circle' }: AvatarProps) {
           className="block size-full bg-(--avatar-backing)"
         />
       ) : (
+        // the browser offers dragged images as files, so a drop would open them
         <img
           src="/sample-avatar.svg"
           alt=""
+          draggable={false}
           width={size}
           height={size}
           className="block size-full"
