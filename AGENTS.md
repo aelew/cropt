@@ -62,6 +62,10 @@ await new Promise((resolve, reject) => {
 });
 ```
 
+## Writing style
+
+Use the Oxford comma before the final “and” or “or” in lists of three or more items.
+
 ## Code style
 
 - **Code comments**: use the `code-comments` skill whenever writing, refactoring, or reviewing code. Add a comment only for a reason or constraint the code cannot convey. Keep comments to one or two lines. Start with lowercase, preserve the case of acronyms and names, and omit the final period.
