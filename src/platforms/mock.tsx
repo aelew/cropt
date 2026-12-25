@@ -7,10 +7,16 @@ import type { PlatformColors, PlatformSpec } from './types';
 
 interface MockSurfaceProps extends PropsWithChildren {
   spec: PlatformSpec;
+  excludeFromSnippet?: boolean;
   className?: string;
 }
 
-export function MockSurface({ spec, className, children }: MockSurfaceProps) {
+export function MockSurface({
+  spec,
+  className,
+  children,
+  excludeFromSnippet
+}: MockSurfaceProps) {
   const { previewScheme } = useStudio();
   const { light, dark } = spec.colors;
 
@@ -20,6 +26,7 @@ export function MockSurface({ spec, className, children }: MockSurfaceProps) {
 
   return (
     <div
+      data-nosnippet={excludeFromSnippet ? '' : undefined}
       data-mock-scheme={previewScheme ?? 'system'}
       className={cn('text-mock-ink bg-mock-surface @container', className)}
       style={

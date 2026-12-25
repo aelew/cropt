@@ -4,11 +4,13 @@ import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { NamesEditableContext } from './identity-context';
 import { MockSurface } from './mock';
 import { SchemeToggle } from './scheme-toggle';
+import { CropGuide } from './size-guide';
 import { SizeStrip } from './size-strip';
-import type { PlatformSpec, PreviewView } from './types';
+import type { Platform } from './specs';
+import type { PreviewView } from './types';
 
 interface PlatformPageProps {
-  spec: PlatformSpec;
+  spec: Platform;
   views: Array<PreviewView>;
 }
 
@@ -56,6 +58,7 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
             className="focus-visible:ring-ring rounded-xl focus-visible:ring-2 data-ending-style:hidden"
           >
             <MockSurface
+              excludeFromSnippet
               spec={spec}
               className="bg-mock-page overflow-hidden rounded-xl border"
             >
@@ -72,10 +75,11 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
           {spec.name} profile picture sizes
         </h2>
         <p className="text-muted-foreground mt-2 mb-4">
-          {spec.sizeNote ?? 'Actual size on desktop'}
+          {'sizeNote' in spec ? spec.sizeNote : 'Actual size on desktop'}
         </p>
         <SizeStrip spec={spec} />
       </section>
+      <CropGuide spec={spec} />
     </div>
   );
 }

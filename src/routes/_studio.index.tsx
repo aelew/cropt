@@ -11,6 +11,7 @@ import { DimensionLine } from '@/platforms/dimension-line';
 import { glances } from '@/platforms/glances';
 import { MockSurface } from '@/platforms/mock';
 import { SchemeToggle } from '@/platforms/scheme-toggle';
+import { SizeGuide } from '@/platforms/size-guide';
 import {
   discord,
   instagram,
@@ -50,6 +51,7 @@ function Home() {
           <PlatformCard key={spec.id} spec={spec} />
         ))}
       </div>
+      <SizeGuide />
     </div>
   );
 }
@@ -81,6 +83,7 @@ function PlatformCard({ spec }: PlatformCardProps) {
         </span>
       </div>
       <MockSurface
+        excludeFromSnippet
         spec={spec}
         className="group-hover:border-foreground/40 group-focus-visible:border-ring overflow-hidden rounded-xl border transition-colors"
       >
