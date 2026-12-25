@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { CropperContext } from '@zriz/react';
-import { use, useEffect } from 'react';
+import { use, useEffect, useEffectEvent } from 'react';
 
 import { platforms } from '@/platforms/specs';
 import type { PlatformSpec } from '@/platforms/types';
@@ -14,7 +14,7 @@ export type PlatformExport = ReturnType<typeof usePlatformExport>;
 
 export function usePlatformExport() {
   const cropper = use(CropperContext);
-  const { exportPlatformId } = useStudio();
+  const { exportPlatformId, isLoading } = useStudio();
   const routePlatform = useRoutePlatform();
 
   const platform: PlatformSpec =
@@ -39,6 +39,17 @@ export function usePlatformExport() {
 
     return () => clearTimeout(timer);
   }, [isSuccess, reset]);
+
+  const clearError = useEffectEvent(() => {
+    if (isError) {
+      reset();
+    }
+  });
+
+  // an old error says nothing about a new photo or platform
+  useEffect(() => {
+    clearError();
+  }, [isLoading, platform.id]);
 
   return {
     platform,
