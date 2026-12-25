@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 
 import { useStudio } from '@/features/studio/studio-context';
+import { usePixelRatio } from '@/lib/media';
 
 export type AvatarShape = 'circle' | 'rounded-square';
 
@@ -12,6 +13,7 @@ interface AvatarProps {
 export function Avatar({ size, shape = 'circle' }: AvatarProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { painter, hasPhoto } = useStudio();
+  const pixelRatio = usePixelRatio();
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
@@ -20,13 +22,13 @@ export function Avatar({ size, shape = 'circle' }: AvatarProps) {
       return;
     }
 
-    const pixels = Math.round(size * window.devicePixelRatio);
+    const pixels = Math.round(size * pixelRatio);
 
     canvas.width = pixels;
     canvas.height = pixels;
 
     return painter.attach(canvas);
-  }, [painter, hasPhoto, size]);
+  }, [painter, hasPhoto, size, pixelRatio]);
 
   return (
     <span
