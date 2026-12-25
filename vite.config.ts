@@ -5,6 +5,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 
+import { shapes } from './src/features/crop/shapes';
 import { platforms } from './src/platforms/specs';
 
 export default defineConfig(({ mode }) => {
@@ -45,7 +46,12 @@ export default defineConfig(({ mode }) => {
         name: 'cropt-sitemap',
         applyToEnvironment: (environment) => environment.name === 'client',
         generateBundle() {
-          const paths = ['/', ...platforms.map((platform) => platform.path)];
+          const paths = [
+            '/',
+            ...platforms.map((platform) => platform.path),
+            '/crop',
+            ...shapes.map((shape) => shape.path)
+          ];
           const entries = paths.map(
             (path) => `  <url><loc>${siteUrl}${path}</loc></url>`
           );

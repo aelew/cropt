@@ -1,16 +1,17 @@
 # ✂️&nbsp;&nbsp;cropt
 
-See how your profile picture looks on social media before you upload it.\
-Check it out at https://cropt.aelew.com!
+See how your profile picture looks on different social media platforms before you upload it.\
+Try the [profile picture previews](https://cropt.aelew.com/) or [crop an image](https://cropt.aelew.com/crop) to a custom shape!
 
-**Supported platforms:**\
-[Instagram](https://cropt.aelew.com/instagram) · [Discord](https://cropt.aelew.com/discord) · [X (Twitter)](https://cropt.aelew.com/twitter) · [LinkedIn](https://cropt.aelew.com/linkedin) · [TikTok](https://cropt.aelew.com/tiktok) · [YouTube](https://cropt.aelew.com/youtube) · [BeReal](https://cropt.aelew.com/bereal)
+**Supported preview platforms:**\
+[Instagram](https://cropt.aelew.com/preview/instagram) · [Discord](https://cropt.aelew.com/preview/discord) · [X (Twitter)](https://cropt.aelew.com/preview/twitter) · [LinkedIn](https://cropt.aelew.com/preview/linkedin) · [TikTok](https://cropt.aelew.com/preview/tiktok) · [YouTube](https://cropt.aelew.com/preview/youtube) · [BeReal](https://cropt.aelew.com/preview/bereal)
 
 ## Features
 
 - **Realistic previews**: See your photo at the sizes each site uses, in light or dark mode
 - **One crop for every platform**: Edit your photo once and every preview updates with it
 - **Ready-to-upload files**: Export an image sized for each platform
+- **Standalone cropper**: Crop and export in different shapes
 - **Private by design**: Your photo never leaves your browser
 
 ## Development
