@@ -41,7 +41,10 @@ export function Avatar({ size, shape = 'circle' }: AvatarProps) {
       }}
     >
       {hasPhoto ? (
-        <canvas ref={canvasRef} className="block size-full" />
+        <canvas
+          ref={canvasRef}
+          className="block size-full bg-(--avatar-backing)"
+        />
       ) : (
         <img
           src="/sample-avatar.svg"

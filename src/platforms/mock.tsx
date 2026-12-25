@@ -2,6 +2,7 @@ import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 
 import { useStudio } from '@/features/studio/studio-context';
 import { cn } from '@/lib/utils';
+import { avatarBacking } from './avatar-backing';
 import type { PlatformColors, PlatformSpec } from './types';
 
 interface MockSurfaceProps extends PropsWithChildren {
@@ -23,6 +24,7 @@ export function MockSurface({ spec, className, children }: MockSurfaceProps) {
       className={cn('text-mock-ink bg-mock-surface @container', className)}
       style={
         {
+          ...avatarBacking(spec),
           '--mock-page': pick(({ page }) => page),
           '--mock-surface': pick(({ surface }) => surface),
           '--mock-ink': pick(({ ink }) => ink),

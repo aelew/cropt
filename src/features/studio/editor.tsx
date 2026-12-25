@@ -25,6 +25,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { PHONE_QUERY } from '@/lib/media';
 import { cn } from '@/lib/utils';
+import { avatarBacking } from '@/platforms/avatar-backing';
 import { useRoutePlatform } from '@/platforms/use-route-platform';
 import { CropControls } from './crop-controls';
 import { ErrorAlert } from './error-alert';
@@ -208,7 +209,10 @@ function DockBar({ platformExport, isOpen }: DockBarProps) {
         </div>
       )}
       <div className="flex items-center gap-3">
-        <div className="max-[359px]:hidden">
+        <div
+          className="max-[359px]:hidden"
+          style={avatarBacking(platformExport.platform)}
+        >
           <Avatar size={44} />
         </div>
         <Toggle render={<Button variant="outline" className="h-11 px-3" />}>

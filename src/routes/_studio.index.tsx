@@ -6,6 +6,7 @@ import { Avatar } from '@/components/avatar';
 import { PlatformLogo } from '@/components/platform-logo';
 import { pageHead } from '@/lib/meta';
 import { cn } from '@/lib/utils';
+import { avatarBacking } from '@/platforms/avatar-backing';
 import { DimensionLine } from '@/platforms/dimension-line';
 import { glances } from '@/platforms/glances';
 import { MockSurface } from '@/platforms/mock';
@@ -120,6 +121,7 @@ function SizeComparison() {
         <li
           key={platform.id}
           className={cn('flex flex-col items-center text-center', visibility)}
+          style={avatarBacking(platform)}
         >
           <Avatar size={avatar.size} />
           <DimensionLine
