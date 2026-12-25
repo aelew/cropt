@@ -2,7 +2,7 @@ import { useMediaQuery } from '@base-ui/react/unstable-use-media-query';
 import { useRouter } from '@tanstack/react-router';
 import * as Cropper from '@zriz/react/cropper';
 import { cn } from 'cn';
-import { ChevronDownIcon, CropIcon } from 'lucide-react';
+import { ChevronDownIcon, CropIcon, PencilIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { Avatar } from '@/components/avatar';
@@ -30,23 +30,40 @@ import { usePlatformExport } from './use-platform-export';
 import type { PlatformExport } from './use-platform-export';
 
 export function Editor() {
+  const routePlatform = useRoutePlatform();
   const isMobile = useMediaQuery(PHONE_QUERY, {});
   const { hasPhoto, isLoading } = useStudio();
 
   // photo picked in Cropper is already present when this mounts
   const [startsClosed] = useState(hasPhoto || isLoading);
 
-  if (hasPhoto && isMobile) {
-    return <MobileEditor defaultOpen={!startsClosed} />;
-  }
-
   return (
-    <section
-      aria-label="Photo editor"
-      className="bg-card overflow-hidden rounded-2xl border shadow-sm max-md:mb-8"
-    >
-      <EditorPanel />
-    </section>
+    <>
+      {hasPhoto && isMobile ? (
+        <MobileEditor defaultOpen={!startsClosed} />
+      ) : (
+        <section
+          aria-label="Photo editor"
+          className="bg-card overflow-hidden rounded-2xl border shadow-sm max-md:last:mb-8"
+        >
+          <EditorPanel />
+        </section>
+      )}
+      {routePlatform && (
+        <p className="mt-3 flex items-center justify-center gap-1.5 rounded-lg border border-purple-500/10 bg-[#f6efff] px-3 py-2 text-xs text-[#8050ad] max-md:mb-8 dark:border-purple-400/20 dark:bg-[#1e1629] dark:text-[#b386df]">
+          <PencilIcon
+            className="size-3.5 shrink-0"
+            strokeWidth={1.5}
+            aria-hidden
+          />
+          <span>
+            <span className="pointer-coarse:hidden">Click</span>
+            <span className="hidden pointer-coarse:inline">Tap</span> text in
+            the preview to edit it.
+          </span>
+        </p>
+      )}
+    </>
   );
 }
 

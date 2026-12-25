@@ -1,7 +1,6 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 
 import { Tabs, TabsContent } from '@/components/ui/tabs';
-import { NamesEditableContext } from './identity-context';
 import { MockSurface } from './mock';
 import { SchemeToggle } from './scheme-toggle';
 import { CropGuide } from './size-guide';
@@ -58,13 +57,12 @@ export function PlatformPage({ spec, views }: PlatformPageProps) {
             className="focus-visible:ring-ring rounded-xl focus-visible:ring-2 data-ending-style:hidden"
           >
             <MockSurface
+              editable
               excludeFromSnippet
               spec={spec}
               className="bg-mock-page overflow-hidden rounded-xl border"
             >
-              <NamesEditableContext value>
-                <Component />
-              </NamesEditableContext>
+              <Component />
             </MockSurface>
           </TabsContent>
         ))}

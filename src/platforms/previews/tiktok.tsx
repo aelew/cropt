@@ -17,7 +17,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { DisplayName, Username } from '../identity';
+import { DisplayName, PreviewText, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { tiktok } from '../specs';
 import type { PreviewView } from '../types';
@@ -60,7 +60,9 @@ function Profile() {
             <RoundButton Icon={ForwardIcon} className="@max-[580px]:hidden" />
             <RoundButton Icon={EllipsisIcon} className="@max-[680px]:hidden" />
           </div>
-          <p className="mt-3.5">day 83 of building in sf</p>
+          <p className="mt-3.5">
+            <PreviewText label="Bio">day 83 of building in sf</PreviewText>
+          </p>
         </div>
       </div>
       <div className="border-mock-line text-mock-dim mt-5 flex border-b text-base/6 font-semibold @max-[688px]:justify-around @xl:text-lg/6">
@@ -81,7 +83,10 @@ function Profile() {
           >
             <Picture variant={index + 1} className="aspect-[3/4]" />
             <span className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-linear-to-t from-black/55 px-2.5 pt-6 pb-2 text-sm font-semibold text-white">
-              <PlayIcon size={15} /> {plays}
+              <PlayIcon size={15} />{' '}
+              <PreviewText label="Plays" field={`plays-${index}`}>
+                {plays}
+              </PreviewText>
             </span>
           </div>
         ))}
@@ -92,13 +97,16 @@ function Profile() {
 
 interface StatProps {
   count: string;
-  children: ReactNode;
+  children: string;
 }
 
 function Stat({ count, children }: StatProps) {
   return (
     <span>
-      <b className="mr-0.5">{count}</b> {children}
+      <b className="mr-0.5">
+        <PreviewText label={children}>{count}</PreviewText>
+      </b>{' '}
+      {children}
     </span>
   );
 }
@@ -142,10 +150,10 @@ function Tab({ Icon, isActive, children }: TabProps) {
 }
 
 const actions = [
-  { Icon: HeartIcon, count: '1.2K' },
-  { Icon: MessageCircleMoreIcon, count: '38' },
-  { Icon: BookmarkIcon, count: '96' },
-  { Icon: ForwardIcon, count: '17' }
+  { Icon: HeartIcon, label: 'Video likes', count: '1.2K' },
+  { Icon: MessageCircleMoreIcon, label: 'Comments', count: '38' },
+  { Icon: BookmarkIcon, label: 'Saves', count: '96' },
+  { Icon: ForwardIcon, label: 'Shares', count: '17' }
 ];
 
 function Video() {
@@ -164,18 +172,20 @@ function Video() {
             </span>
           </div>
           <p className="mt-3 text-sm/4.5 tracking-[0.094px]">
-            POV your seed round hit and you’re still splitting a 2 bed with 5
-            guys
+            <PreviewText label="Caption">
+              POV your seed round hit and you’re still splitting a 2 bed with 5
+              guys
+            </PreviewText>
           </p>
         </div>
         <div className="absolute right-6 bottom-18 flex flex-col items-center gap-2.5">
-          {actions.map(({ Icon, count }) => (
+          {actions.map(({ Icon, count, label }) => (
             <span
               key={count}
               className="flex flex-col items-center gap-1.5 text-xs/4 font-bold text-white/75"
             >
               <Icon size={20} fill="currentColor" className="text-white" />
-              {count}
+              <PreviewText label={label}>{count}</PreviewText>
             </span>
           ))}
         </div>
@@ -196,7 +206,9 @@ function Comments() {
           <span className="text-mock-strong">Comments</span>
           <span>Related</span>
         </div>
-        <p className="text-center text-sm/5.25 font-medium">38 comments</p>
+        <p className="text-center text-sm/5.25 font-medium">
+          <PreviewText label="Comments">38</PreviewText> comments
+        </p>
         <div className="flex flex-col gap-6">
           <Comment name="wanda.walks" tone={1} time="4h" likes="52">
             is that a bunk bed in the kitchen
@@ -215,13 +227,13 @@ function VisitorThread() {
   return (
     <div className="flex flex-col gap-4">
       <Comment time="3h" likes="118">
-        $2400 each
+        <PreviewText label="Comment">$2400 each</PreviewText>
       </Comment>
       <Comment name="wanda.walks" tone={1} time="3h" likes="9" isReply>
         for the top bunk??
       </Comment>
       <Comment time="2h" likes="4" isReply>
-        bottom is 2800
+        <PreviewText label="Reply">bottom is 2800</PreviewText>
       </Comment>
     </div>
   );
@@ -244,10 +256,10 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1">
         <p className="text-mock-strong text-[13px]/5.25 font-medium tracking-[0.126px]">
-          {name ?? <Username />}
+          {name ? <PreviewText label="Name">{name}</PreviewText> : <Username />}
         </p>
         <p className="text-mock-strong mt-1.5 text-[15px]/[22.5px] font-[478]">
-          {children}
+          <PreviewText label="Comment">{children}</PreviewText>
         </p>
         <p className="text-mock-dim mt-1.5 flex items-center gap-3 text-sm/5.25">
           <span className="text-[13px] opacity-[0.667]">{time}</span>
@@ -255,7 +267,10 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
             Reply
           </span>
           <span className="ml-auto flex items-center gap-1">
-            <HeartIcon size={20} className={dimIcon} /> {likes}
+            <HeartIcon size={20} className={dimIcon} />{' '}
+            <PreviewText label="Comment likes" field={`${name}-${time}`}>
+              {likes}
+            </PreviewText>
           </span>
         </p>
       </div>
@@ -280,7 +295,9 @@ function Messages() {
           <Avatar size={inbox.size} />
           <Thread
             name={<DisplayName />}
-            text="found our hacker house"
+            text={
+              <PreviewText label="Message">found our hacker house</PreviewText>
+            }
             time="9:41"
           />
         </div>
@@ -312,12 +329,12 @@ function Messages() {
           <div className="flex items-start gap-3">
             <Avatar size={message.size} />
             <p className="bg-mock-fill rounded-xl rounded-tl-xs px-3 py-2">
-              found our hacker house
+              <PreviewText label="Message">found our hacker house</PreviewText>
             </p>
           </div>
           <div className="flex items-start justify-end gap-3">
             <p className="bg-mock-accent rounded-xl rounded-tr-xs px-3 py-2 text-white">
-              dibs on the pantry
+              <PreviewText label="Message">dibs on the pantry</PreviewText>
             </p>
             <Stranger size={message.size} tone={3} />
           </div>
@@ -329,16 +346,20 @@ function Messages() {
 
 interface ThreadProps {
   name: ReactNode;
-  text: string;
+  text: ReactNode;
   time: string;
 }
 
 function Thread({ name, text, time }: ThreadProps) {
   return (
     <div className="min-w-0 flex-1">
-      <Name className="block truncate text-base/5.5">{name}</Name>
+      <Name className="block truncate text-base/5.5">
+        <PreviewText label="Name">{name}</PreviewText>
+      </Name>
       <p className="text-mock-dim flex gap-2 text-sm/5">
-        <span className="truncate">{text}</span>
+        <span className="truncate">
+          <PreviewText label="Message">{text}</PreviewText>
+        </span>
         <span className="shrink-0">{time}</span>
       </p>
     </div>

@@ -3,10 +3,12 @@ import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 
 import { useStudio } from '@/features/studio/studio-context';
 import { avatarBacking } from './avatar-backing';
+import { EditingContext } from './identity-context';
 import type { PlatformColors, PlatformSpec } from './types';
 
 interface MockSurfaceProps extends PropsWithChildren {
   spec: PlatformSpec;
+  editable?: boolean;
   excludeFromSnippet?: boolean;
   className?: string;
 }
@@ -15,6 +17,7 @@ export function MockSurface({
   spec,
   className,
   children,
+  editable = false,
   excludeFromSnippet
 }: MockSurfaceProps) {
   const { previewScheme } = useStudio();
@@ -52,7 +55,9 @@ export function MockSurface({
         } as CSSProperties
       }
     >
-      {children}
+      <EditingContext value={{ platform: spec.id, editable }}>
+        {children}
+      </EditingContext>
     </div>
   );
 }

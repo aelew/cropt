@@ -120,7 +120,14 @@ function PlatformStudio() {
         <div className="min-w-0 md:sticky md:top-26 md:order-last md:self-start">
           <Editor />
         </div>
-        <div id="previews" className="min-w-0 scroll-mt-20">
+        <div
+          id="previews"
+          className={
+            platform
+              ? 'min-w-0 scroll-mt-20 max-md:scroll-mt-36'
+              : 'min-w-0 scroll-mt-20'
+          }
+        >
           <Outlet />
         </div>
       </div>

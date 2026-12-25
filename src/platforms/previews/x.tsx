@@ -16,7 +16,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { DisplayName, FirstName, Username } from '../identity';
+import { DisplayName, FirstName, PreviewText, Username } from '../identity';
 import { Name, Picture, Stranger } from '../mock';
 import { x } from '../specs';
 import type { PreviewView } from '../types';
@@ -66,23 +66,32 @@ function Profile() {
           @<Username />
         </span>
         <p className="mt-3">
-          building <span className="text-mock-link">@slopnet</span>. prev in
-          stealth for 11 days
+          <PreviewText label="Bio" mentionClassName="text-mock-link">
+            building @slopnet. prev in stealth for 11 days
+          </PreviewText>
         </p>
         <p className="text-mock-dim mt-3 flex flex-wrap gap-x-3 gap-y-1">
           <span className="flex items-center gap-1">
-            <MapPinIcon size={19} /> san francisco
+            <MapPinIcon size={19} />{' '}
+            <PreviewText label="Location">san francisco</PreviewText>
           </span>
           <span className="flex items-center gap-1">
-            <CalendarDaysIcon size={19} /> Joined March 2016
+            <CalendarDaysIcon size={19} /> Joined{' '}
+            <PreviewText label="Joined">March 2016</PreviewText>
           </span>
         </p>
         <p className="text-mock-dim mt-3 flex gap-5 text-sm/4">
           <span>
-            <b className="text-mock-ink">305</b> Following
+            <b className="text-mock-ink">
+              <PreviewText label="Following">305</PreviewText>
+            </b>{' '}
+            Following
           </span>
           <span>
-            <b className="text-mock-ink">612</b> Followers
+            <b className="text-mock-ink">
+              <PreviewText label="Followers">612</PreviewText>
+            </b>{' '}
+            Followers
           </span>
         </p>
       </div>
@@ -142,6 +151,7 @@ function Post({
   children
 }: PostProps) {
   const [replies, reposts, likes, views] = counts;
+  const postId = typeof handle === 'string' ? handle : time;
 
   return (
     <article className="flex gap-2 px-4 pt-3 text-[15px]/5">
@@ -154,20 +164,38 @@ function Post({
       <div className="min-w-0 flex-1 pb-3">
         <div className="mb-1 flex gap-1">
           <p className="truncate">
-            <Name className="font-bold">{name}</Name>{' '}
+            <Name className="font-bold">
+              <PreviewText label="Name">{name}</PreviewText>
+            </Name>{' '}
             <span className="text-mock-dim">
-              {handle} · {time}
+              <PreviewText label="Handle">{handle}</PreviewText> · {time}
             </span>
           </p>
           <EllipsisIcon size={19} className="text-mock-dim ml-auto shrink-0" />
         </div>
         {children}
         <div className="text-mock-dim mt-3 flex items-center justify-between text-[13px]/4">
-          <Action Icon={MessageCircleIcon}>{replies}</Action>
-          <Action Icon={Repeat2Icon}>{reposts}</Action>
-          <Action Icon={HeartIcon}>{likes}</Action>
+          <Action Icon={MessageCircleIcon}>
+            <PreviewText label="Replies" field={postId}>
+              {replies}
+            </PreviewText>
+          </Action>
+          <Action Icon={Repeat2Icon}>
+            <PreviewText label="Reposts" field={postId}>
+              {reposts}
+            </PreviewText>
+          </Action>
+          <Action Icon={HeartIcon}>
+            <PreviewText label="Likes" field={postId}>
+              {likes}
+            </PreviewText>
+          </Action>
           <span className="@max-xs:hidden">
-            <Action Icon={ChartNoAxesColumnIcon}>{views}</Action>
+            <Action Icon={ChartNoAxesColumnIcon}>
+              <PreviewText label="Views" field={postId}>
+                {views}
+              </PreviewText>
+            </Action>
           </span>
           <span className="flex gap-3">
             <BookmarkIcon size={19} className="@max-sm:hidden" />
@@ -200,7 +228,9 @@ function VisitorPost() {
       time="2h"
       counts={['14', '9', '128', '4.1K']}
     >
-      <p>{POST_TEXT}</p>
+      <p>
+        <PreviewText label="Post">{POST_TEXT}</PreviewText>
+      </p>
     </Post>
   );
 }
@@ -215,7 +245,10 @@ function QuotePost() {
       counts={['3', '1', '42', '1.8K']}
     >
       <p>
-        <FirstName /> that was me paying you back for matcha
+        <FirstName />{' '}
+        <PreviewText label="Reply">
+          that was me paying you back for matcha
+        </PreviewText>
       </p>
       <div className={cn(embedBorder, 'mt-3 p-3')}>
         <p className="flex items-center gap-1">
@@ -227,7 +260,9 @@ function QuotePost() {
             @<Username /> · 2h
           </span>
         </p>
-        <p className="mt-1">{POST_TEXT}</p>
+        <p className="mt-1">
+          <PreviewText label="Post">{POST_TEXT}</PreviewText>
+        </p>
       </div>
     </Post>
   );
@@ -247,7 +282,10 @@ function Timeline() {
           counts={['8', '21', '230', '12K']}
         >
           <p>
-            taking pitches on the sausalito ferry today. you have until we dock.
+            <PreviewText label="Post">
+              taking pitches on the sausalito ferry today. you have until we
+              dock.
+            </PreviewText>
           </p>
           <Picture
             variant={1}
@@ -273,8 +311,10 @@ function Replies() {
         isThreaded
       >
         <p>
-          if you’re an early stage founder you should be talking to your users
-          every single day
+          <PreviewText label="Post">
+            if you’re an early stage founder you should be talking to your users
+            every single day
+          </PreviewText>
         </p>
       </Post>
       <Post
@@ -282,7 +322,9 @@ function Replies() {
         time="4h"
         counts={['2', '1', '37', '1.2K']}
       >
-        <p>i call my mom every morning</p>
+        <p>
+          <PreviewText label="Reply">i call my mom every morning</PreviewText>
+        </p>
       </Post>
       <div className="border-mock-line border-t">
         <Post
@@ -292,7 +334,9 @@ function Replies() {
           time="4h"
           counts={['1', '0', '12', '640']}
         >
-          <p>how’s retention</p>
+          <p>
+            <PreviewText label="Reply">how’s retention</PreviewText>
+          </p>
         </Post>
       </div>
     </Column>
@@ -316,7 +360,9 @@ function Messages() {
           <Avatar size={inbox.size} />
           <Thread
             name={<DisplayName />}
-            text="just sent the docsend"
+            text={
+              <PreviewText label="Message">just sent the docsend</PreviewText>
+            }
             time="3m"
           />
         </div>
@@ -337,15 +383,16 @@ function Messages() {
             @<Username />
           </span>
           <span className="text-mock-dim mt-2 text-[13px]/4">
-            Joined March 2016 · 612 Followers
+            Joined <PreviewText label="Joined">March 2016</PreviewText> ·{' '}
+            <PreviewText label="Followers">612</PreviewText> Followers
           </span>
         </div>
         <div className="mt-auto flex flex-col gap-1.5">
           <p className="bg-mock-accent ml-auto rounded-3xl rounded-br-sm px-4 py-3 text-white">
-            can you send the deck?
+            <PreviewText label="Message">can you send the deck?</PreviewText>
           </p>
           <p className="bg-mock-bubble w-fit rounded-3xl rounded-bl-sm px-4 py-3">
-            just sent the docsend
+            <PreviewText label="Message">just sent the docsend</PreviewText>
           </p>
           <span className="text-mock-dim text-[13px]/4">9:41 AM</span>
         </div>
@@ -356,7 +403,7 @@ function Messages() {
 
 interface ThreadProps {
   name: ReactNode;
-  text: string;
+  text: ReactNode;
   time: string;
 }
 
@@ -364,10 +411,14 @@ function Thread({ name, text, time }: ThreadProps) {
   return (
     <div className="min-w-0 flex-1">
       <p className="flex justify-between gap-2">
-        <Name className="truncate font-bold">{name}</Name>
+        <Name className="truncate font-bold">
+          <PreviewText label="Name">{name}</PreviewText>
+        </Name>
         <span className="text-mock-dim shrink-0">{time}</span>
       </p>
-      <p className="text-mock-dim truncate">{text}</p>
+      <p className="text-mock-dim truncate">
+        <PreviewText label="Message">{text}</PreviewText>
+      </p>
     </div>
   );
 }

@@ -17,6 +17,7 @@ import { Avatar } from '@/components/avatar';
 import {
   DisplayName,
   FirstName,
+  PreviewText,
   SAMPLE_FIRST_NAME,
   Username
 } from '../identity';
@@ -97,7 +98,9 @@ function Profile() {
           <span className="text-mock-dim">Mutual Servers</span>
         </div>
         <Meta className="mt-4 block">Member Since</Meta>
-        <p className="mt-1 text-sm">Mar 14, 2019</p>
+        <p className="mt-1 text-sm">
+          <PreviewText label="Member since">Mar 14, 2019</PreviewText>
+        </p>
       </ProfileCard>
     </div>
   );
@@ -145,7 +148,11 @@ function ProfileCard({ isFull, children }: ProfileCardProps) {
           <span className="text-mock-strong block text-sm/4.5">
             <Username />
           </span>
-          <p className="mt-3 text-sm/4.5">in sf. building an ai calendar.</p>
+          <p className="mt-3 text-sm/4.5">
+            <PreviewText label="Bio">
+              in sf. building an ai calendar.
+            </PreviewText>
+          </p>
           {children}
         </div>
       </div>
@@ -160,16 +167,20 @@ function ServerChat() {
     <div className="bg-mock-surface text-base/5">
       <div className="border-mock-line flex h-12 items-center gap-2 border-b px-4 font-medium">
         <HashIcon size={22} className="text-mock-dim" />
-        general
+        <PreviewText label="Channel">general</PreviewText>
         <UsersIcon size={22} className="text-mock-dim ml-auto" />
       </div>
       <div className="grid grid-cols-1 @2xl:grid-cols-[1fr_15rem]">
         <div className="flex min-w-0 flex-col justify-end gap-4.25 pt-5">
           <ServerMessages />
-          <ChatInput>Message #general</ChatInput>
+          <ChatInput>
+            Message #<PreviewText label="Channel">general</PreviewText>
+          </ChatInput>
         </div>
         <div className="border-mock-line px-2 pt-5 pb-4 @max-2xl:border-t @2xl:border-l">
-          <MemberGroup>Online — 3</MemberGroup>
+          <MemberGroup>
+            Online — <PreviewText label="Online">3</PreviewText>
+          </MemberGroup>
           <Member>
             <Presence size={memberList.size}>
               <Avatar size={memberList.size} />
@@ -182,18 +193,26 @@ function ServerChat() {
             <Presence size={memberList.size}>
               <Stranger size={memberList.size} tone={3} />
             </Presence>
-            <span className="truncate font-medium text-[#3b8f6b]">kestrel</span>
+            <span className="truncate font-medium text-[#3b8f6b]">
+              <PreviewText label="Name">kestrel</PreviewText>
+            </span>
           </Member>
           <Member>
             <Presence size={memberList.size}>
               <Stranger size={memberList.size} tone={1} />
             </Presence>
-            <span className="truncate font-medium text-[#c06a3d]">mossy</span>
+            <span className="truncate font-medium text-[#c06a3d]">
+              <PreviewText label="Name">mossy</PreviewText>
+            </span>
           </Member>
-          <MemberGroup>Offline — 1</MemberGroup>
+          <MemberGroup>
+            Offline — <PreviewText label="Offline">1</PreviewText>
+          </MemberGroup>
           <Member className="opacity-40">
             <Stranger size={memberList.size} tone={2} />
-            <span className="truncate font-medium">oldport</span>
+            <span className="truncate font-medium">
+              <PreviewText label="Name">oldport</PreviewText>
+            </span>
           </Member>
         </div>
       </div>
@@ -205,10 +224,12 @@ function ServerMessages() {
   return (
     <>
       <ChatMessage name="mossy" tone={1} color="#c06a3d" time="9:38 PM">
-        is the agent live?
+        <PreviewText label="Server message">is the agent live?</PreviewText>
       </ChatMessage>
       <ChatMessage time="9:41 PM">
-        yeah i’m booking the calls manually
+        <PreviewText label="Server message">
+          yeah i’m booking the calls manually
+        </PreviewText>
       </ChatMessage>
       <ChatMessage
         name="kestrel"
@@ -217,7 +238,8 @@ function ServerMessages() {
         time="9:42 PM"
         isReply
       >
-        go to bed <FirstName sample={SAMPLE_FIRST_NAME.toLowerCase()} />
+        <PreviewText label="Server message">go to bed</PreviewText>{' '}
+        <FirstName sample={SAMPLE_FIRST_NAME.toLowerCase()} />
       </ChatMessage>
     </>
   );
@@ -273,7 +295,9 @@ function ChatMessage({
             <span className="text-mock-ink font-medium">
               <Nickname />
             </span>{' '}
-            yeah i’m booking the calls manually
+            <PreviewText label="Server message">
+              yeah i’m booking the calls manually
+            </PreviewText>
           </span>
         </div>
       )}
@@ -286,7 +310,11 @@ function ChatMessage({
         <div className="min-w-0 flex-1 text-base/5.5">
           <p>
             <span className="mr-2 font-medium" style={{ color }}>
-              {name ?? <Nickname />}
+              {name ? (
+                <PreviewText label="Name">{name}</PreviewText>
+              ) : (
+                <Nickname />
+              )}
             </span>
             <Meta>{time}</Meta>
           </p>
@@ -334,7 +362,7 @@ function DirectMessages() {
         {friends.map(({ name, tone }) => (
           <Member key={name} className="text-mock-dim mt-0.5 font-medium">
             <Stranger size={directMessage.size} tone={tone} />
-            {name}
+            <PreviewText label="Name">{name}</PreviewText>
           </Member>
         ))}
       </div>
@@ -355,7 +383,11 @@ function DirectMessages() {
             .
           </p>
         </div>
-        <ChatMessage time="9:41 PM">can you take the 3am shift?</ChatMessage>
+        <ChatMessage time="9:41 PM">
+          <PreviewText label="Direct message">
+            can you take the 3am shift?
+          </PreviewText>
+        </ChatMessage>
         <ChatInput>
           Message @<Nickname />
         </ChatInput>
@@ -369,10 +401,14 @@ function Voice() {
 
   return (
     <div className="mx-auto max-w-[375px] px-2 py-6 text-base/5 @xl:py-10">
-      <Channel Icon={HashIcon}>general</Channel>
-      <Channel Icon={HashIcon}>screenshots</Channel>
+      <Channel Icon={HashIcon}>
+        <PreviewText label="Channel">general</PreviewText>
+      </Channel>
+      <Channel Icon={HashIcon}>
+        <PreviewText label="Channel">screenshots</PreviewText>
+      </Channel>
       <Channel Icon={Volume2Icon} isActive>
-        war room
+        <PreviewText label="Channel">war room</PreviewText>
       </Channel>
       <div className="flex flex-col pb-6 pl-8 text-sm font-medium">
         <span className="flex h-8 items-center gap-2 px-2">
@@ -389,7 +425,7 @@ function Voice() {
             className="text-mock-dim flex h-8 items-center gap-2 px-2"
           >
             <Stranger size={voice.size} tone={tone} />
-            {name}
+            <PreviewText label="Name">{name}</PreviewText>
           </span>
         ))}
       </div>
@@ -401,7 +437,9 @@ function Voice() {
           <p className="text-mock-strong truncate text-base/4.5">
             <Nickname />
           </p>
-          <Meta className="mt-0.5 block leading-[13px]">Online</Meta>
+          <Meta className="mt-0.5 block leading-[13px]">
+            <PreviewText label="Status">Online</PreviewText>
+          </Meta>
         </div>
         <span className="text-mock-dim flex gap-3 pr-1">
           <MicIcon size={20} />

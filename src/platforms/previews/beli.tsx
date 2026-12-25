@@ -27,7 +27,12 @@ import type { LucideProps } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { DisplayName, SAMPLE_FIRST_NAME, Username } from '../identity';
+import {
+  DisplayName,
+  PreviewText,
+  SAMPLE_FIRST_NAME,
+  Username
+} from '../identity';
 import { Picture, Stranger } from '../mock';
 import { beli } from '../specs';
 import type { PreviewView } from '../types';
@@ -97,7 +102,9 @@ function Profile() {
         <div className="mt-3.5 max-w-full truncate text-[15px]/5 font-bold text-[#242627]">
           @<Username />
         </div>
-        <p className="text-mock-dim text-[13px]/5">Member since May 2024</p>
+        <p className="text-mock-dim text-[13px]/5">
+          Member since <PreviewText label="Member since">May 2024</PreviewText>
+        </p>
         <dl className="mt-3 grid w-full max-w-[322px] grid-cols-3 text-center">
           {stats.map(([value, label]) => (
             <div key={label} className="flex flex-col-reverse">
@@ -105,7 +112,7 @@ function Profile() {
                 {label}
               </dt>
               <dd className="text-[13px]/[15px] font-bold tracking-[0.3px] text-[#242627]">
-                {value}
+                <PreviewText label={label}>{value}</PreviewText>
               </dd>
             </div>
           ))}
@@ -138,7 +145,9 @@ function Profile() {
               />
             </span>
             <span className="flex-1">{label}</span>
-            {count}
+            {count !== undefined && (
+              <PreviewText label={label}>{String(count)}</PreviewText>
+            )}
             <ChevronRightIcon
               strokeWidth={1.75}
               className="size-6 text-[#b5b5b5]"
@@ -219,8 +228,13 @@ function Entry({
         <Ringed>{avatar}</Ringed>
         <div className="mt-1 mr-3 ml-[22px] min-w-0 flex-1 @max-sm:ml-4">
           <p className="text-base/5 wrap-anywhere">
-            <span className="font-bold">{name}</span> {action}{' '}
-            <span className="font-bold">{place}</span>
+            <span className="font-bold">
+              <PreviewText label="Name">{name}</PreviewText>
+            </span>{' '}
+            {action}{' '}
+            <span className="font-bold">
+              <PreviewText label="Restaurant">{place}</PreviewText>
+            </span>
           </p>
           <p className="text-mock-dim mt-0.5 flex items-center gap-1 text-[13px]/5">
             {isCafe ? (
@@ -229,18 +243,20 @@ function Entry({
             ) : (
               <UtensilsIcon strokeWidth={2.5} className="size-3 shrink-0" />
             )}
-            <span className="truncate">• {area}</span>
+            <span className="truncate">
+              • <PreviewText label="Area">{area}</PreviewText>
+            </span>
           </p>
           {score && (
             <p className="text-mock-dim flex items-center gap-1.5 text-[13px]/5">
-              <RepeatIcon strokeWidth={2.5} className="size-3 shrink-0" />1
-              visit
+              <RepeatIcon strokeWidth={2.5} className="size-3 shrink-0" />
+              <PreviewText label="Visits">1</PreviewText> visit
             </p>
           )}
         </div>
         {score && (
           <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-full text-sm font-bold tracking-[0.3px] text-[#2d9360] inset-ring-[1.5px] inset-ring-[#d3d3d3]">
-            {score}
+            <PreviewText label="Rating">{score}</PreviewText>
           </span>
         )}
       </div>
@@ -280,7 +296,8 @@ function RankedEntry() {
       </div>
       <div className="px-6 pt-3.5">
         <p className="text-[15px]/[18px]">
-          <span className="font-bold">Notes:</span> matcha was worth the wait
+          <span className="font-bold">Notes:</span>{' '}
+          <PreviewText label="Notes">matcha was worth the wait</PreviewText>
         </p>
       </div>
     </Entry>
@@ -407,7 +424,7 @@ function Restaurant() {
       <div className="relative flex h-[130px] flex-col justify-end px-5 pb-3.5">
         <MapBackdrop />
         <h3 className="relative font-['Mock_Playfair_Display',Georgia,serif] text-[39px]/10 font-extrabold text-[#242627]">
-          Tadaima
+          <PreviewText label="Restaurant">Tadaima</PreviewText>
         </h3>
         <div className="text-mock-accent relative mt-2 flex justify-end gap-4">
           <CirclePlusIcon strokeWidth={1.75} className="size-8" />
@@ -418,17 +435,21 @@ function Restaurant() {
         <div className="flex gap-2 overflow-hidden text-[11px]/6 font-medium whitespace-nowrap *:flex *:shrink-0 *:items-center *:gap-1.5 *:rounded-[4px] *:bg-[#eef0f2] *:px-1.5">
           <span>
             <ListIcon strokeWidth={2.75} className="size-4" />
-            Top SF Matcha
+            <PreviewText label="List name">Top SF Matcha</PreviewText>
           </span>
         </div>
         <p className="text-mock-accent mt-1.5 overflow-hidden text-[15px]/5 font-bold whitespace-nowrap">
-          Quick Bite · Afternoon Tea · Coffee · Takeout
+          <PreviewText label="Tags">
+            Quick Bite · Afternoon Tea · Coffee · Takeout
+          </PreviewText>
         </p>
         <p className="text-[15px]/5 text-[#242627]">
-          $$ | Japanese, Matcha, Cafe
+          <PreviewText label="Cuisine">$$ | Japanese, Matcha, Cafe</PreviewText>
         </p>
         <p className="text-mock-dim truncate text-[15px]/6">
-          Mission District, San Francisco, CA • 2 mi
+          <PreviewText label="Location">
+            Mission District, San Francisco, CA • 2 mi
+          </PreviewText>
         </p>
         <div className="mt-0.5 flex h-6 items-center text-[15px] text-[#424242]">
           <div className="mr-1.5 flex -space-x-2 *:rounded-full *:outline *:-outline-offset-1 *:outline-[#d3d3d3]">
@@ -441,7 +462,9 @@ function Restaurant() {
               <Avatar size={friend.size} />
             </span>
           </div>
-          6 friends want to try
+          <span>
+            <PreviewText label="Friends">6</PreviewText> friends want to try
+          </span>
         </div>
         <div className="text-mock-accent mt-2.5 flex gap-2 text-[13px] @max-sm:gap-1.5">
           {links.map(({ label, icon }) => (
@@ -463,9 +486,11 @@ function Restaurant() {
         {scores.map(({ title, text, score, count }) => (
           <div key={title} className="flex shrink-0 gap-2.5">
             <span className="relative grid size-[50px] shrink-0 place-items-center rounded-full text-[17px] font-semibold text-[#2d9360] inset-ring-[1.5px] inset-ring-[#d3d3d3]">
-              {score}
+              <PreviewText label={title}>{score}</PreviewText>
               <span className="bg-mock-accent absolute -right-[5px] -bottom-px grid size-5 place-items-center rounded-full text-[8px] font-semibold text-white">
-                {count}
+                <PreviewText label={`${title} count`}>
+                  {String(count)}
+                </PreviewText>
               </span>
             </span>
             <div className="text-[10px]/3 whitespace-nowrap">

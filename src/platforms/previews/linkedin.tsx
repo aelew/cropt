@@ -11,7 +11,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { DisplayName, FirstName } from '../identity';
+import { DisplayName, FirstName, PreviewText } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { linkedin } from '../specs';
 import type { PreviewView } from '../types';
@@ -41,20 +41,22 @@ function Profile() {
               <p className="text-2xl/[30px] font-semibold">
                 <DisplayName />
               </p>
-              <p className="mt-1 text-base/5">{HEADLINE}</p>
+              <p className="mt-1 text-base/5">
+                <PreviewText label="Headline">{HEADLINE}</PreviewText>
+              </p>
               <p className="text-mock-dim mt-1 text-sm/[17.5px]">
-                San Francisco, CA ·{' '}
+                <PreviewText label="Location">San Francisco, CA</PreviewText> ·{' '}
                 <span className="text-mock-link font-semibold">
                   Contact info
                 </span>
               </p>
               <p className="text-mock-link mt-2 text-sm/[17.5px] font-semibold">
-                500+ connections
+                <PreviewText label="Connections">500+</PreviewText> connections
               </p>
             </div>
             <p className="mt-1 flex w-1/3 shrink-0 items-center gap-2 text-sm/[17.5px] font-semibold @max-xl:hidden">
               <Picture variant={4} className="size-8" />
-              Slopnet
+              <PreviewText label="Company">Slopnet</PreviewText>
             </p>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -100,7 +102,9 @@ function Post({ picture }: PostProps) {
             </Name>{' '}
             <Meta>· 1st</Meta>
           </p>
-          <Meta className="block truncate leading-3.75">{HEADLINE}</Meta>
+          <Meta className="block truncate leading-3.75">
+            <PreviewText label="Headline">{HEADLINE}</PreviewText>
+          </Meta>
           <Meta className="flex items-center gap-1">
             2h · <EarthIcon size={16} className={dimIcon} />
           </Meta>
@@ -108,15 +112,23 @@ function Post({ picture }: PostProps) {
         <EllipsisIcon size={20} className={cn(dimIcon, 'shrink-0')} />
       </header>
       <p className="px-3 pt-2 pb-3">
-        We’re hiring a founding engineer at Slopnet. Our AI books meetings while
-        you sleep. I love to sleep.
+        <PreviewText label="Post">
+          We’re hiring a founding engineer at Slopnet. Our AI books meetings
+          while you sleep. I love to sleep.
+        </PreviewText>
       </p>
       <Picture className={picture} variant={4} />
       <div className="text-mock-dim flex h-12 items-center gap-3 px-4 text-sm/[17.5px] font-semibold">
         <Stranger size={24} tone={2} />
-        <Count Icon={ThumbsUpIcon}>86</Count>
-        <Count Icon={MessageSquareTextIcon}>12</Count>
-        <Count Icon={Repeat2Icon}>4</Count>
+        <Count Icon={ThumbsUpIcon}>
+          <PreviewText label="Reactions">86</PreviewText>
+        </Count>
+        <Count Icon={MessageSquareTextIcon}>
+          <PreviewText label="Comments">12</PreviewText>
+        </Count>
+        <Count Icon={Repeat2Icon}>
+          <PreviewText label="Reposts">4</PreviewText>
+        </Count>
         <SendIcon size={20} className={dimIcon} />
       </div>
     </article>
@@ -149,11 +161,15 @@ function Feed() {
           <Name className="mt-2 block text-xl/[25px]">
             <DisplayName />
           </Name>
-          <p className="mt-0.5 text-xs/3.75">{HEADLINE}</p>
-          <Meta className="mt-0.5 block leading-3.75">San Francisco, CA</Meta>
+          <p className="mt-0.5 text-xs/3.75">
+            <PreviewText label="Headline">{HEADLINE}</PreviewText>
+          </p>
+          <Meta className="mt-0.5 block leading-3.75">
+            <PreviewText label="Location">San Francisco, CA</PreviewText>
+          </Meta>
           <p className="mt-2 flex items-center gap-2 text-xs/3.75 font-semibold">
             <Picture variant={4} className="size-6" />
-            Slopnet
+            <PreviewText label="Company">Slopnet</PreviewText>
           </p>
         </div>
       </aside>
@@ -181,9 +197,16 @@ function Comments() {
           tone={3}
           time="3h"
         >
-          Can vouch for <FirstName />, who replied to my email at 4am.
+          <PreviewText label="Comment">Can vouch for</PreviewText> <FirstName />
+          <PreviewText label="Comment">
+            , who replied to my email at 4am.
+          </PreviewText>
         </Comment>
-        <Comment time="2h">That was the AI, Amara. (it was me)</Comment>
+        <Comment time="2h">
+          <PreviewText label="Comment">
+            That was the AI, Amara. (it was me)
+          </PreviewText>
+        </Comment>
         <Comment
           name="Lukas Brandt"
           headline="CS student at Stanford"
@@ -193,7 +216,9 @@ function Comments() {
           Do I need a degree?
         </Comment>
         <Comment time="1h" isReply>
-          I’m still on a leave of absence.
+          <PreviewText label="Reply">
+            I’m still on a leave of absence.
+          </PreviewText>
         </Comment>
       </div>
     </div>
@@ -224,11 +249,15 @@ function Comment({
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1 text-sm/5">
         <div className="flex h-5 items-start gap-1">
-          <Name className="truncate leading-[17.5px]">
-            {name ?? <DisplayName />}
+          <Name className="self-baseline truncate leading-[17.5px]">
+            {name ? (
+              <PreviewText label="Name">{name}</PreviewText>
+            ) : (
+              <DisplayName />
+            )}
           </Name>
           {name ? (
-            <Meta>· 2nd</Meta>
+            <Meta className="shrink-0 self-baseline">· 2nd</Meta>
           ) : (
             <span className="bg-mock-dim text-mock-surface rounded-xs px-1 text-xs/4 font-semibold">
               Author
@@ -237,11 +266,27 @@ function Comment({
           <Meta className="ml-auto shrink-0">{time}</Meta>
           <EllipsisIcon size={16} className={cn(dimIcon, 'shrink-0')} />
         </div>
-        <Meta className="block truncate leading-3.75">{headline}</Meta>
-        <p className="mt-2">{children}</p>
+        <Meta className="block truncate leading-3.75">
+          {name ? (
+            <PreviewText label="Headline">{headline}</PreviewText>
+          ) : (
+            <PreviewText label="Headline">{headline}</PreviewText>
+          )}
+        </Meta>
+        <p className="mt-2">
+          <PreviewText label="Comment">{children}</PreviewText>
+        </p>
         <div className="text-mock-dim mt-3.5 flex items-center gap-4 text-sm/[17.5px]">
-          <Count Icon={ThumbsUpIcon}>8</Count>
-          <Count Icon={MessageSquareTextIcon}>1</Count>
+          <Count Icon={ThumbsUpIcon}>
+            <PreviewText label="Comment reactions" field={name ?? time}>
+              8
+            </PreviewText>
+          </Count>
+          <Count Icon={MessageSquareTextIcon}>
+            <PreviewText label="Comment replies" field={name ?? time}>
+              1
+            </PreviewText>
+          </Count>
           <SendIcon size={20} className={dimIcon} />
         </div>
       </div>
@@ -279,7 +324,11 @@ function Messages() {
             <Avatar size={inbox.size} />
             <Thread
               name={<DisplayName />}
-              text="Let’s do a walking 1:1"
+              text={
+                <PreviewText label="Message">
+                  Let’s do a walking 1:1
+                </PreviewText>
+              }
               time="9:41 AM"
             />
           </div>
@@ -299,7 +348,9 @@ function Messages() {
             <Name className="block">
               <DisplayName />
             </Name>
-            <Meta>{HEADLINE}</Meta>
+            <Meta>
+              <PreviewText label="Headline">{HEADLINE}</PreviewText>
+            </Meta>
           </div>
           <div className="mt-auto flex flex-col gap-4 px-4 pt-8 pb-5">
             <Message
@@ -314,7 +365,7 @@ function Messages() {
               name={<DisplayName />}
               time="9:41 AM"
             >
-              Let’s do a walking 1:1
+              <PreviewText label="Message">Let’s do a walking 1:1</PreviewText>
             </Message>
           </div>
         </div>
@@ -325,7 +376,7 @@ function Messages() {
 
 interface ThreadProps {
   name: ReactNode;
-  text: string;
+  text: ReactNode;
   time: string;
 }
 
@@ -333,10 +384,14 @@ function Thread({ name, text, time }: ThreadProps) {
   return (
     <div className="min-w-0 flex-1">
       <p className="flex items-baseline justify-between gap-2">
-        <span className="truncate text-base/5">{name}</span>
+        <span className="truncate text-base/5">
+          <PreviewText label="Name">{name}</PreviewText>
+        </span>
         <Meta className="shrink-0">{time}</Meta>
       </p>
-      <p className="text-mock-dim truncate">{text}</p>
+      <p className="text-mock-dim truncate">
+        <PreviewText label="Message">{text}</PreviewText>
+      </p>
     </div>
   );
 }
@@ -353,8 +408,13 @@ function Message({ avatar, name, time, children }: MessageProps) {
     <div className="flex gap-2">
       {avatar}
       <div className="min-w-0">
-        <Name>{name}</Name> <Meta>· {time}</Meta>
-        <p>{children}</p>
+        <Name>
+          <PreviewText label="Name">{name}</PreviewText>
+        </Name>{' '}
+        <Meta>· {time}</Meta>
+        <p>
+          <PreviewText label="Message">{children}</PreviewText>
+        </p>
       </div>
     </div>
   );

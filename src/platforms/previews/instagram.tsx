@@ -18,7 +18,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { DisplayName, Username } from '../identity';
+import { DisplayName, PreviewText, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { instagram } from '../specs';
 import type { PreviewView } from '../types';
@@ -90,7 +90,7 @@ function Profile() {
                 />
               </span>
               <span className="mt-1 block text-xs/4 @xl:mt-2 @xl:font-semibold">
-                {label}
+                <PreviewText label="Highlight">{label}</PreviewText>
               </span>
             </div>
           ))}
@@ -128,13 +128,22 @@ function Stats({ className }: BlockProps) {
   return (
     <p className={className}>
       <span>
-        <b className="font-semibold">48</b> posts
+        <b className="font-semibold">
+          <PreviewText label="Posts">48</PreviewText>
+        </b>{' '}
+        posts
       </span>
       <span>
-        <b className="font-semibold">612</b> followers
+        <b className="font-semibold">
+          <PreviewText label="Followers">612</PreviewText>
+        </b>{' '}
+        followers
       </span>
       <span>
-        <b className="font-semibold">305</b> following
+        <b className="font-semibold">
+          <PreviewText label="Following">305</PreviewText>
+        </b>{' '}
+        following
       </span>
     </p>
   );
@@ -144,9 +153,15 @@ function Bio({ className }: BlockProps) {
   return (
     <div className={className}>
       <p>
-        sf • founder <span className="text-mock-link">@slopnet</span>
+        <PreviewText label="Bio" mentionClassName="text-mock-link">
+          sf • founder @slopnet
+        </PreviewText>
       </p>
-      <p className="mt-1">training for a sub-3 marathon</p>
+      <p className="mt-1">
+        <PreviewText label="Bio line 2">
+          training for a sub-3 marathon
+        </PreviewText>
+      </p>
     </div>
   );
 }
@@ -175,22 +190,32 @@ function Post({ picture }: PostProps) {
       <Picture className={picture} />
       <div className="px-2.75 pt-3.25 pb-4">
         <div className="flex items-center gap-3 font-semibold">
-          <Count Icon={HeartIcon}>128</Count>
-          <Count Icon={MessageCircleIcon}>14</Count>
-          <Count Icon={Repeat2Icon}>7</Count>
+          <Count Icon={HeartIcon}>
+            <PreviewText label="Likes">128</PreviewText>
+          </Count>
+          <Count Icon={MessageCircleIcon}>
+            <PreviewText label="Comments">14</PreviewText>
+          </Count>
+          <Count Icon={Repeat2Icon}>
+            <PreviewText label="Reposts">7</PreviewText>
+          </Count>
           <BookmarkIcon size={24} className="ml-auto" />
         </div>
         <p className="mt-3 flex items-center gap-1">
           <Stranger size={18} tone={1} />
           <span>
-            Liked by <Name>maren.clay</Name> and <Name>others</Name>
+            Liked by{' '}
+            <Name>
+              <PreviewText label="Name">maren.clay</PreviewText>
+            </Name>{' '}
+            and <Name>others</Name>
           </span>
         </p>
         <p className="mt-2">
           <Name>
             <Username />
           </Name>{' '}
-          zone 2 with the cap table
+          <PreviewText label="Caption">zone 2 with the cap table</PreviewText>
         </p>
       </div>
     </article>
@@ -226,13 +251,15 @@ function Comments() {
         did you pitch the whole way up
       </Comment>
       <Comment time="3h" likes="12 likes">
-        only on the flats
+        <PreviewText label="Comment">only on the flats</PreviewText>
       </Comment>
       <Comment name="tobi.outside" tone={2} time="3h" likes="1 like">
         where does founder run club meet?
       </Comment>
       <Comment time="2h" likes="3 likes" isReply>
-        <span className="text-mock-link">@tobi.outside</span> fort mason, 6am
+        <PreviewText label="Reply" mentionClassName="text-mock-link">
+          @tobi.outside fort mason, 6am
+        </PreviewText>
       </Comment>
       <Comment name="joana_ferreira" tone={4} time="1h" likes="2 likes">
         post the splits
@@ -258,12 +285,24 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
       {name ? <Stranger size={size} tone={tone} /> : <Avatar size={size} />}
       <div className="min-w-0 flex-1 text-sm/4.5">
         <p className="flex items-center gap-1">
-          <Name>{name ?? <Username />}</Name>
+          <Name>
+            {name ? (
+              <PreviewText label="Name">{name}</PreviewText>
+            ) : (
+              <Username />
+            )}
+          </Name>
           <span className="text-mock-dim">{time}</span>
         </p>
-        <p>{children}</p>
+        <p>
+          <PreviewText label="Comment">{children}</PreviewText>
+        </p>
         <p className="text-mock-dim mt-2 flex gap-3 text-xs/4 font-semibold">
-          <span>{likes}</span>
+          <span>
+            <PreviewText label="Comment likes" field={`${name}-${time}`}>
+              {likes}
+            </PreviewText>
+          </span>
           <span>Reply</span>
         </p>
       </div>
@@ -291,7 +330,9 @@ function Messages() {
             <Name className="mb-1 block">
               <DisplayName />
             </Name>
-            <Name className="text-xs/4">already here</Name>
+            <Name className="text-xs/4">
+              <PreviewText label="Message">already here</PreviewText>
+            </Name>
             <Meta> · 1m</Meta>
           </div>
           <span className="bg-mock-accent size-2 rounded-full" />
@@ -300,9 +341,11 @@ function Messages() {
           <div key={name} className="flex items-center gap-3 px-6 py-2">
             <Stranger size={inbox.size} tone={tone} />
             <div className="min-w-0 text-sm/4.5">
-              <span className="mb-1 block">{name}</span>
+              <span className="mb-1 block">
+                <PreviewText label="Name">{name}</PreviewText>
+              </span>
               <Meta>
-                {text} · {time}
+                <PreviewText label="Message">{text}</PreviewText> · {time}
               </Meta>
             </div>
           </div>
@@ -315,7 +358,9 @@ function Messages() {
             <Name className="block text-base/5">
               <DisplayName />
             </Name>
-            <Meta>Active now</Meta>
+            <Meta>
+              <PreviewText label="Status">Active now</PreviewText>
+            </Meta>
           </div>
           <PhoneIcon size={24} className="shrink-0" />
           <VideoIcon size={24} className="shrink-0" />
@@ -324,12 +369,12 @@ function Messages() {
         <div className="flex flex-1 flex-col justify-end gap-2 p-4 pt-10 text-[15px]/5">
           <Meta className="mb-2 text-center">9:38 AM</Meta>
           <p className="bg-mock-accent ml-auto max-w-[70%] rounded-[18px] px-3 py-1.75 text-white">
-            equinox at 6?
+            <PreviewText label="Message">equinox at 6?</PreviewText>
           </p>
           <div className="flex items-end gap-2">
             <Avatar size={message.size} />
             <p className="bg-mock-bubble max-w-[70%] rounded-[18px] px-3 py-1.75">
-              already here
+              <PreviewText label="Message">already here</PreviewText>
             </p>
           </div>
           <p className="border-mock-line text-mock-dim mt-4 flex items-center gap-3 rounded-full border px-4 py-2.75">

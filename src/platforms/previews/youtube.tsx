@@ -16,7 +16,7 @@ import {
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { DisplayName, Username } from '../identity';
+import { DisplayName, PreviewText, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { youtube } from '../specs';
 import type { PreviewView } from '../types';
@@ -68,23 +68,31 @@ function Channel() {
               @<Username />
             </span>
             <span className="flex items-center gap-1">
-              <UsersRoundIcon size={12} /> 612
+              <UsersRoundIcon size={12} />{' '}
+              <PreviewText label="Subscribers">612</PreviewText>
             </span>
             <span className="flex items-center gap-1">
-              <SquarePlayIcon size={12} /> 48
+              <SquarePlayIcon size={12} />{' '}
+              <PreviewText label="Videos">48</PreviewText>
             </span>
           </p>
         </div>
         <div className="col-span-full @xl:col-start-2">
           <p className="text-mock-dim mt-3">
-            building slopnet in sf{' '}
+            <PreviewText label="Channel description">
+              building slopnet in sf
+            </PreviewText>{' '}
             <span className="text-mock-ink font-medium">...more</span>
           </p>
           <p className="mt-3 flex flex-wrap items-center gap-x-1">
             <span className="text-mock-link flex items-center gap-1">
-              <Link2Icon size={14} /> slopnet.com
+              <Link2Icon size={14} />{' '}
+              <PreviewText label="Website">slopnet.com</PreviewText>
             </span>
-            <span className="font-medium">and 2 more links</span>
+            <span className="font-medium">
+              and <PreviewText label="Additional links">2</PreviewText> more
+              links
+            </span>
           </p>
           <SubscribeButton className="mt-3.5 @max-xl:w-full @max-xl:justify-center" />
         </div>
@@ -102,7 +110,9 @@ function Channel() {
         {channelVideos.map(({ title, length, variant }, index) => (
           <div key={title} className={cn(index > 0 && '@max-xl:hidden')}>
             <Thumbnail variant={variant} length={length} />
-            <p className="mt-2 text-sm/5 font-medium">{title}</p>
+            <p className="mt-2 text-sm/5 font-medium">
+              <PreviewText label="Video title">{title}</PreviewText>
+            </p>
           </div>
         ))}
       </div>
@@ -120,7 +130,7 @@ function Thumbnail({ variant, length }: ThumbnailProps) {
     <div className="relative overflow-hidden rounded-xl">
       <Picture className="aspect-video" variant={variant} />
       <span className="absolute right-2 bottom-2 rounded-[4px] bg-black/70 px-1 text-xs/4.5 font-medium text-white">
-        {length}
+        <PreviewText label="Duration">{length}</PreviewText>
       </span>
     </div>
   );
@@ -148,10 +158,17 @@ function VideoCard({
       <div className="mt-3 flex gap-2">
         {avatar}
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 text-base/5.5 font-medium">{title}</p>
-          <p className="text-mock-dim mt-0.5 text-sm/5">{channel}</p>
+          <p className="line-clamp-2 text-base/5.5 font-medium">
+            <PreviewText label="Video title">{title}</PreviewText>
+          </p>
+          <p className="text-mock-dim mt-0.5 text-sm/5">
+            <PreviewText label="Channel">{channel}</PreviewText>
+          </p>
           <p className="text-mock-dim flex items-center gap-1 text-sm/5">
-            <PlayIcon size={12} /> {views}
+            <PlayIcon size={12} />{' '}
+            <PreviewText label="Views" field={title}>
+              {views}
+            </PreviewText>
             <span className="ml-1.5">{age}</span>
           </p>
         </div>
@@ -222,7 +239,7 @@ function Watch() {
         </span>
       </div>
       <p className="font-mock-display mt-3 text-xl/7 font-semibold">
-        {VIDEO_TITLE}
+        <PreviewText label="Video title">{VIDEO_TITLE}</PreviewText>
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <Avatar size={avatars.watch.size} />
@@ -230,13 +247,16 @@ function Watch() {
           <Name className="block text-base/5.5 font-medium">
             <DisplayName />
           </Name>
-          <Meta className="block leading-4.5">612 subscribers</Meta>
+          <Meta className="block leading-4.5">
+            <PreviewText label="Subscribers">612</PreviewText> subscribers
+          </Meta>
         </div>
         <SubscribeButton className="ml-3 @max-sm:ml-auto" />
         <div className="flex gap-2 text-sm font-medium @xl:ml-auto">
           <span className="bg-mock-fill flex h-10 items-center rounded-full">
             <span className="border-mock-line flex items-center gap-2 border-r px-4">
-              <ThumbsUpIcon size={24} /> 94
+              <ThumbsUpIcon size={24} />{' '}
+              <PreviewText label="Likes">94</PreviewText>
             </span>
             <span className="px-4">
               <ThumbsDownIcon size={24} />
@@ -251,9 +271,16 @@ function Watch() {
         </div>
       </div>
       <div className="bg-mock-fill mt-3 rounded-xl p-3 text-sm/5">
-        <p className="font-medium">1.2K views&ensp;6h ago</p>
+        <p className="font-medium">
+          <PreviewText label="Views" field={VIDEO_TITLE}>
+            1.2K
+          </PreviewText>{' '}
+          views&ensp;6h ago
+        </p>
         <p>
-          six founders, one cabin, zero cell service.{' '}
+          <PreviewText label="Video description">
+            six founders, one cabin, zero cell service.
+          </PreviewText>{' '}
           <span className="font-medium">...more</span>
         </p>
       </div>
@@ -265,7 +292,7 @@ function Comments() {
   return (
     <div className="mx-auto max-w-[760px] px-4 py-6">
       <p className="mb-6 flex items-center gap-8 text-xl/7 font-bold">
-        128 Comments
+        <PreviewText label="Comments">128</PreviewText> Comments
         <span className="flex items-center gap-2 text-sm font-medium">
           <ArrowDownWideNarrowIcon size={22} /> Sort by
         </span>
@@ -275,7 +302,9 @@ function Comments() {
           Who’s taking a sales call in the sauna at 4:12?
         </Comment>
         <Comment time="4 hours ago" likes="63" replies="2 replies">
-          our CTO. only spot with wifi.
+          <PreviewText label="Comment">
+            our CTO. only spot with wifi.
+          </PreviewText>
         </Comment>
         <Comment
           name="@lenabuilds"
@@ -287,7 +316,7 @@ function Comments() {
           Did he close?
         </Comment>
         <Comment time="2 hours ago" likes="12" isReply>
-          they want a free trial.
+          <PreviewText label="Reply">they want a free trial.</PreviewText>
         </Comment>
       </div>
     </div>
@@ -321,7 +350,9 @@ function Comment({
       <div className="min-w-0 flex-1 text-sm/5">
         <p>
           {name ? (
-            <span className="text-[13px] font-medium">{name}</span>
+            <span className="text-[13px] font-medium">
+              <PreviewText label="Name">{name}</PreviewText>
+            </span>
           ) : (
             <span className="bg-mock-dim text-mock-surface rounded-full px-1.5 py-0.5 text-xs font-medium">
               @<Username />
@@ -329,16 +360,23 @@ function Comment({
           )}{' '}
           <Meta>{time}</Meta>
         </p>
-        <div className="mt-0.5">{children}</div>
+        <div className="mt-0.5">
+          <PreviewText label="Comment">{children}</PreviewText>
+        </div>
         <p className="mt-2 flex items-center gap-2">
           <ThumbsUpIcon size={17} />
-          <Meta>{likes}</Meta>
+          <Meta>
+            <PreviewText label="Comment likes" field={`${name}-${time}`}>
+              {likes}
+            </PreviewText>
+          </Meta>
           <ThumbsDownIcon size={17} className="ml-2" />
           <span className="ml-4 text-xs font-medium">Reply</span>
         </p>
         {replies && (
           <p className="text-mock-link mt-3 flex items-center gap-1.5 font-medium">
-            <ChevronUpIcon size={18} /> {replies}
+            <ChevronUpIcon size={18} />{' '}
+            <PreviewText label="Replies">{replies}</PreviewText>
           </p>
         )}
       </div>
@@ -379,8 +417,10 @@ function LiveChat() {
               </>
             }
           >
-            back in sf. shipping calendar sync live. please stop booking demos
-            for the next hour.
+            <PreviewText label="Chat message">
+              back in sf. shipping calendar sync live. please stop booking demos
+              for the next hour.
+            </PreviewText>
           </ChatLine>
           <ChatLine
             avatar={<Stranger size={liveChat.size} tone={4} />}
@@ -411,8 +451,10 @@ function ChatLine({ avatar, name, children }: ChatLineProps) {
     <div className="flex gap-4 px-6 py-1">
       {avatar}
       <p className="py-1">
-        <span className="text-mock-dim mr-2 font-medium">{name}</span>
-        {children}
+        <span className="text-mock-dim mr-2 font-medium">
+          <PreviewText label="Name">{name}</PreviewText>
+        </span>
+        <PreviewText label="Chat message">{children}</PreviewText>
       </p>
     </div>
   );

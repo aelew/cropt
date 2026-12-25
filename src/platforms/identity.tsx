@@ -1,7 +1,7 @@
 import { use, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, PropsWithChildren } from 'react';
 
-import { IdentityContext, NamesEditableContext } from './identity-context';
+import { EditingContext, IdentityContext } from './identity-context';
 import type { Identity } from './identity-context';
 
 const SAMPLE_DISPLAY_NAME = 'Cole Venn';
@@ -11,7 +11,8 @@ const SAMPLE_USERNAME = 'colevenn';
 export function IdentityProvider({ children }: PropsWithChildren) {
   const [identity, setIdentity] = useState<Identity>({
     displayName: '',
-    username: ''
+    username: '',
+    fields: {}
   });
 
   const value = useMemo(
@@ -75,18 +76,95 @@ export function Username() {
 export function FirstName({ sample = SAMPLE_FIRST_NAME }: SampleProps) {
   const { identity } = useIdentity();
 
-  return identity.displayName.split(' ')[0] || sample;
+  return (
+    <PreviewText label="First name" field="mention">
+      {identity.displayName.split(' ')[0] || sample}
+    </PreviewText>
+  );
+}
+
+interface PreviewTextProps extends PropsWithChildren {
+  label: string;
+  field?: string;
+  mentionClassName?: string;
+}
+
+export function PreviewText({
+  label,
+  field,
+  children,
+  mentionClassName
+}: PreviewTextProps) {
+  const { identity, updateIdentity } = useIdentity();
+  const { platform } = use(EditingContext);
+
+  if (typeof children !== 'string') {
+    return children;
+  }
+
+  const key = `${platform}:${label}:${field ?? children}`;
+
+  return (
+    <EditableText
+      label={label}
+      sample={children}
+      mentionClassName={mentionClassName}
+      value={identity.fields[key] ?? ''}
+      onChange={(text) =>
+        updateIdentity({
+          fields: {
+            ...identity.fields,
+            [key]: text.replace(/\s+/g, ' ').trim()
+          }
+        })
+      }
+    />
+  );
+}
+
+function showText(
+  element: HTMLSpanElement,
+  text: string,
+  mentionClassName?: string
+) {
+  if (!mentionClassName) {
+    element.textContent = text;
+
+    return;
+  }
+
+  const parts = text.split(/(@[\w.]*\w)/g);
+  element.replaceChildren(
+    ...parts.map((part, index) => {
+      if (index % 2 === 0) {
+        return part;
+      }
+
+      const mention = document.createElement('span');
+      mention.className = mentionClassName;
+      mention.textContent = part;
+
+      return mention;
+    })
+  );
 }
 
 interface EditableTextProps {
   label: string;
   value: string;
   sample: string;
+  mentionClassName?: string;
   onChange: (text: string) => void;
 }
 
-function EditableText({ label, value, sample, onChange }: EditableTextProps) {
-  const isEditable = use(NamesEditableContext);
+function EditableText({
+  label,
+  value,
+  sample,
+  mentionClassName,
+  onChange
+}: EditableTextProps) {
+  const { editable } = use(EditingContext);
   const textRef = useRef<HTMLSpanElement>(null);
   const valueOnFocus = useRef(value);
   const text = value || sample;
@@ -98,11 +176,11 @@ function EditableText({ label, value, sample, onChange }: EditableTextProps) {
     const element = textRef.current;
 
     if (element && element !== document.activeElement) {
-      element.textContent = text;
+      showText(element, text, mentionClassName);
     }
-  }, [text]);
+  }, [text, mentionClassName]);
 
-  if (!isEditable) {
+  if (!editable) {
     return text;
   }
 
@@ -150,7 +228,7 @@ function EditableText({ label, value, sample, onChange }: EditableTextProps) {
       }}
       onKeyDown={handleKeyDown}
       onBlur={({ currentTarget }) => {
-        currentTarget.textContent = text;
+        showText(currentTarget, text, mentionClassName);
         currentTarget.closest('.truncate')?.scrollTo({ left: 0 });
       }}
     >
