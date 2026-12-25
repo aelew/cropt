@@ -16,7 +16,10 @@ export default defineConfig(({ mode }) => {
       tsconfigPaths: true
     },
     plugins: [
-      devtools(),
+      devtools({
+        // piping holds a stream open per tab, and browsers stall at 6 connections per host
+        consolePiping: { enabled: false }
+      }),
       cloudflare({
         viteEnvironment: {
           name: 'ssr'
