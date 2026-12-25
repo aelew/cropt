@@ -1,9 +1,9 @@
 import { useMediaQuery } from '@base-ui/react/unstable-use-media-query';
+import { cn } from 'cn';
 import { MoonIcon, SunIcon } from 'lucide-react';
 
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useStudio } from '@/features/studio/studio-context';
-import { cn } from '@/lib/utils';
 
 const schemes = [
   { id: 'light', label: 'Light preview', Icon: SunIcon },

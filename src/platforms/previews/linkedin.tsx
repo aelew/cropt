@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import {
   EarthIcon,
   EllipsisIcon,
@@ -10,7 +11,6 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { cn } from '@/lib/utils';
 import { DisplayName, FirstName } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { linkedin } from '../specs';

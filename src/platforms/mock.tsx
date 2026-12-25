@@ -1,7 +1,7 @@
+import { cn } from 'cn';
 import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 
 import { useStudio } from '@/features/studio/studio-context';
-import { cn } from '@/lib/utils';
 import { avatarBacking } from './avatar-backing';
 import type { PlatformColors, PlatformSpec } from './types';
 

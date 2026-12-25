@@ -1,9 +1,9 @@
 import type { VariantProps } from 'class-variance-authority';
+import { cn } from 'cn';
 import { useEffect, useEffectEvent, useRef } from 'react';
 import type { ComponentProps } from 'react';
 
 import { buttonVariants } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { useStudio } from './studio-context';
 
 type PhotoPickerProps = ComponentProps<'label'> &

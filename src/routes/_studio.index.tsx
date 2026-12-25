@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { cn } from 'cn';
 import { ChevronRightIcon } from 'lucide-react';
 
 import { Avatar } from '@/components/avatar';
 import { PlatformLogo } from '@/components/platform-logo';
 import { pageHead } from '@/lib/meta';
-import { cn } from '@/lib/utils';
 import { avatarBacking } from '@/platforms/avatar-backing';
 import { DimensionLine } from '@/platforms/dimension-line';
 import { glances } from '@/platforms/glances';

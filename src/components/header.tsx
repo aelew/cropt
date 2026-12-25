@@ -1,11 +1,11 @@
 import { Link, useLocation } from '@tanstack/react-router';
+import { cn } from 'cn';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { PlatformLogo } from '@/components/platform-logo';
 import { buttonVariants } from '@/components/ui/button';
 import { shapeAt } from '@/features/crop/shapes';
 import { APP_NAME, REPO_URL } from '@/lib/meta';
-import { cn } from '@/lib/utils';
 import { platforms } from '@/platforms/specs';
 import { useRoutePlatform } from '@/platforms/use-route-platform';
 

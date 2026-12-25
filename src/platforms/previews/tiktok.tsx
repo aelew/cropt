@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import {
   BookmarkIcon,
   Columns3Icon,
@@ -16,7 +17,6 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { cn } from '@/lib/utils';
 import { DisplayName, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { tiktok } from '../specs';

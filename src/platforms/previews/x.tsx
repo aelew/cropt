@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import {
   BookmarkIcon,
   CalendarDaysIcon,
@@ -15,7 +16,6 @@ import type { LucideIcon } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { cn } from '@/lib/utils';
 import { DisplayName, FirstName, Username } from '../identity';
 import { Name, Picture, Stranger } from '../mock';
 import { x } from '../specs';

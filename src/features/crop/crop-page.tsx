@@ -1,5 +1,6 @@
 import { Link, Outlet, useMatches } from '@tanstack/react-router';
 import * as Cropper from '@zriz/react/cropper';
+import { cn } from 'cn';
 import { ArrowLeftRightIcon, ScanIcon } from 'lucide-react';
 import { useState } from 'react';
 
@@ -10,7 +11,6 @@ import { DeviceNote } from '@/features/studio/device-note';
 import { EmptyMat } from '@/features/studio/empty-mat';
 import { ErrorAlert } from '@/features/studio/error-alert';
 import { useStudio } from '@/features/studio/studio-context';
-import { cn } from '@/lib/utils';
 import { cornerRadius } from './export-image';
 import { ExportSettings } from './export-settings';
 import { hasRatio, shapeAt, shapes } from './shapes';

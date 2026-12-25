@@ -1,6 +1,7 @@
 import { useMediaQuery } from '@base-ui/react/unstable-use-media-query';
 import { useRouter } from '@tanstack/react-router';
 import * as Cropper from '@zriz/react/cropper';
+import { cn } from 'cn';
 import { ChevronDownIcon, CropIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -16,7 +17,6 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { PHONE_QUERY } from '@/lib/media';
-import { cn } from '@/lib/utils';
 import { avatarBacking } from '@/platforms/avatar-backing';
 import { useRoutePlatform } from '@/platforms/use-route-platform';
 import { CropControls } from './crop-controls';

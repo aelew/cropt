@@ -218,7 +218,7 @@ When you confirm a size, update `specs.ts` and this table together.
 - Do not use `light-dark()` for mockup colors. Lightning CSS compiles it in a way that breaks a preview theme that differs from the site theme.
 - Lucide names flip icons after the mirror line, so "Flip horizontally" uses `CaretsToAxisDashedVertical`.
 - `patches/` changes three things in Zriz. It reduces how far and how fast a crop bounces at its edges. For photos over 3584 px, it halves the photo in whole steps to make the preview, and draws an export from that preview like any other step. It also decodes only the part around the crop when a zoomed photo is sharpened or exported. That change is only in `dist`, mostly in `decode-box.js`. Bun applies the patch only to `@zriz/core` 0.3.0, so make a new one when that version changes.
-- `cn` comes from the `cn` package that shadcn installs. `src/lib/utils.ts` re-exports it.
+- Import `cn` directly from the `cn` package that shadcn installs.
 - Prettier sorts Tailwind classes, so scripted text replacements on class names can silently miss.
 
 ## Next steps

@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import {
   BookmarkIcon,
   ChevronRightIcon,
@@ -26,7 +27,6 @@ import type { LucideProps } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { cn } from '@/lib/utils';
 import { DisplayName, SAMPLE_FIRST_NAME, Username } from '../identity';
 import { Picture, Stranger } from '../mock';
 import { beli } from '../specs';

@@ -1,4 +1,5 @@
 import { CropperContext, useCropperValue, useZoom } from '@zriz/react';
+import { cn } from 'cn';
 import { CheckIcon, DownloadIcon, TriangleAlertIcon } from 'lucide-react';
 import { use } from 'react';
 
@@ -8,7 +9,6 @@ import {
   NativeSelectOption
 } from '@/components/ui/native-select';
 import { Spinner } from '@/components/ui/spinner';
-import { cn } from '@/lib/utils';
 import { platforms } from '@/platforms/specs';
 import type { PlatformSpec } from '@/platforms/types';
 import { ErrorAlert } from './error-alert';

@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import {
   ArrowDownWideNarrowIcon,
   BookmarkIcon,
@@ -15,7 +16,6 @@ import {
 import type { ReactNode } from 'react';
 
 import { Avatar } from '@/components/avatar';
-import { cn } from '@/lib/utils';
 import { DisplayName, Username } from '../identity';
 import { Meta, Name, Picture, Stranger } from '../mock';
 import { youtube } from '../specs';

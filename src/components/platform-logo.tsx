@@ -1,4 +1,5 @@
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
+
 import type { PlatformId } from '@/platforms/specs';
 
 interface PlatformLogoProps {
