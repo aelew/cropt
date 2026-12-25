@@ -103,11 +103,12 @@ Every requested integration is in use: Tailwind, Cloudflare, TanStack Query and 
 
 ## Environment variables
 
-| Name            | Required | Purpose                                                                                 |
-| --------------- | -------- | --------------------------------------------------------------------------------------- |
-| `VITE_BASE_URL` | No       | Public origin without a trailing slash. Adds canonical URLs, `og:url` and `sitemap.xml` |
+| Name                        | Required | Purpose                                                                                 |
+| --------------------------- | -------- | --------------------------------------------------------------------------------------- |
+| `VITE_BASE_URL`             | No       | Public origin without a trailing slash. Adds canonical URLs, `og:url` and `sitemap.xml` |
+| `VITE_PLAUSIBLE_SCRIPT_URL` | No       | Plausible script. Without it, pages have no analytics. Set only in `.env.production`    |
 
-It is read at build time. `.env.production` holds the live domain, and `.env.development` holds `http://localhost:3000` for the dev server. `.env.production` is not in Git, so create it with `VITE_BASE_URL` before you deploy from a new checkout. These files win over `.env`. Without a value the build works, but has no canonical URLs and no sitemap. `public/robots.txt` repeats the domain.
+Both are read at build time. `.env.production` holds the live domain, and `.env.development` holds `http://localhost:3000` for the dev server. `.env.production` is not in Git, so create it with both variables before you deploy from a new checkout. These files win over `.env`. Without `VITE_BASE_URL` the build works, but has no canonical URLs and no sitemap. `public/robots.txt` repeats the domain.
 
 The dev server has canonical URLs but no sitemap. To check one with local URLs, run `bun run build --mode development`. Do not deploy that build.
 

@@ -33,6 +33,9 @@ const SYSTEM_THEME_SCRIPT = `(() => {
   query.addEventListener('change', apply);
 })()`;
 
+const PLAUSIBLE_INIT_SCRIPT = `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+plausible.init()`;
+
 export const Route = createRootRouteWithContext<RootRouteContext>()({
   head: () => ({
     meta: [
@@ -46,7 +49,13 @@ export const Route = createRootRouteWithContext<RootRouteContext>()({
     links: [
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
-    ]
+    ],
+    scripts: import.meta.env.VITE_PLAUSIBLE_SCRIPT_URL
+      ? [
+          { src: import.meta.env.VITE_PLAUSIBLE_SCRIPT_URL, async: true },
+          { children: PLAUSIBLE_INIT_SCRIPT }
+        ]
+      : []
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFound
