@@ -71,6 +71,7 @@ function RootDocument({ children }: PropsWithChildren) {
         <ScriptOnce>{SYSTEM_THEME_SCRIPT}</ScriptOnce>
         {children}
         <TanStackDevtools
+          config={{ triggerHidden: true }}
           plugins={[
             {
               name: 'TanStack Router',
