@@ -39,13 +39,18 @@ export function Header() {
 
     const current = nav.querySelector<HTMLElement>('[aria-current="page"]');
 
-    if (current) {
+    const centerCurrent = () => {
+      if (!current) return;
+
       const navBox = nav.getBoundingClientRect();
       const box = current.getBoundingClientRect();
 
       nav.scrollLeft +=
         box.left + box.width / 2 - navBox.left - navBox.width / 2;
-    }
+    };
+
+    centerCurrent();
+    updateNavFade(nav);
 
     // first placement starts from rest so the highlight slides in on load
     if (!highlight.style.width) {
@@ -59,6 +64,9 @@ export function Header() {
     applyPosition(highlight, target);
 
     const observer = new ResizeObserver(() => {
+      centerCurrent();
+      updateNavFade(nav);
+
       const next = getTarget();
       if (next.left === target.left && next.width === target.width) return;
 
@@ -99,7 +107,8 @@ export function Header() {
           <nav
             ref={navRef}
             aria-label="Platforms"
-            className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:justify-center-safe max-md:overflow-x-auto max-md:px-2 md:h-full md:flex-1 md:items-center"
+            onScroll={(event) => updateNavFade(event.currentTarget)}
+            className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-md:overflow-x-auto max-md:overscroll-x-contain max-md:mask-[linear-gradient(to_right,#0006,black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,1.5rem)),#0006)] max-[21.5rem]:w-54 md:h-full md:flex-1 md:items-center"
           >
             <span
               ref={highlightRef}
@@ -113,7 +122,7 @@ export function Header() {
                 key={id}
                 to={path}
                 aria-current={id === routePlatform?.id ? 'page' : undefined}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg max-md:max-[359px]:size-10 md:h-9 md:max-[840px]:text-[13px] md:max-lg:gap-1 md:max-lg:px-1"
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9 md:max-[840px]:text-[13px] md:max-lg:gap-1 md:max-lg:px-1"
               >
                 <PlatformLogo
                   id={id}
@@ -128,6 +137,13 @@ export function Header() {
       </div>
     </header>
   );
+}
+
+function updateNavFade(nav: HTMLElement) {
+  const remaining = nav.scrollWidth - nav.clientWidth - nav.scrollLeft;
+
+  nav.style.setProperty('--fade-left', nav.scrollLeft > 1 ? '1.5rem' : '0px');
+  nav.style.setProperty('--fade-right', remaining > 1 ? '1.5rem' : '0px');
 }
 
 interface LogoMarkProps {
