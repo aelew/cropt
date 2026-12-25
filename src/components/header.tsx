@@ -130,7 +130,7 @@ export function Header() {
             ref={navRef}
             aria-label="Platforms"
             onScroll={(event) => updateNavFade(event.currentTarget)}
-            className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-md:overflow-x-auto max-md:overscroll-x-contain max-md:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-[21.5rem]:w-54 md:h-full md:flex-1 md:items-center"
+            className="relative isolate flex min-w-0 [scrollbar-width:none] max-md:mx-auto max-md:w-66 max-md:max-w-[calc(100%-5rem)] max-md:overflow-x-auto max-md:overscroll-x-contain max-md:mask-[linear-gradient(to_right,transparent,#000b_calc(var(--fade-left,0px)/2),black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,2rem)),#000b_calc(100%_-_var(--fade-right,2rem)/2),transparent)] max-[21.5rem]:w-54 md:h-full md:flex-1 md:items-center xl:ml-4"
           >
             <span
               ref={highlightRef}
@@ -144,7 +144,7 @@ export function Header() {
                 key={id}
                 to={path}
                 aria-current={id === routePlatform?.id ? 'page' : undefined}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9 md:max-xl:flex-1 md:max-xl:justify-center md:max-lg:gap-1 md:max-lg:px-1 xl:px-3.5"
+                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-ring group max-md:active:bg-muted flex shrink-0 items-center gap-1.5 px-3 text-sm font-medium tracking-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset max-md:size-12 max-md:justify-center max-md:rounded-lg md:h-9 md:max-xl:flex-1 md:max-xl:justify-center md:max-lg:gap-1 md:max-lg:px-1"
               >
                 <PlatformLogo
                   id={id}
