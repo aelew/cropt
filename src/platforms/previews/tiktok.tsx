@@ -268,7 +268,7 @@ function Comment({ name, tone, time, likes, isReply, children }: CommentProps) {
 }
 
 const threads = [
-  { name: 'Wanda', text: 'Shared a video', time: '10:20', tone: 1 },
+  { name: 'Wanda', text: 'Shared a video', time: '9:20', tone: 1 },
   { name: 'Petros K', text: 'Utilities included?', time: '12/21', tone: 2 },
   { name: 'Sun-hee', text: 'Haha yes', time: '12/19', tone: 0 }
 ];
