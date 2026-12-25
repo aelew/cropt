@@ -125,14 +125,17 @@ interface ExportSizeProps {
 
 function ExportSize({ spec: { avatars, upload } }: ExportSizeProps) {
   const cropper = use(CropperContext);
-  const zoom = useZoom();
 
-  // subscribe to finished edits so the reported size follows the crop
+  // subscribe to zoom and finished edits so the reported size follows the crop
+  useZoom();
   useCropperValue();
 
   const cropWidth = cropper?.getPixelCrop()?.width ?? upload.size;
-  const width = Math.min(Math.floor(cropWidth), upload.size);
-  const widestCrop = Math.floor((cropWidth * zoom.value) / zoom.min);
+  const width = Math.min(cropWidth, upload.size);
+
+  // use the unrounded crop because zoom would multiply a rounding error
+  const exactWidth = cropper?.getCropState()?.crop.width ?? upload.size;
+  const widestCrop = Math.floor(exactWidth * (cropper?.getZoom() ?? 1) + 1e-6);
   const reachable = Math.min(widestCrop, upload.size);
   const format = upload.type === 'image/png' ? 'PNG' : 'JPG';
 
