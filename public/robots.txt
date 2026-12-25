@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cropt.aelew.com/sitemap.xml
+Sitemap: https://cropt.me/sitemap.xml

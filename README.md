@@ -1,10 +1,10 @@
 # ✂️&nbsp;&nbsp;cropt
 
 See how your profile picture looks on different social media platforms before you upload it.\
-Try the [profile picture previews](https://cropt.aelew.com/) or [crop an image](https://cropt.aelew.com/crop) to a custom shape!
+Try the [profile picture previews](https://cropt.me/) or [crop an image](https://cropt.me/crop) to a custom shape!
 
 **Supported preview platforms:**\
-[Instagram](https://cropt.aelew.com/preview/instagram) · [Discord](https://cropt.aelew.com/preview/discord) · [X (Twitter)](https://cropt.aelew.com/preview/twitter) · [LinkedIn](https://cropt.aelew.com/preview/linkedin) · [TikTok](https://cropt.aelew.com/preview/tiktok) · [YouTube](https://cropt.aelew.com/preview/youtube) · [BeReal](https://cropt.aelew.com/preview/bereal)
+[Instagram](https://cropt.me/preview/instagram) · [Discord](https://cropt.me/preview/discord) · [X (Twitter)](https://cropt.me/preview/twitter) · [LinkedIn](https://cropt.me/preview/linkedin) · [TikTok](https://cropt.me/preview/tiktok) · [YouTube](https://cropt.me/preview/youtube) · [BeReal](https://cropt.me/preview/bereal)
 
 ## Features
 
