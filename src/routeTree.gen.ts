@@ -11,14 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as StudioRouteImport } from './routes/_studio'
 import { Route as StudioIndexRouteImport } from './routes/_studio.index'
-import { Route as StudioBerealRouteImport } from './routes/_studio.bereal'
-import { Route as StudioDiscordRouteImport } from './routes/_studio.discord'
-import { Route as StudioInstagramRouteImport } from './routes/_studio.instagram'
-import { Route as StudioLinkedinRouteImport } from './routes/_studio.linkedin'
-import { Route as StudioTiktokRouteImport } from './routes/_studio.tiktok'
-import { Route as StudioTwitterRouteImport } from './routes/_studio.twitter'
-import { Route as StudioXRouteImport } from './routes/_studio.x'
-import { Route as StudioYoutubeRouteImport } from './routes/_studio.youtube'
+import { Route as StudioPreviewBerealRouteImport } from './routes/_studio.preview.bereal'
+import { Route as StudioPreviewDiscordRouteImport } from './routes/_studio.preview.discord'
+import { Route as StudioPreviewInstagramRouteImport } from './routes/_studio.preview.instagram'
+import { Route as StudioPreviewLinkedinRouteImport } from './routes/_studio.preview.linkedin'
+import { Route as StudioPreviewTiktokRouteImport } from './routes/_studio.preview.tiktok'
+import { Route as StudioPreviewTwitterRouteImport } from './routes/_studio.preview.twitter'
+import { Route as StudioPreviewYoutubeRouteImport } from './routes/_studio.preview.youtube'
 
 const StudioRoute = StudioRouteImport.update({
   id: '/_studio',
@@ -29,117 +28,106 @@ const StudioIndexRoute = StudioIndexRouteImport.update({
   path: '/',
   getParentRoute: () => StudioRoute,
 } as any)
-const StudioBerealRoute = StudioBerealRouteImport.update({
-  id: '/bereal',
-  path: '/bereal',
+const StudioPreviewBerealRoute = StudioPreviewBerealRouteImport.update({
+  id: '/preview/bereal',
+  path: '/preview/bereal',
   getParentRoute: () => StudioRoute,
 } as any)
-const StudioDiscordRoute = StudioDiscordRouteImport.update({
-  id: '/discord',
-  path: '/discord',
+const StudioPreviewDiscordRoute = StudioPreviewDiscordRouteImport.update({
+  id: '/preview/discord',
+  path: '/preview/discord',
   getParentRoute: () => StudioRoute,
 } as any)
-const StudioInstagramRoute = StudioInstagramRouteImport.update({
-  id: '/instagram',
-  path: '/instagram',
+const StudioPreviewInstagramRoute = StudioPreviewInstagramRouteImport.update({
+  id: '/preview/instagram',
+  path: '/preview/instagram',
   getParentRoute: () => StudioRoute,
 } as any)
-const StudioLinkedinRoute = StudioLinkedinRouteImport.update({
-  id: '/linkedin',
-  path: '/linkedin',
+const StudioPreviewLinkedinRoute = StudioPreviewLinkedinRouteImport.update({
+  id: '/preview/linkedin',
+  path: '/preview/linkedin',
   getParentRoute: () => StudioRoute,
 } as any)
-const StudioTiktokRoute = StudioTiktokRouteImport.update({
-  id: '/tiktok',
-  path: '/tiktok',
+const StudioPreviewTiktokRoute = StudioPreviewTiktokRouteImport.update({
+  id: '/preview/tiktok',
+  path: '/preview/tiktok',
   getParentRoute: () => StudioRoute,
 } as any)
-const StudioTwitterRoute = StudioTwitterRouteImport.update({
-  id: '/twitter',
-  path: '/twitter',
+const StudioPreviewTwitterRoute = StudioPreviewTwitterRouteImport.update({
+  id: '/preview/twitter',
+  path: '/preview/twitter',
   getParentRoute: () => StudioRoute,
 } as any)
-const StudioXRoute = StudioXRouteImport.update({
-  id: '/x',
-  path: '/x',
-  getParentRoute: () => StudioRoute,
-} as any)
-const StudioYoutubeRoute = StudioYoutubeRouteImport.update({
-  id: '/youtube',
-  path: '/youtube',
+const StudioPreviewYoutubeRoute = StudioPreviewYoutubeRouteImport.update({
+  id: '/preview/youtube',
+  path: '/preview/youtube',
   getParentRoute: () => StudioRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof StudioIndexRoute
-  '/bereal': typeof StudioBerealRoute
-  '/discord': typeof StudioDiscordRoute
-  '/instagram': typeof StudioInstagramRoute
-  '/linkedin': typeof StudioLinkedinRoute
-  '/tiktok': typeof StudioTiktokRoute
-  '/twitter': typeof StudioTwitterRoute
-  '/x': typeof StudioXRoute
-  '/youtube': typeof StudioYoutubeRoute
+  '/preview/bereal': typeof StudioPreviewBerealRoute
+  '/preview/discord': typeof StudioPreviewDiscordRoute
+  '/preview/instagram': typeof StudioPreviewInstagramRoute
+  '/preview/linkedin': typeof StudioPreviewLinkedinRoute
+  '/preview/tiktok': typeof StudioPreviewTiktokRoute
+  '/preview/twitter': typeof StudioPreviewTwitterRoute
+  '/preview/youtube': typeof StudioPreviewYoutubeRoute
 }
 export interface FileRoutesByTo {
-  '/bereal': typeof StudioBerealRoute
-  '/discord': typeof StudioDiscordRoute
-  '/instagram': typeof StudioInstagramRoute
-  '/linkedin': typeof StudioLinkedinRoute
-  '/tiktok': typeof StudioTiktokRoute
-  '/twitter': typeof StudioTwitterRoute
-  '/x': typeof StudioXRoute
-  '/youtube': typeof StudioYoutubeRoute
   '/': typeof StudioIndexRoute
+  '/preview/bereal': typeof StudioPreviewBerealRoute
+  '/preview/discord': typeof StudioPreviewDiscordRoute
+  '/preview/instagram': typeof StudioPreviewInstagramRoute
+  '/preview/linkedin': typeof StudioPreviewLinkedinRoute
+  '/preview/tiktok': typeof StudioPreviewTiktokRoute
+  '/preview/twitter': typeof StudioPreviewTwitterRoute
+  '/preview/youtube': typeof StudioPreviewYoutubeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_studio': typeof StudioRouteWithChildren
-  '/_studio/bereal': typeof StudioBerealRoute
-  '/_studio/discord': typeof StudioDiscordRoute
-  '/_studio/instagram': typeof StudioInstagramRoute
-  '/_studio/linkedin': typeof StudioLinkedinRoute
-  '/_studio/tiktok': typeof StudioTiktokRoute
-  '/_studio/twitter': typeof StudioTwitterRoute
-  '/_studio/x': typeof StudioXRoute
-  '/_studio/youtube': typeof StudioYoutubeRoute
   '/_studio/': typeof StudioIndexRoute
+  '/_studio/preview/bereal': typeof StudioPreviewBerealRoute
+  '/_studio/preview/discord': typeof StudioPreviewDiscordRoute
+  '/_studio/preview/instagram': typeof StudioPreviewInstagramRoute
+  '/_studio/preview/linkedin': typeof StudioPreviewLinkedinRoute
+  '/_studio/preview/tiktok': typeof StudioPreviewTiktokRoute
+  '/_studio/preview/twitter': typeof StudioPreviewTwitterRoute
+  '/_studio/preview/youtube': typeof StudioPreviewYoutubeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/bereal'
-    | '/discord'
-    | '/instagram'
-    | '/linkedin'
-    | '/tiktok'
-    | '/twitter'
-    | '/x'
-    | '/youtube'
+    | '/preview/bereal'
+    | '/preview/discord'
+    | '/preview/instagram'
+    | '/preview/linkedin'
+    | '/preview/tiktok'
+    | '/preview/twitter'
+    | '/preview/youtube'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/bereal'
-    | '/discord'
-    | '/instagram'
-    | '/linkedin'
-    | '/tiktok'
-    | '/twitter'
-    | '/x'
-    | '/youtube'
     | '/'
+    | '/preview/bereal'
+    | '/preview/discord'
+    | '/preview/instagram'
+    | '/preview/linkedin'
+    | '/preview/tiktok'
+    | '/preview/twitter'
+    | '/preview/youtube'
   id:
     | '__root__'
     | '/_studio'
-    | '/_studio/bereal'
-    | '/_studio/discord'
-    | '/_studio/instagram'
-    | '/_studio/linkedin'
-    | '/_studio/tiktok'
-    | '/_studio/twitter'
-    | '/_studio/x'
-    | '/_studio/youtube'
     | '/_studio/'
+    | '/_studio/preview/bereal'
+    | '/_studio/preview/discord'
+    | '/_studio/preview/instagram'
+    | '/_studio/preview/linkedin'
+    | '/_studio/preview/tiktok'
+    | '/_studio/preview/twitter'
+    | '/_studio/preview/youtube'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -162,87 +150,78 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioIndexRouteImport
       parentRoute: typeof StudioRoute
     }
-    '/_studio/bereal': {
-      id: '/_studio/bereal'
-      path: '/bereal'
-      fullPath: '/bereal'
-      preLoaderRoute: typeof StudioBerealRouteImport
+    '/_studio/preview/bereal': {
+      id: '/_studio/preview/bereal'
+      path: '/preview/bereal'
+      fullPath: '/preview/bereal'
+      preLoaderRoute: typeof StudioPreviewBerealRouteImport
       parentRoute: typeof StudioRoute
     }
-    '/_studio/discord': {
-      id: '/_studio/discord'
-      path: '/discord'
-      fullPath: '/discord'
-      preLoaderRoute: typeof StudioDiscordRouteImport
+    '/_studio/preview/discord': {
+      id: '/_studio/preview/discord'
+      path: '/preview/discord'
+      fullPath: '/preview/discord'
+      preLoaderRoute: typeof StudioPreviewDiscordRouteImport
       parentRoute: typeof StudioRoute
     }
-    '/_studio/instagram': {
-      id: '/_studio/instagram'
-      path: '/instagram'
-      fullPath: '/instagram'
-      preLoaderRoute: typeof StudioInstagramRouteImport
+    '/_studio/preview/instagram': {
+      id: '/_studio/preview/instagram'
+      path: '/preview/instagram'
+      fullPath: '/preview/instagram'
+      preLoaderRoute: typeof StudioPreviewInstagramRouteImport
       parentRoute: typeof StudioRoute
     }
-    '/_studio/linkedin': {
-      id: '/_studio/linkedin'
-      path: '/linkedin'
-      fullPath: '/linkedin'
-      preLoaderRoute: typeof StudioLinkedinRouteImport
+    '/_studio/preview/linkedin': {
+      id: '/_studio/preview/linkedin'
+      path: '/preview/linkedin'
+      fullPath: '/preview/linkedin'
+      preLoaderRoute: typeof StudioPreviewLinkedinRouteImport
       parentRoute: typeof StudioRoute
     }
-    '/_studio/tiktok': {
-      id: '/_studio/tiktok'
-      path: '/tiktok'
-      fullPath: '/tiktok'
-      preLoaderRoute: typeof StudioTiktokRouteImport
+    '/_studio/preview/tiktok': {
+      id: '/_studio/preview/tiktok'
+      path: '/preview/tiktok'
+      fullPath: '/preview/tiktok'
+      preLoaderRoute: typeof StudioPreviewTiktokRouteImport
       parentRoute: typeof StudioRoute
     }
-    '/_studio/twitter': {
-      id: '/_studio/twitter'
-      path: '/twitter'
-      fullPath: '/twitter'
-      preLoaderRoute: typeof StudioTwitterRouteImport
+    '/_studio/preview/twitter': {
+      id: '/_studio/preview/twitter'
+      path: '/preview/twitter'
+      fullPath: '/preview/twitter'
+      preLoaderRoute: typeof StudioPreviewTwitterRouteImport
       parentRoute: typeof StudioRoute
     }
-    '/_studio/x': {
-      id: '/_studio/x'
-      path: '/x'
-      fullPath: '/x'
-      preLoaderRoute: typeof StudioXRouteImport
-      parentRoute: typeof StudioRoute
-    }
-    '/_studio/youtube': {
-      id: '/_studio/youtube'
-      path: '/youtube'
-      fullPath: '/youtube'
-      preLoaderRoute: typeof StudioYoutubeRouteImport
+    '/_studio/preview/youtube': {
+      id: '/_studio/preview/youtube'
+      path: '/preview/youtube'
+      fullPath: '/preview/youtube'
+      preLoaderRoute: typeof StudioPreviewYoutubeRouteImport
       parentRoute: typeof StudioRoute
     }
   }
 }
 
 interface StudioRouteChildren {
-  StudioBerealRoute: typeof StudioBerealRoute
-  StudioDiscordRoute: typeof StudioDiscordRoute
-  StudioInstagramRoute: typeof StudioInstagramRoute
-  StudioLinkedinRoute: typeof StudioLinkedinRoute
-  StudioTiktokRoute: typeof StudioTiktokRoute
-  StudioTwitterRoute: typeof StudioTwitterRoute
-  StudioXRoute: typeof StudioXRoute
-  StudioYoutubeRoute: typeof StudioYoutubeRoute
   StudioIndexRoute: typeof StudioIndexRoute
+  StudioPreviewBerealRoute: typeof StudioPreviewBerealRoute
+  StudioPreviewDiscordRoute: typeof StudioPreviewDiscordRoute
+  StudioPreviewInstagramRoute: typeof StudioPreviewInstagramRoute
+  StudioPreviewLinkedinRoute: typeof StudioPreviewLinkedinRoute
+  StudioPreviewTiktokRoute: typeof StudioPreviewTiktokRoute
+  StudioPreviewTwitterRoute: typeof StudioPreviewTwitterRoute
+  StudioPreviewYoutubeRoute: typeof StudioPreviewYoutubeRoute
 }
 
 const StudioRouteChildren: StudioRouteChildren = {
-  StudioBerealRoute: StudioBerealRoute,
-  StudioDiscordRoute: StudioDiscordRoute,
-  StudioInstagramRoute: StudioInstagramRoute,
-  StudioLinkedinRoute: StudioLinkedinRoute,
-  StudioTiktokRoute: StudioTiktokRoute,
-  StudioTwitterRoute: StudioTwitterRoute,
-  StudioXRoute: StudioXRoute,
-  StudioYoutubeRoute: StudioYoutubeRoute,
   StudioIndexRoute: StudioIndexRoute,
+  StudioPreviewBerealRoute: StudioPreviewBerealRoute,
+  StudioPreviewDiscordRoute: StudioPreviewDiscordRoute,
+  StudioPreviewInstagramRoute: StudioPreviewInstagramRoute,
+  StudioPreviewLinkedinRoute: StudioPreviewLinkedinRoute,
+  StudioPreviewTiktokRoute: StudioPreviewTiktokRoute,
+  StudioPreviewTwitterRoute: StudioPreviewTwitterRoute,
+  StudioPreviewYoutubeRoute: StudioPreviewYoutubeRoute,
 }
 
 const StudioRouteWithChildren =

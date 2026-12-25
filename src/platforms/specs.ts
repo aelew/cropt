@@ -5,7 +5,7 @@ const defineSpec = <const T extends PlatformSpec>(spec: T) => spec;
 export const instagram = defineSpec({
   id: 'instagram',
   name: 'Instagram',
-  path: '/instagram',
+  path: '/preview/instagram',
   description:
     'Compare your Instagram profile picture in posts, comments, and messages. Crop it in your browser and export a JPG up to 1080 × 1080 px.',
   intro: 'See your photo in posts and comments.',
@@ -55,7 +55,7 @@ export const instagram = defineSpec({
 export const discord = defineSpec({
   id: 'discord',
   name: 'Discord',
-  path: '/discord',
+  path: '/preview/discord',
   description:
     'Preview your Discord avatar in server chat, voice channels, and direct messages. Crop your PFP and export a PNG up to 1024 × 1024 px.',
   intro: 'See your photo in chat and calls.',
@@ -108,7 +108,7 @@ export const discord = defineSpec({
 export const x = defineSpec({
   id: 'twitter',
   name: 'X (Twitter)',
-  path: '/twitter',
+  path: '/preview/twitter',
   description:
     'Check your X (Twitter) profile picture in posts, replies, and quoted posts. Crop your photo and export a JPG up to 400 × 400 px.',
   intro: 'See your photo in posts and replies.',
@@ -158,7 +158,7 @@ export const x = defineSpec({
 export const linkedin = defineSpec({
   id: 'linkedin',
   name: 'LinkedIn',
-  path: '/linkedin',
+  path: '/preview/linkedin',
   description:
     'Preview your LinkedIn profile photo in the feed, comments, and messages. Crop your headshot and export a JPG up to 800 × 800 px.',
   intro: 'See your photo in the feed and inbox.',
@@ -205,7 +205,7 @@ export const linkedin = defineSpec({
 export const tiktok = defineSpec({
   id: 'tiktok',
   name: 'TikTok',
-  path: '/tiktok',
+  path: '/preview/tiktok',
   description:
     'See how your TikTok profile picture looks on videos, in comments, and in replies. Crop your photo and export a JPG up to 720 × 720 px.',
   intro: 'See your photo on videos and in replies.',
@@ -254,7 +254,7 @@ export const tiktok = defineSpec({
 export const youtube = defineSpec({
   id: 'youtube',
   name: 'YouTube',
-  path: '/youtube',
+  path: '/preview/youtube',
   description:
     'Compare your YouTube channel picture on your channel, the home feed, and the watch page. Crop and export a JPG up to 800 × 800 px.',
   intro: 'See your photo in comments and live chat.',
@@ -314,7 +314,7 @@ const berealColors = {
 export const bereal = defineSpec({
   id: 'bereal',
   name: 'BeReal',
-  path: '/bereal',
+  path: '/preview/bereal',
   description:
     'Check the tall BeReal profile crop and the smaller photos in your feed and comments. Export a square JPG up to 1350 × 1350 px.',
   intro: 'See your photo in the feed and comments.',
