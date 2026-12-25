@@ -23,17 +23,20 @@ The mockups must be accurate: avatar size, crop shape, spacing, type sizes and c
 
 Use Bun. Do not add pnpm, npm or Yarn lockfiles.
 
-| Command           | Purpose                                            |
-| ----------------- | -------------------------------------------------- |
-| `bun install`     | Install dependencies                               |
-| `bun run dev`     | Dev server on port 3000                            |
-| `bun run check`   | Prettier, ESLint and TypeScript, without writing   |
-| `bun run fix`     | The same three, with fixes applied                 |
-| `bun run build`   | Production build, which also prerenders every page |
-| `bun run preview` | Serve the production build in the Workers runtime  |
-| `bun run deploy`  | Build, then `wrangler deploy`                      |
+| Command              | Purpose                                            |
+| -------------------- | -------------------------------------------------- |
+| `bun install`        | Install dependencies                               |
+| `bun run dev`        | Dev server on port 3000                            |
+| `bun run check`      | Prettier, ESLint and TypeScript, without writing   |
+| `bun run check:full` | The same three, without cached results             |
+| `bun run fix`        | The same three, with fixes applied                 |
+| `bun run build`      | Production build, which also prerenders every page |
+| `bun run preview`    | Serve the production build in the Workers runtime  |
+| `bun run deploy`     | Build, then `wrangler deploy`                      |
 
 There are no automated tests yet.
+
+`check` and `fix` cache results in `node_modules/.cache/check`. Cached ESLint can miss type-aware problems in files you did not edit, and plugin upgrades do not clear the cache. Run `bun run check:full` before a deploy and after dependencies change.
 
 ## Code style
 
