@@ -107,7 +107,9 @@ Every requested integration is in use: Tailwind, Cloudflare, TanStack Query and 
 | --------------- | -------- | --------------------------------------------------------------------------------------- |
 | `VITE_BASE_URL` | No       | Public origin without a trailing slash. Adds canonical URLs, `og:url` and `sitemap.xml` |
 
-It is read at build time, so set it before `bun run build`. Without it the build works, but has no canonical URLs and no sitemap. See `.env.example`.
+It is read at build time. `.env.production` holds the live domain, and `.env.development` holds `http://localhost:3000` for the dev server. These files win over `.env`, so use `.env.production.local` for a private override. Without a value the build works, but has no canonical URLs and no sitemap. `public/robots.txt` repeats the domain.
+
+The dev server has canonical URLs but no sitemap. To check one with local URLs, run `bun run build --mode development`. Do not deploy that build.
 
 ## Deployment
 
@@ -196,6 +198,6 @@ When you confirm a size, update `specs.ts` and this table together.
 ## Next steps
 
 - Check the remaining unverified avatar sizes. Most are in private messages.
-- Set `VITE_BASE_URL` once there is a domain, and add a social share image.
+- Add a social share image.
 - Add tests for the export and for the crop surviving navigation.
 - Ideas outside the first version: comparisons, a crop per platform, quality checks, background removal, batch export and banners.
