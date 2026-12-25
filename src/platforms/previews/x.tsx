@@ -51,12 +51,8 @@ function Profile() {
           <Avatar size={profile.size} />
         </div>
         <div className="flex gap-2 pt-3">
-          <RoundButton className="@max-[350px]:hidden">
-            <EllipsisIcon size={20} />
-          </RoundButton>
-          <RoundButton className="@max-[306px]:hidden">
-            <MailIcon size={20} />
-          </RoundButton>
+          <RoundButton Icon={EllipsisIcon} className="@max-[350px]:hidden" />
+          <RoundButton Icon={MailIcon} className="@max-[306px]:hidden" />
           <span className="bg-mock-strong text-mock-surface flex h-9 items-center rounded-full px-4.25 font-bold">
             Follow
           </span>
@@ -105,11 +101,11 @@ function Profile() {
 }
 
 interface RoundButtonProps {
+  Icon: LucideIcon;
   className: string;
-  children: ReactNode;
 }
 
-function RoundButton({ className, children }: RoundButtonProps) {
+function RoundButton({ Icon, className }: RoundButtonProps) {
   return (
     <span
       className={cn(
@@ -117,7 +113,7 @@ function RoundButton({ className, children }: RoundButtonProps) {
         className
       )}
     >
-      {children}
+      <Icon size={20} />
     </span>
   );
 }

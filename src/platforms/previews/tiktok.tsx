@@ -1,5 +1,6 @@
 import {
   BookmarkIcon,
+  Columns3Icon,
   EllipsisIcon,
   ForwardIcon,
   HeartIcon,
@@ -8,7 +9,6 @@ import {
   PauseIcon,
   PlayIcon,
   Repeat2Icon,
-  Rows3Icon,
   UserPlusIcon,
   Volume2Icon
 } from 'lucide-react';
@@ -60,14 +60,14 @@ function Profile() {
         </div>
       </div>
       <div className="border-mock-line text-mock-dim mt-5 flex border-b text-base/6 font-semibold @max-[688px]:justify-around @xl:text-lg/6">
-        <Tab icon={<Rows3Icon size={20} className="rotate-90" />} isActive>
+        <Tab Icon={Columns3Icon} isActive>
           Videos
         </Tab>
-        <Tab icon={<Repeat2Icon size={20} />}>Reposts</Tab>
+        <Tab Icon={Repeat2Icon}>Reposts</Tab>
         <span className="@max-[688px]:hidden">
-          <Tab icon={<BookmarkIcon size={20} />}>Favorites</Tab>
+          <Tab Icon={BookmarkIcon}>Favorites</Tab>
         </span>
-        <Tab icon={<HeartOffIcon size={20} />}>Liked</Tab>
+        <Tab Icon={HeartOffIcon}>Liked</Tab>
       </div>
       <div className="mt-5 grid grid-cols-3 gap-2 @xl:gap-4 @2xl:grid-cols-4">
         {['1.2K', '860', '4.1K', '612'].map((plays, index) => (
@@ -118,12 +118,12 @@ function RoundButton({ Icon, className }: RoundButtonProps) {
 }
 
 interface TabProps {
-  icon: ReactNode;
+  Icon: LucideIcon;
   isActive?: boolean;
   children: ReactNode;
 }
 
-function Tab({ icon, isActive, children }: TabProps) {
+function Tab({ Icon, isActive, children }: TabProps) {
   return (
     <span
       className={cn(
@@ -131,7 +131,7 @@ function Tab({ icon, isActive, children }: TabProps) {
         isActive && 'text-mock-ink border-mock-ink border-b-2'
       )}
     >
-      {icon}
+      <Icon size={20} />
       {children}
     </span>
   );
