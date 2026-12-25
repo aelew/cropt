@@ -170,7 +170,7 @@ function VisitorVideo() {
       title={VIDEO_TITLE}
       channel={<DisplayName />}
       views="1.2K"
-      age="2h ago"
+      age="6h ago"
     />
   );
 }
@@ -251,7 +251,7 @@ function Watch() {
         </div>
       </div>
       <div className="bg-mock-fill mt-3 rounded-xl p-3 text-sm/5">
-        <p className="font-medium">1.2K views&ensp;2h ago</p>
+        <p className="font-medium">1.2K views&ensp;6h ago</p>
         <p>
           six founders, one cabin, zero cell service.{' '}
           <span className="font-medium">...more</span>
