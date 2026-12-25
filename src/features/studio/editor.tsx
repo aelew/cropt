@@ -30,10 +30,13 @@ import type { PlatformExport } from './use-platform-export';
 
 export function Editor() {
   const isMobile = useMediaQuery(PHONE_QUERY, {});
-  const { hasPhoto } = useStudio();
+  const { hasPhoto, isLoading } = useStudio();
+
+  // photo picked in Cropper is already present when this mounts
+  const [startsClosed] = useState(hasPhoto || isLoading);
 
   if (hasPhoto && isMobile) {
-    return <MobileEditor />;
+    return <MobileEditor defaultOpen={!startsClosed} />;
   }
 
   return (
@@ -46,9 +49,13 @@ export function Editor() {
   );
 }
 
-function MobileEditor() {
+interface MobileEditorProps {
+  defaultOpen: boolean;
+}
+
+function MobileEditor({ defaultOpen }: MobileEditorProps) {
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const platformExport = usePlatformExport();
 
   useEffect(() => {
