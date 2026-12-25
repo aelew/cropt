@@ -72,8 +72,8 @@ function MobileEditor() {
       isHistoryMove = action.type !== 'PUSH' && action.type !== 'REPLACE';
     });
 
-    const stopRendered = router.subscribe('onRendered', () => {
-      if (!isHistoryMove) {
+    const stopRendered = router.subscribe('onRendered', ({ toLocation }) => {
+      if (!isHistoryMove && toLocation.pathname !== '/') {
         showPreview();
       }
     });

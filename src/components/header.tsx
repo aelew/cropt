@@ -100,6 +100,20 @@ export function Header() {
             to="/"
             aria-label={`${APP_NAME} home`}
             inert={isLogoVisible}
+            onClick={(event) => {
+              if (
+                pathname !== '/' ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              ) {
+                return;
+              }
+
+              event.preventDefault();
+              window.scrollTo({ top: 0 });
+            }}
             className="focus-visible:ring-ring absolute inset-y-0 left-0 z-10 flex items-center rounded-md px-2 transition-opacity duration-200 outline-none focus-visible:ring-2 focus-visible:ring-inset inert:opacity-0 md:hidden"
           >
             <LogoMark size={24} />
