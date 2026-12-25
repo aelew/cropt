@@ -2,7 +2,6 @@ import { CropIcon, ImageUpIcon } from 'lucide-react';
 
 import { CropMarks } from '@/components/crop-marks';
 import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
 import { PhotoPicker } from './photo-picker';
 import { useStudio } from './studio-context';
 
@@ -25,21 +24,7 @@ export function EmptyMat() {
           disabled={isLoading}
           className="h-11 px-5 shadow-xs has-data-[icon=inline-start]:pl-4 max-md:mt-3 md:h-10"
         >
-          {isLoading ? (
-            <Spinner data-icon="inline-start" />
-          ) : (
-            <>
-              <ImageUpIcon
-                strokeWidth={1.5}
-                data-icon="inline-start"
-                className="in-data-photo-waiting:hidden"
-              />
-              <Spinner
-                data-icon="inline-start"
-                className="hidden in-data-photo-waiting:block"
-              />
-            </>
-          )}
+          <ImageUpIcon strokeWidth={1.5} data-icon="inline-start" />
           Choose photo
         </PhotoPicker>
         <Button

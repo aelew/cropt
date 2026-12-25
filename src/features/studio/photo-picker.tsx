@@ -25,8 +25,6 @@ export function PhotoPicker({
   function takePhoto(input: HTMLInputElement) {
     const file = input.files?.[0];
 
-    delete document.documentElement.dataset.photoWaiting;
-
     // clear the input so the same file can trigger another change event
     input.value = '';
 
