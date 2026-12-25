@@ -38,6 +38,30 @@ There are no automated tests yet.
 
 `check` and `fix` cache results in `node_modules/.cache/check`. Cached ESLint can miss type-aware problems in files you did not edit, and plugin upgrades do not clear the cache. Run `bun run check:full` before a deploy and after dependencies change.
 
+## Working quickly
+
+- **Reuse a running dev server.** Before you start one, run `curl -s -m 5 http://localhost:3000/ | grep -o '<title>[^<]*'`. If it prints a cropt title and the server runs from your checkout, open that URL in the browser. Otherwise, start one and use the port it prints.
+- **Wait for a condition, not a fixed time.** Local pages are usually interactive within half a second. After you open one, run the script below, which returns once React has hydrated the page. Use a fixed wait only for an animation, and only for its length.
+- **Do not retry a page that hangs.** Check it with `curl`. If the server answers, close unused tabs or open `http://cropt.localhost:3000`, which has its own connection limit.
+
+```js
+await new Promise((resolve, reject) => {
+  const deadline = Date.now() + 5000;
+  const hydrated = () =>
+    [...document.querySelectorAll('a, button')].some((element) =>
+      Object.keys(element).some((key) => key.startsWith('__react'))
+    );
+
+  const poll = () => {
+    if (hydrated()) resolve('ready');
+    else if (Date.now() > deadline) reject(new Error('page did not hydrate'));
+    else setTimeout(poll, 50);
+  };
+
+  poll();
+});
+```
+
 ## Code style
 
 - **Code comments**: use the `code-comments` skill whenever writing, refactoring, or reviewing code. Add a comment only for a reason or constraint the code cannot convey. Keep comments to one or two lines. Start with lowercase, preserve the case of acronyms and names, and omit the final period.
