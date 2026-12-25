@@ -44,6 +44,15 @@ export function usePhotoIntake(openPhoto: (file: File) => void) {
     };
 
     const onPaste = (event: ClipboardEvent) => {
+      // some apps copy text with a picture of it, and a name field needs the text
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.isContentEditable &&
+        event.clipboardData?.types.includes('text/plain')
+      ) {
+        return;
+      }
+
       const file = event.clipboardData?.files[0];
 
       if (file) {
