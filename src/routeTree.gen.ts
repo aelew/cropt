@@ -17,6 +17,7 @@ import { Route as StudioPreviewInstagramRouteImport } from './routes/_studio.pre
 import { Route as StudioPreviewLinkedinRouteImport } from './routes/_studio.preview.linkedin'
 import { Route as StudioPreviewTiktokRouteImport } from './routes/_studio.preview.tiktok'
 import { Route as StudioPreviewTwitterRouteImport } from './routes/_studio.preview.twitter'
+import { Route as StudioPreviewXRouteImport } from './routes/_studio.preview.x'
 import { Route as StudioPreviewYoutubeRouteImport } from './routes/_studio.preview.youtube'
 
 const StudioRoute = StudioRouteImport.update({
@@ -58,6 +59,11 @@ const StudioPreviewTwitterRoute = StudioPreviewTwitterRouteImport.update({
   path: '/preview/twitter',
   getParentRoute: () => StudioRoute,
 } as any)
+const StudioPreviewXRoute = StudioPreviewXRouteImport.update({
+  id: '/preview/x',
+  path: '/preview/x',
+  getParentRoute: () => StudioRoute,
+} as any)
 const StudioPreviewYoutubeRoute = StudioPreviewYoutubeRouteImport.update({
   id: '/preview/youtube',
   path: '/preview/youtube',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/preview/linkedin': typeof StudioPreviewLinkedinRoute
   '/preview/tiktok': typeof StudioPreviewTiktokRoute
   '/preview/twitter': typeof StudioPreviewTwitterRoute
+  '/preview/x': typeof StudioPreviewXRoute
   '/preview/youtube': typeof StudioPreviewYoutubeRoute
 }
 export interface FileRoutesByTo {
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/preview/linkedin': typeof StudioPreviewLinkedinRoute
   '/preview/tiktok': typeof StudioPreviewTiktokRoute
   '/preview/twitter': typeof StudioPreviewTwitterRoute
+  '/preview/x': typeof StudioPreviewXRoute
   '/preview/youtube': typeof StudioPreviewYoutubeRoute
 }
 export interface FileRoutesById {
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/_studio/preview/linkedin': typeof StudioPreviewLinkedinRoute
   '/_studio/preview/tiktok': typeof StudioPreviewTiktokRoute
   '/_studio/preview/twitter': typeof StudioPreviewTwitterRoute
+  '/_studio/preview/x': typeof StudioPreviewXRoute
   '/_studio/preview/youtube': typeof StudioPreviewYoutubeRoute
 }
 export interface FileRouteTypes {
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/preview/linkedin'
     | '/preview/tiktok'
     | '/preview/twitter'
+    | '/preview/x'
     | '/preview/youtube'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/preview/linkedin'
     | '/preview/tiktok'
     | '/preview/twitter'
+    | '/preview/x'
     | '/preview/youtube'
   id:
     | '__root__'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/_studio/preview/linkedin'
     | '/_studio/preview/tiktok'
     | '/_studio/preview/twitter'
+    | '/_studio/preview/x'
     | '/_studio/preview/youtube'
   fileRoutesById: FileRoutesById
 }
@@ -192,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioPreviewTwitterRouteImport
       parentRoute: typeof StudioRoute
     }
+    '/_studio/preview/x': {
+      id: '/_studio/preview/x'
+      path: '/preview/x'
+      fullPath: '/preview/x'
+      preLoaderRoute: typeof StudioPreviewXRouteImport
+      parentRoute: typeof StudioRoute
+    }
     '/_studio/preview/youtube': {
       id: '/_studio/preview/youtube'
       path: '/preview/youtube'
@@ -210,6 +229,7 @@ interface StudioRouteChildren {
   StudioPreviewLinkedinRoute: typeof StudioPreviewLinkedinRoute
   StudioPreviewTiktokRoute: typeof StudioPreviewTiktokRoute
   StudioPreviewTwitterRoute: typeof StudioPreviewTwitterRoute
+  StudioPreviewXRoute: typeof StudioPreviewXRoute
   StudioPreviewYoutubeRoute: typeof StudioPreviewYoutubeRoute
 }
 
@@ -221,6 +241,7 @@ const StudioRouteChildren: StudioRouteChildren = {
   StudioPreviewLinkedinRoute: StudioPreviewLinkedinRoute,
   StudioPreviewTiktokRoute: StudioPreviewTiktokRoute,
   StudioPreviewTwitterRoute: StudioPreviewTwitterRoute,
+  StudioPreviewXRoute: StudioPreviewXRoute,
   StudioPreviewYoutubeRoute: StudioPreviewYoutubeRoute,
 }
 
